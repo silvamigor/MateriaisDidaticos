@@ -1,0 +1,8 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Quadriláteros}{4}{0}{1}
+\beamer@sectionintoc {4}{Paralelogramos}{6}{0}{2}
+\beamer@sectionintoc {5}{Trapézios}{8}{0}{3}
+\beamer@sectionintoc {6}{Circunferência e círculo}{10}{0}{4}
+\beamer@sectionintoc {7}{Posições relativas}{12}{0}{5}
+\beamer@sectionintoc {8}{Polígonos inscritos e polígonos circunscritos na circunferência}{14}{0}{6}
+\beamer@sectionintoc {9}{Medida do comprimento da circunferência}{16}{0}{7}

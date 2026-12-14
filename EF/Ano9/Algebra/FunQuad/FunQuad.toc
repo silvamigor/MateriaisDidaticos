@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Definição}{4}{0}{1}
+\beamer@sectionintoc {4}{Gráfico}{6}{0}{2}
+\beamer@sectionintoc {5}{Zeros}{8}{0}{3}
+\beamer@sectionintoc {6}{Vértice}{10}{0}{4}

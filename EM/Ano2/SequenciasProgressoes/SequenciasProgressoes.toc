@@ -1,0 +1,7 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Sequências numéricas}{4}{0}{1}
+\beamer@sectionintoc {4}{Progressões aritméticas (PA)}{6}{0}{2}
+\beamer@sectionintoc {5}{Soma dos termos de uma PA}{8}{0}{3}
+\beamer@sectionintoc {6}{Progressões geométricas (PG)}{10}{0}{4}
+\beamer@sectionintoc {7}{Soma dos termos de uma PG}{12}{0}{5}
+\beamer@sectionintoc {8}{PG infinita}{14}{0}{6}

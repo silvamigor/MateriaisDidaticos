@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Ângulo na circunferência}{4}{0}{1}
+\beamer@sectionintoc {4}{Medida do comprimento de um arco de circunferência}{6}{0}{2}
+\beamer@sectionintoc {5}{Medida da área do setor circular}{8}{0}{3}
+\beamer@sectionintoc {6}{Medida da área da coroa circular}{10}{0}{4}

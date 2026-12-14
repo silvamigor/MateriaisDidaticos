@@ -1,0 +1,6 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Construções geométricas com régua, esquadro, transferidor e compasso}{4}{0}{1}
+\beamer@sectionintoc {4}{Lugares geométricos: circunferência}{6}{0}{2}
+\beamer@sectionintoc {5}{Lugares geométricos: bissetriz de um ângulo}{8}{0}{3}
+\beamer@sectionintoc {6}{Lugares geométricos: mediatriz de um segmento de reta}{10}{0}{4}
+\beamer@sectionintoc {7}{Mais construções com régua e compasso}{12}{0}{5}

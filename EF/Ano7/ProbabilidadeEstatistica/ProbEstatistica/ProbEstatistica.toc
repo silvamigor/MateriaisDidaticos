@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Gráficos e tabelas}{4}{0}{1}
+\beamer@sectionintoc {4}{Média aritmética}{6}{0}{2}
+\beamer@sectionintoc {5}{Pesquisa}{8}{0}{3}
+\beamer@sectionintoc {6}{Probabilidade}{10}{0}{4}

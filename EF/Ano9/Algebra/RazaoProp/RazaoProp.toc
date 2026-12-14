@@ -1,0 +1,6 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Razão}{4}{0}{1}
+\beamer@sectionintoc {4}{Proporção}{6}{0}{2}
+\beamer@sectionintoc {5}{Divisão em partes proporcionais}{8}{0}{3}
+\beamer@sectionintoc {6}{Regra de três simples}{10}{0}{4}
+\beamer@sectionintoc {7}{Regra de três composta}{12}{0}{5}

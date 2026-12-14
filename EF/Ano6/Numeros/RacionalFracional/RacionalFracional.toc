@@ -1,0 +1,10 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{As ideias de fração}{4}{0}{1}
+\beamer@sectionintoc {4}{Frações próprias e frações impróprias}{6}{0}{2}
+\beamer@sectionintoc {5}{Números na forma mista}{8}{0}{3}
+\beamer@sectionintoc {6}{Frações equivalentes}{10}{0}{4}
+\beamer@sectionintoc {7}{Simplificação de frações}{12}{0}{5}
+\beamer@sectionintoc {8}{Comparação de frações}{14}{0}{6}
+\beamer@sectionintoc {9}{Adição e subtração de frações}{16}{0}{7}
+\beamer@sectionintoc {10}{Multiplicação de frações}{18}{0}{8}
+\beamer@sectionintoc {11}{Frações e porcentagens}{20}{0}{9}

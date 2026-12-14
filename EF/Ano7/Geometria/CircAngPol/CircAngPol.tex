@@ -1,0 +1,63 @@
+\documentclass[14pt,aspectratio=169,plain]{beamer}
+
+\input{../../../../Preambulo.tex}
+
+\newcommand{\assunto}{Geometria: circunferência, ângulo e polígono}
+\newcommand{\turma}{\ordinal{7} ano do Ensino Fundamental}
+\newcommand{\periodo}{\ordinal{1} bimestre}
+
+\hypersetup{
+    pdfauthor={\professor},
+    pdftitle={\disciplina \@ \--- \assunto \@ \--- \turma},
+}
+
+\title{\disciplina \@ \--- \assunto \@ \--- \turma}
+\author{\professor}
+\date{\periodo\ de \ano}
+
+\graphicspath{
+    {../../../Insignias/pdf}
+}
+
+%************* INÍCIO DO DOCUMENTO *************
+\begin{document}
+
+%---------------------------------------
+\input{../../../../Capa.tex}
+%---------------------------------------
+
+\slideinsignia{7ano-03-explorador-de-poligonos.pdf}{} %Poder dos Ângulos Escondidos
+
+%---------------------------------------
+\section*{Sumário}
+\label{sumario}
+\begin{frame}
+    \frametitle{Sumário}
+    \tableofcontents
+\end{frame}
+%---------------------------------------
+
+    \input{./CAP-Angulos}
+    \input{./CAP-Poligonos}
+    \input{./CAP-Triangulos}
+    \input{./CAP-FormasCirculares}
+    
+    %Referencia
+    \input{../../bibliografia7ano}
+    
+%---------------------------------------
+\section*{Fim}
+\label{fim}
+\begin{frame}
+    \only<1>{
+        \begin{center}
+            \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
+                \Large{Obrigado!}
+            \end{beamercolorbox}
+        \end{center}
+    }
+\end{frame}
+%---------------------------------------
+ 
+\end{document}
+%*************** FINAL DO DOCUMENTO ***************

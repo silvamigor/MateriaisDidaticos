@@ -1,0 +1,76 @@
+% ============================================================
+%  INSÍGNIAS PARA COLAR (coloridas, em quadrados para recortar)
+%  Compile com:  pdflatex colar.tex
+%  Imprima em tamanho real (100%), sem "ajustar à página".
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+\input{preambulo}
+
+% ---- Layout ----
+\newcommand{\ncols}{5}                       % colunas da grade
+\newcommand{\nsets}{2}                       % conjuntos por folha (1 ou 2)
+\newlength{\setoffset}\setlength{\setoffset}{148mm}  % distância entre conjuntos
+\newlength{\yzero}\setlength{\yzero}{16mm}   % topo do primeiro conjunto
+\pgfmathtruncatemacro{\lastset}{\nsets-1}
+\newlength{\xzero}
+\pgfmathsetlengthmacro{\xzero}{(\paperwidth-\ncols*\tam)/2}
+
+% \ins{arquivo}{poder}: o poder é ignorado aqui; só a imagem colorida entra
+\newcommand{\ins}[2]{%
+  \pgfmathtruncatemacro{\col}{mod(\value{ins},\ncols)}%
+  \pgfmathtruncatemacro{\row}{int(\value{ins}/\ncols)}%
+  \pgfmathsetlengthmacro{\X}{\xzero+\col*\tam}%
+  \foreach \s in {0,...,\lastset}{%
+    \pgfmathsetlengthmacro{\Y}{\yzero+\s*\setoffset+\row*\tam}%
+    \begin{textblock*}{\tam}(\X,\Y)%
+      \includegraphics[width=\tam]{insignias/#1}%
+    \end{textblock*}%
+  }%
+  \stepcounter{ins}}
+
+% Uma folha por ano: \begin{colar}{6.º ano} \listaseis \end{colar}
+\newenvironment{colar}[1]{%
+  \clearpage\null\setcounter{ins}{0}%
+  \foreach \s in {0,...,\lastset}{%
+    \pgfmathsetlengthmacro{\Y}{\yzero+\s*\setoffset-5mm}%
+    \begin{textblock*}{190mm}(\xzero,\Y)
+      {\scriptsize\color[gray]{0.4} #1 · conjunto \the\numexpr\s+1\relax{} de \nsets{} · cada quadrado mede \tamtxt\par}
+    \end{textblock*}}%
+}{%
+  \pgfmathtruncatemacro{\nrows}{ceil(\value{ins}/\ncols)}%
+  \pgfmathsetlengthmacro{\W}{\ncols*\tam}%
+  \pgfmathsetlengthmacro{\H}{\nrows*\tam}%
+  \foreach \s in {0,...,\lastset}{%
+    \foreach \i in {0,...,\ncols}{%
+      \pgfmathsetlengthmacro{\X}{\xzero+\i*\tam}%
+      \pgfmathsetlengthmacro{\Y}{\yzero+\s*\setoffset}%
+      \begin{textblock*}{1mm}(\X,\Y)\color[gray]{0.8}\rule{0.1mm}{\H}\end{textblock*}}%
+    \foreach \j in {0,...,\nrows}{%
+      \pgfmathsetlengthmacro{\Y}{\yzero+\s*\setoffset+\j*\tam}%
+      \begin{textblock*}{\W}(\xzero,\Y)\color[gray]{0.8}\rule{\W}{0.1mm}\end{textblock*}}%
+  }%
+  \ifnum\nsets>1
+    \pgfmathsetlengthmacro{\Y}{(\yzero+\nrows*\tam+\yzero+\setoffset-5mm)/2-1.5mm}%
+    \begin{textblock*}{210mm}(0mm,\Y)
+      \noindent\color[gray]{0.6}\scriptsize\leaders\hbox to 2mm{\hss.\hss}\hfill\ cortar a folha ao meio\ \leaders\hbox to 2mm{\hss.\hss}\hfill\null\par
+    \end{textblock*}%
+  \fi
+  \begin{textblock*}{180mm}(15mm,288mm)
+    \centering{\scriptsize\color[gray]{0.4} Imprima em tamanho real (100\%, sem ``ajustar à página''). Um conjunto por aluno.\par}
+  \end{textblock*}%
+}
+
+\input{dados}
+
+\providecommand{\anos}{6,7,8,9}   % anos a gerar; cartela-6ano.tex etc. usam só um
+\newcommand{\colarano}[1]{%
+  \ifcase#1\or\or\or\or\or\or
+    \begin{colar}{6.º ano}\listaseis\end{colar}\or
+    \begin{colar}{7.º ano}\listasete\end{colar}\or
+    \begin{colar}{8.º ano}\listaoito\end{colar}\or
+    \begin{colar}{9.º ano}\listanove\end{colar}
+  \fi}
+
+\begin{document}
+\foreach \a in \anos {\colarano{\a}}
+\end{document}

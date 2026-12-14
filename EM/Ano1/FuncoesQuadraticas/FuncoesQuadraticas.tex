@@ -1,0 +1,104 @@
+\documentclass[14pt,aspectratio=169,plain]{beamer}
+
+\input{../../../Preambulo.tex}
+
+\newcommand{\assunto}{Funções quadráticas}
+\newcommand{\turma}{\ordinal{1} ano do Ensino Médio}
+\newcommand{\periodo}{\ordinal{1} bimestre}
+
+\hypersetup{
+    pdfauthor={\professor},
+    pdftitle={\disciplina \@ \--- \assunto \@ \--- \turma},
+}
+
+\title{\disciplina \@ \--- \assunto \@ \--- \turma}
+\author{\professor}
+\date{\periodo\ de \ano}
+
+\graphicspath{
+    {../../Insignias/pdf/}
+}
+
+%************* INÍCIO DO DOCUMENTO *************
+\begin{document}
+
+%---------------------------------------
+\input{../../../Capa.tex}
+%---------------------------------------
+
+\slideinsignia{em1-05-mestre-das-parabolas.pdf}{}
+
+%---------------------------------------
+\section*{Sumário}
+\label{sumario}
+\begin{frame}
+    \frametitle{Sumário}
+    \tableofcontents
+\end{frame}
+%---------------------------------------
+
+    \input{./FQ-DefExem}
+    \input{./FQ-GrafXDois}
+    \input{./FQ-TransGr}
+    \input{./FQ-ZerosMaxMin}
+    \input{./FQ-CDSC}
+    \input{./FQ-SimFormaFat}
+    \input{./FQ-Inequacoes}
+    
+%---------------------------------------
+\section*{Bibliografia}
+\label{Bibliografia}
+\begin{frame}
+    \frametitle{Bibliografia}
+    \renewcommand{\bibsection}{\subsubsection*{\bibname}}
+    \begin{thebibliography}{9}
+        \only<1>{
+            %-------
+            \bibitem[1]{BGS20}
+            BONJORNO, José Roberto; GIOVANNI JÚNIOR, José Ruy; SOUSA, Paulo Roberto Câmara de.
+            \newblock {\em Prisma Matemática: Conjuntos e Funções}.
+            \newblock 1.\textordfeminine~ed. -- São Paulo: FTD, 2020. ISBN 978-65-5742-016-4.
+            %-------
+            \bibitem[2]{DV24}
+            DANTE, Luiz Roberto; VIANA, Fernando César de Abreu.
+            \newblock {\em Do Seu Jeito: Matemática -- Volume 1}.
+            \newblock 1.\textordfeminine~ed. -- São Paulo: Editora Ática, 2024. ISBN 978-65-2670-270-3.
+        }
+        \only<2>{
+            %-------
+            \bibitem[3]{IM13}
+            IEZZI, Gelson; MURAKAMI, Carlos.
+            \newblock {\em Fundamentos de Matemática Elementar -- Volume 1: Conjuntos e Funções}.
+            \newblock 9.\textordfeminine~ed. -- São Paulo: Atual Editora, 2013. ISBN 978-85-3571-680-1.
+            %-------
+            \bibitem[4]{LCWM16}
+            LIMA, Elon Lages; CARVALHO, Paulo Cezar Pinto; WAGNER, Eduardo; MORGADO, Augusto César.
+            \newblock {\em A Matemática do Ensino Médio -- Volume 1}.
+            \newblock 11.\textordfeminine~ed. -- Rio de Janeiro: Sociedade Brasileira de Matemática (SBM), 2016. ISBN 978-85-8337-090-1.
+        }
+        \only<3>{
+            %-------
+            \bibitem[5]{NA94}
+            NETTO, Scipione di Pierro; ALMEIDA, Nilze Silveira de.
+            \newblock {\em Matemática: curso fundamental: volume 1: 2.\textordmasculine\ grau}.
+            \newblock 3.\textordfeminine~ed. -- São Paulo: Scipione, 1994. ISBN 85-262-1553-1.
+        }
+    \end{thebibliography}
+\end{frame}
+  
+%---------------------------------------
+\section*{Fim}
+\label{fim}
+\begin{frame}
+    \only<1>{
+        \begin{center}
+            \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
+                \Large{Obrigado!}
+            \end{beamercolorbox}
+        \end{center}
+    }
+\end{frame}
+%---------------------------------------
+ 
+\end{document}
+%*************** FINAL DO DOCUMENTO ***************

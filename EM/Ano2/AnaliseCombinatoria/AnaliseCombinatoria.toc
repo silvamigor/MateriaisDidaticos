@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Princípio aditivo e multiplicativo}{4}{0}{1}
+\beamer@sectionintoc {4}{Técnicas de contagem}{6}{0}{2}
+\beamer@sectionintoc {5}{Triângulo de Pascal}{8}{0}{3}
+\beamer@sectionintoc {6}{Binômio de Newton}{10}{0}{4}

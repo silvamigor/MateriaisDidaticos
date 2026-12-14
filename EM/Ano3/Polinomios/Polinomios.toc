@@ -1,0 +1,8 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Definição e exemplo de polinômios}{4}{0}{1}
+\beamer@sectionintoc {4}{Adição, subtração e multiplicação de polinômios}{6}{0}{2}
+\beamer@sectionintoc {5}{Divisão de polinômios}{8}{0}{3}
+\beamer@sectionintoc {6}{Definição de equações polinomiais}{10}{0}{4}
+\beamer@sectionintoc {7}{Teorema fundamental da álgebra}{12}{0}{5}
+\beamer@sectionintoc {8}{Raízes e multiplicidades}{14}{0}{6}
+\beamer@sectionintoc {9}{Relações de Girard}{16}{0}{7}

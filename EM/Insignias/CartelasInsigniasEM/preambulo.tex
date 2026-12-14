@@ -1,0 +1,24 @@
+% ============================================================
+%  Preâmbulo comum às cartelas e às insígnias para colar
+%  Para mudar o TAMANHO das insígnias, edite \tam e \tamtxt.
+% ============================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{pgffor}
+\usepackage{pgf}
+\usepackage[absolute,overlay]{textpos}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+
+% ---- Tamanho da insígnia (cartela e folha de colar usam o mesmo) ----
+\newlength{\tam}
+\setlength{\tam}{35mm}              % 35mm = 3,5 cm  |  40mm = 4 cm
+\newcommand{\tamtxt}{3,5 $\times$ 3,5 cm}   % texto impresso na folha de colar
+
+\newcounter{ins}

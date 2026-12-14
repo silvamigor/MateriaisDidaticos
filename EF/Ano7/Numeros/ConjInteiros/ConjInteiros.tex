@@ -1,0 +1,68 @@
+\documentclass[14pt,aspectratio=169,plain]{beamer}
+
+\input{../../../../Preambulo.tex}
+
+\newcommand{\assunto}{Conjunto dos números inteiros}
+\newcommand{\turma}{\ordinal{7} ano do Ensino Fundamental}
+\newcommand{\periodo}{\ordinal{1} bimestre}
+
+\hypersetup{
+    pdfauthor={\professor},
+    pdftitle={\disciplina \@ \--- \assunto \@ \--- \turma},
+}
+
+\title{\disciplina \@ \--- \assunto \@ \--- \turma}
+\author{\professor}
+\date{\periodo\ de \ano}
+
+\graphicspath{
+    {../../../Insignias/pdf/}
+}
+
+%************* INÍCIO DO DOCUMENTO *************
+\begin{document}
+
+%---------------------------------------
+\input{../../../../Capa.tex}
+%---------------------------------------
+
+\slideinsignia{7ano-02-cruzador-do-zero.pdf}{} %Poder dos Dois Lados
+
+%---------------------------------------
+\section*{Sumário}
+\label{sumario}
+\begin{frame}
+    \frametitle{Sumário}
+    \tableofcontents
+\end{frame}
+%---------------------------------------
+
+    \input{./CI-NumerosNegativos}
+    \input{./CI-Comparacao}
+    \input{./CI-Adicao}
+    \input{./CI-Subtracao}
+    \input{./CI-Multiplicacao}
+    \input{./CI-Divisao}
+    \input{./CI-PotBaseNeg}
+    \input{./CI-PotExpNeg}
+    \input{./CI-ExpressoesNum}
+    
+    %Referencia
+    \input{../../bibliografia7ano}
+    
+%---------------------------------------
+\section*{Fim}
+\label{fim}
+\begin{frame}
+    \only<1>{
+        \begin{center}
+            \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
+                \Large{Obrigado!}
+            \end{beamercolorbox}
+        \end{center}
+    }
+\end{frame}
+%---------------------------------------
+ 
+\end{document}
+%*************** FINAL DO DOCUMENTO ***************

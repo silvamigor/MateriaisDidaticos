@@ -1,0 +1,6 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Definição de experimento aleatório, espaço amostral e evento}{4}{0}{1}
+\beamer@sectionintoc {4}{Definição e cálculo de probabilidades}{6}{0}{2}
+\beamer@sectionintoc {5}{Probabilidade condicional}{8}{0}{3}
+\beamer@sectionintoc {6}{Relações entre eventos}{10}{0}{4}
+\beamer@sectionintoc {7}{Teorema de Bayes}{12}{0}{5}

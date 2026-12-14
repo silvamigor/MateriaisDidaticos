@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Lógica}{4}{0}{1}
+\beamer@sectionintoc {4}{Conjuntos}{6}{0}{2}
+\beamer@sectionintoc {5}{Funções}{8}{0}{3}

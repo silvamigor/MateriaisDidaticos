@@ -1,0 +1,64 @@
+\documentclass[14pt,aspectratio=169,plain]{beamer}
+
+\input{../../../../Preambulo.tex}
+
+\newcommand{\assunto}{Relações métricas no triângulo retângulo}
+\newcommand{\turma}{\ordinal{9} ano do Ensino Fundamental}
+\newcommand{\periodo}{\ordinal{1} bimestre}
+
+\hypersetup{
+    pdfauthor={\professor},
+    pdftitle={\disciplina \@ \--- \assunto \@ \--- \turma},
+}
+
+\title{\disciplina \@ \--- \assunto \@ \--- \turma}
+\author{\professor}
+\date{\periodo\ de \ano}
+
+\graphicspath{
+    {../../../Insignias/pdf}
+}
+
+%************* INÍCIO DO DOCUMENTO *************
+\begin{document}
+
+%---------------------------------------
+\input{../../../../Capa.tex}
+%---------------------------------------
+
+\slideinsignias{9ano-10-discipulo-de-pitagoras.pdf}{9ano-11-domador-do-seno} %Poder da Hipotenusa e Poder do Ângulo Notável
+
+%---------------------------------------
+\section*{Sumário}
+\label{sumario}
+\begin{frame}
+    \frametitle{Sumário}
+    \tableofcontents
+\end{frame}
+%---------------------------------------
+
+    \input{./RMTR-RelacoesMet}
+    \input{./RMTR-TeorPitagoras}
+    \input{./RMTR-RelacoesTrig}
+    \input{./RMTR-AngNotaveis}
+    \input{./RMTR-TabelaTrig}
+    
+    %Referencia
+    \input{../../bibliografia9ano}
+    
+%---------------------------------------
+\section*{Fim}
+\label{fim}
+\begin{frame}
+    \only<1>{
+        \begin{center}
+            \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
+                \Large{Obrigado!}
+            \end{beamercolorbox}
+        \end{center}
+    }
+\end{frame}
+%---------------------------------------
+ 
+\end{document}
+%*************** FINAL DO DOCUMENTO ***************

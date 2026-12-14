@@ -1,0 +1,62 @@
+\documentclass[14pt,aspectratio=169,plain]{beamer}
+
+\input{../../../../Preambulo.tex}
+
+\newcommand{\assunto}{Matemática financeira}
+\newcommand{\turma}{\ordinal{9} ano do Ensino Fundamental}
+\newcommand{\periodo}{\ordinal{1} bimestre}
+
+\hypersetup{
+    pdfauthor={\professor},
+    pdftitle={\disciplina \@ \--- \assunto \@ \--- \turma},
+}
+
+\title{\disciplina \@ \--- \assunto \@ \--- \turma}
+\author{\professor}
+\date{\periodo\ de \ano}
+
+\graphicspath{
+    {../../../Insignias/pdf}
+}
+
+%************* INÍCIO DO DOCUMENTO *************
+\begin{document}
+
+%---------------------------------------
+\input{../../../../Capa.tex}
+%---------------------------------------
+
+\slideinsignia{9ano-03-guardiao-do-tesouro.pdf}{} %Poder dos Juros
+
+%---------------------------------------
+\section*{Sumário}
+\label{sumario}
+\begin{frame}
+    \frametitle{Sumário}
+    \tableofcontents
+\end{frame}
+%---------------------------------------
+
+    \input{./MF-Porcentagem}
+    \input{./MF-AcrDesSuces}
+    \input{./MF-Juro}
+    
+    %Referencia
+    \input{../../bibliografia9ano}
+    
+%---------------------------------------
+\section*{Fim}
+\label{fim}
+\begin{frame}
+    \only<1>{
+        \begin{center}
+            \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
+                \Large{Obrigado!}
+            \end{beamercolorbox}
+        \end{center}
+    }
+\end{frame}
+%---------------------------------------
+ 
+\end{document}
+%*************** FINAL DO DOCUMENTO ***************

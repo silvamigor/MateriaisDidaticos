@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Mínimo múltiplo comum}{4}{0}{1}
+\beamer@sectionintoc {4}{Máximo divisor comum}{6}{0}{2}
+\beamer@sectionintoc {5}{Decompondo em fatores primos}{8}{0}{3}

@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Noção de função}{4}{0}{1}
+\beamer@sectionintoc {4}{Representação gráfica de uma função de variável real}{6}{0}{2}
+\beamer@sectionintoc {5}{Funções afins}{8}{0}{3}

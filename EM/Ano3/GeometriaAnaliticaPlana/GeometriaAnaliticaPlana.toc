@@ -1,0 +1,8 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Distância entre dois pontos e ponto médio}{4}{0}{1}
+\beamer@sectionintoc {4}{Condição de alinhamento entre três pontos}{6}{0}{2}
+\beamer@sectionintoc {5}{Equações de uma reta}{8}{0}{3}
+\beamer@sectionintoc {6}{Posições relativas entre duas retas}{10}{0}{4}
+\beamer@sectionintoc {7}{Distância entre uma reta e um ponto}{12}{0}{5}
+\beamer@sectionintoc {8}{Equação da circunferência}{14}{0}{6}
+\beamer@sectionintoc {9}{Posição relativa entre circunferência e ponto, entre circunferência e reta e entre circunferências}{16}{0}{7}

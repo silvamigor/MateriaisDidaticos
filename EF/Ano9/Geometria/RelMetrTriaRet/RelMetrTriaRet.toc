@@ -1,0 +1,6 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Relações métricas no triângulo retângulo}{4}{0}{1}
+\beamer@sectionintoc {4}{Teorema de Pitágoras}{6}{0}{2}
+\beamer@sectionintoc {5}{Relações trigonométricas no triângulo retângulo}{8}{0}{3}
+\beamer@sectionintoc {6}{Ângulos notáveis}{10}{0}{4}
+\beamer@sectionintoc {7}{Tabela trigonométrica}{12}{0}{5}

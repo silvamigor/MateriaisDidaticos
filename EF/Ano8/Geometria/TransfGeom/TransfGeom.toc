@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Simetria de reflexão e reflexão de uma figura}{5}{0}{1}
+\beamer@sectionintoc {4}{Simetria de rotação e rotação de uma figura}{7}{0}{2}
+\beamer@sectionintoc {5}{Translação de uma figura}{9}{0}{3}
+\beamer@sectionintoc {6}{Composição de transformações}{11}{0}{4}

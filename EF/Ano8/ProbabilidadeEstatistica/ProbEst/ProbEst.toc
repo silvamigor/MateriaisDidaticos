@@ -1,0 +1,11 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Variáveis estatísticas}{4}{0}{1}
+\beamer@sectionintoc {4}{Distribuição de frequência}{6}{0}{2}
+\beamer@sectionintoc {5}{Intervalo de classes}{8}{0}{3}
+\beamer@sectionintoc {6}{Tabelas e gráficos}{10}{0}{4}
+\beamer@sectionintoc {7}{Média aritmética}{12}{0}{5}
+\beamer@sectionintoc {8}{Mediana e moda}{14}{0}{6}
+\beamer@sectionintoc {9}{Amplitude total}{16}{0}{7}
+\beamer@sectionintoc {10}{Pesquisa censitária e pesquisa amostral}{18}{0}{8}
+\beamer@sectionintoc {11}{Possibilidades}{20}{0}{9}
+\beamer@sectionintoc {12}{Probabilidade}{22}{0}{10}

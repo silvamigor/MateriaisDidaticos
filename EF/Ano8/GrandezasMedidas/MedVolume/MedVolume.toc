@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Medidas de volume}{4}{0}{1}
+\beamer@sectionintoc {4}{Medida do volume do paralelepípedo retângulo}{6}{0}{2}
+\beamer@sectionintoc {5}{Medidas de capacidade}{8}{0}{3}

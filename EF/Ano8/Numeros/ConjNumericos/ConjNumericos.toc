@@ -1,0 +1,6 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Noções sobre conjuntos}{4}{0}{1}
+\beamer@sectionintoc {4}{Conjunto dos naturais}{6}{0}{2}
+\beamer@sectionintoc {5}{Conjunto dos inteiros}{8}{0}{3}
+\beamer@sectionintoc {6}{Conjunto dos racionais}{10}{0}{4}
+\beamer@sectionintoc {7}{Conjunto dos reais}{12}{0}{5}

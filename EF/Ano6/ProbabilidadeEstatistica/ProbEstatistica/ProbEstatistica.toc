@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Gráficos e tabelas}{4}{0}{1}
+\beamer@sectionintoc {4}{Coleta e organização de dados}{6}{0}{2}
+\beamer@sectionintoc {5}{Probabilidade}{8}{0}{3}

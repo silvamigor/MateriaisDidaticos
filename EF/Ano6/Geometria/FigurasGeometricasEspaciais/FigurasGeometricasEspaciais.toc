@@ -1,0 +1,6 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Introdução}{4}{0}{1}
+\beamer@sectionintoc {4}{Poliedros e não poliedros}{6}{0}{2}
+\beamer@sectionintoc {5}{Paralelepípedo retângulo e cubo}{8}{0}{3}
+\beamer@sectionintoc {6}{Prisma e pirâmide}{10}{0}{4}
+\beamer@sectionintoc {7}{Cone, cilindro e esfera}{12}{0}{5}

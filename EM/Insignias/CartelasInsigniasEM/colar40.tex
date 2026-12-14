@@ -1,0 +1,47 @@
+% ============================================================
+%  INSÍGNIAS PARA COLAR — 40 CÓPIAS DA MESMA INSÍGNIA POR PÁGINA
+%  Uma página por insígnia: imprima 1 página por turma (até 40 alunos).
+%  Compile com:  pdflatex colar40.tex
+%  Imprima em tamanho real (100%), sem "ajustar à página".
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+\input{preambulo}
+
+% ---- Grade (5 colunas x 8 linhas = 40 cópias, quadrados de \tam) ----
+\newcommand{\ncols}{5}
+\newcommand{\nlin}{8}
+\newlength{\xzero}\newlength{\yzero}
+\pgfmathsetlengthmacro{\xzero}{(\paperwidth-\ncols*\tam)/2}
+\pgfmathsetlengthmacro{\yzero}{(\paperheight-\nlin*\tam)/2}
+\pgfmathtruncatemacro{\ncopias}{\ncols*\nlin-1}
+\pgfmathsetlengthmacro{\gridW}{\ncols*\tam}
+\pgfmathsetlengthmacro{\gridH}{\nlin*\tam}
+
+% \ins{arquivo}{texto}: uma página com 40 cópias da insígnia (o texto é ignorado)
+\newcommand{\ins}[2]{%
+  \clearpage\null
+  \foreach \i in {0,...,\ncopias}{%
+    \pgfmathtruncatemacro{\col}{mod(\i,\ncols)}%
+    \pgfmathtruncatemacro{\row}{int(\i/\ncols)}%
+    \pgfmathsetlengthmacro{\X}{\xzero+\col*\tam}%
+    \pgfmathsetlengthmacro{\Y}{\yzero+\row*\tam}%
+    \begin{textblock*}{\tam}(\X,\Y)\includegraphics[width=\tam]{insignias/#1}\end{textblock*}%
+  }%
+  \foreach \i in {0,...,\ncols}{%
+    \pgfmathsetlengthmacro{\X}{\xzero+\i*\tam}%
+    \begin{textblock*}{1mm}(\X,\yzero)\color[gray]{0.8}\rule{0.1mm}{\gridH}\end{textblock*}}%
+  \foreach \j in {0,...,\nlin}{%
+    \pgfmathsetlengthmacro{\Y}{\yzero+\j*\tam}%
+    \begin{textblock*}{\gridW}(\xzero,\Y)\color[gray]{0.8}\rule{\gridW}{0.1mm}\end{textblock*}}%
+}
+
+\input{dados}
+
+\providecommand{\anos}{1,2,3}   % anos a gerar; colar40-<ano>.tex gera só um
+\newcommand{\colarqqano}[1]{%
+  \ifcase#1\or \listaemum\or \listaemdois\or \listaemtres
+  \fi}
+
+\begin{document}
+\foreach \a in \anos {\colarqqano{\a}}
+\end{document}

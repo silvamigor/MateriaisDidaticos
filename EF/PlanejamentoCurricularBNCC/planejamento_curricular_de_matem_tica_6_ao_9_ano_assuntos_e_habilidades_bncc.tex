@@ -1,0 +1,252 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[a4paper, top=1.5cm, bottom=1.7cm, left=1.6cm, right=1.6cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[bitstream-charter]{mathdesign}
+\usepackage{booktabs}
+\usepackage{ltablex}
+\keepXColumns
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\setlist[itemize]{label=-}
+
+% Cor original do cabeçalho da tabela
+\definecolor{standardcolor}{RGB}{233, 227, 206}
+
+% Cores suaves para as 5 Unidades Temáticas da BNCC
+\definecolor{utNumBg}{RGB}{219, 234, 254}    % Azul claro - Números
+\definecolor{utNumTxt}{RGB}{30, 64, 175}
+
+\definecolor{utAlgBg}{RGB}{243, 232, 255}    % Lilás claro - Álgebra
+\definecolor{utAlgTxt}{RGB}{107, 33, 168}
+
+\definecolor{utGeoBg}{RGB}{220, 252, 231}    % Verde claro - Geometria
+\definecolor{utGeoTxt}{RGB}{22, 101, 52}
+
+\definecolor{utMedBg}{RGB}{254, 243, 199}    % Âmbar claro - Grandezas e medidas
+\definecolor{utMedTxt}{RGB}{146, 64, 14}
+
+\definecolor{utEstBg}{RGB}{255, 228, 230}    % Rosa/coral claro - Probabilidade e estatística
+\definecolor{utEstTxt}{RGB}{159, 18, 57}
+
+% Comando para etiqueta/marcação da Unidade Temática
+\newcommand{\unidade}[3]{%
+  \tikz[baseline=(X.base)]{%
+    \node[
+      fill=#1,
+      text=#2,
+      rounded corners=2pt,
+      inner xsep=4pt,
+      inner ysep=1.5pt,
+      font=\scriptsize\bfseries
+    ] (X) {\strut #3};%
+  }%
+}
+
+% Ajuste do \unidade para receber 3 argumentos (bg, txt, rotulo)
+\renewcommand{\unidade}[3]{%
+  \tikz[baseline=(X.base)]{%
+    \node[
+      fill=#1,
+      text=#2,
+      rounded corners=2pt,
+      inner xsep=4pt,
+      inner ysep=1.5pt,
+      font=\scriptsize\bfseries
+    ] (X) {\strut #3};%
+  }%
+}
+
+\newcommand{\num}{\unidade{utNumBg}{utNumTxt}{Números}}
+\newcommand{\alg}{\unidade{utAlgBg}{utAlgTxt}{Álgebra}}
+\newcommand{\geo}{\unidade{utGeoBg}{utGeoTxt}{Geometria}}
+\newcommand{\med}{\unidade{utMedBg}{utMedTxt}{Grandezas e medidas}}
+\newcommand{\est}{\unidade{utEstBg}{utEstTxt}{Probabilidade e estatística}}
+
+% Legenda padrão das Unidades Temáticas
+\newcommand{\legendaBNCC}{%
+  \par\vspace{0.15cm}
+  {\footnotesize
+  \textbf{Unidades Temáticas (BNCC):} \num\ \alg\ \geo\ \med\ \est
+  }\par\vspace{0.2cm}
+}
+
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.32}
+\pagestyle{empty}
+
+\begin{document}
+
+% ==================== PÁGINA 1: 6º ANO ====================
+{\large\bfseries\color{black} PLANEJAMENTO CURRICULAR DE MATEMÁTICA — 6º ANO}\par
+\vspace{0.05cm}
+{\normalsize Distribuição de Assuntos e Habilidades da BNCC}\par
+\legendaBNCC
+
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}m{6.8cm} >{\raggedright\arraybackslash}m{3.4cm} Y @{}}
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endhead
+
+\bottomrule
+\multicolumn{3}{r}{\footnotesize\color{gray} Página 1 de 4 — 6º Ano} \\
+\endlastfoot
+
+Figuras geométricas espaciais & \geo & (EF06MA17) \\
+Sistemas de numeração & \num & (EF06MA02) \\
+Operações com números naturais & \num & (EF06MA03), (EF06MA12) e (EF06MA14) \\
+Múltiplos e divisores & \num & (EF06MA04), (EF06MA05) e (EF06MA06) \\
+Forma fracionária dos números racionais & \num & (EF06MA07), (EF06MA09), (EF06MA10), (EF06MA13) e (EF06MA15) \\
+Forma decimal dos números racionais & \num & (EF06MA01), (EF06MA08) e (EF06MA11) \\
+Ângulos e retas & \geo & (EF06MA22), (EF06MA23), (EF06MA25), (EF06MA26) e (EF06MA27) \\
+Polígonos e figuras semelhantes & \geo & (EF06MA18), (EF06MA19), (EF06MA20) e (EF06MA21) \\
+Localização e pares ordenados & \geo & (EF06MA16) \\
+Medidas & \med & (EF06MA24), (EF06MA28) e (EF06MA29) \\
+Probabilidade e estatística & \est & (EF06MA30), (EF06MA31), (EF06MA32), (EF06MA33) e (EF06MA34) \\
+\end{tabularx}
+
+\newpage
+
+% ==================== PÁGINA 2: 7º ANO ====================
+{\large\bfseries\color{black} PLANEJAMENTO CURRICULAR DE MATEMÁTICA — 7º ANO}\par
+\vspace{0.05cm}
+{\normalsize Distribuição de Assuntos e Habilidades da BNCC}\par
+\legendaBNCC
+
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}m{6.8cm} >{\raggedright\arraybackslash}m{3.4cm} Y @{}}
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endhead
+
+\bottomrule
+\multicolumn{3}{r}{\footnotesize\color{gray} Página 2 de 4 — 7º Ano} \\
+\endlastfoot
+
+Múltiplos e divisores & \num & (EF07MA01) \\
+O conjunto dos números inteiros & \num & (EF07MA03) e (EF07MA04) \\
+Geometria: circunferência, ângulo e polígono & \geo & (EF07MA22), (EF07MA23), (EF07MA24), (EF07MA25), (EF07MA26), (EF07MA27) e (EF07MA28) \\
+Conjunto dos números racionais & \num & (EF07MA05), (EF07MA06), (EF07MA07), (EF07MA08), (EF07MA09), (EF07MA10), (EF07MA11), (EF07MA12) e (EF07MA02) \\
+Probabilidade e estatística & \est & (EF07MA34), (EF07MA35), (EF07MA36) e (EF07MA37) \\
+Linguagem, expressões e equações algébricas & \alg & (EF07MA13), (EF07MA14), (EF07MA15), (EF07MA16) e (EF07MA18) \\
+Simetria e transformações geométricas & \geo & (EF07MA21), (EF07MA19) e (EF07MA20) \\
+Perímetro, área e volume & \med & (EF07MA29), (EF07MA30), (EF07MA31), (EF07MA32) e (EF07MA33) \\
+Proporcionalidade & \alg & (EF07MA17) \\
+\end{tabularx}
+
+\newpage
+
+% ==================== PÁGINA 3: 8º ANO ====================
+{\large\bfseries\color{black} PLANEJAMENTO CURRICULAR DE MATEMÁTICA — 8º ANO}\par
+\vspace{0.05cm}
+{\normalsize Distribuição de Assuntos e Habilidades da BNCC}\par
+\legendaBNCC
+
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}m{6.8cm} >{\raggedright\arraybackslash}m{3.4cm} Y @{}}
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endhead
+
+\bottomrule
+\multicolumn{3}{r}{\footnotesize\color{gray} Página 3 de 4 — 8º Ano} \\
+\endlastfoot
+
+Lugares geométricos e construções geométricas & \geo & (EF08MA15), (EF08MA16) e (EF08MA17) \\
+Potenciação e radiciação & \num & (EF08MA02) \\
+Conjuntos numéricos & \num & (EF08MA01), (EF08MA05), (EF08MA10) e (EF08MA11) \\
+Polinômios, produtos notáveis e fatoração & \alg & (EF08MA06) \\
+Probabilidade e estatística & \est & (EF08MA22), (EF08MA03), (EF08MA04), (EF08MA23), (EF08MA24), (EF08MA25), (EF08MA26) e (EF08MA27) \\
+Triângulos & \geo & — \\
+Quadriláteros e formas circulares & \geo & (EF08MA14) \\
+Transformações geométricas & \geo & (EF08MA18) \\
+Equações, sistema de equações e inequações & \alg & (EF08MA07), (EF08MA08) e (EF08MA09) \\
+Proporcionalidade & \alg & (EF08MA12) e (EF08MA13) \\
+Medidas de área & \med & (EF08MA19) \\
+Medidas de volume & \med & (EF08MA20) e (EF08MA21) \\
+\end{tabularx}
+
+\newpage
+
+% ==================== PÁGINA 4: 9º ANO ====================
+{\large\bfseries\color{black} PLANEJAMENTO CURRICULAR DE MATEMÁTICA — 9º ANO}\par
+\vspace{0.05cm}
+{\normalsize Distribuição de Assuntos e Habilidades da BNCC}\par
+\legendaBNCC
+
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}m{6.8cm} >{\raggedright\arraybackslash}m{3.4cm} Y @{}}
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endfirsthead
+
+\toprule
+\rowcolor{standardcolor}
+\textbf{ASSUNTO} &
+\textbf{UNIDADE TEMÁTICA} &
+\textbf{HABILIDADES (BNCC)} \\
+\midrule
+\endhead
+
+\bottomrule
+\multicolumn{3}{r}{\footnotesize\color{gray} Página 4 de 4 — 9º Ano} \\
+\endlastfoot
+
+Números reais, potência e radicais & \num & (EF09MA01), (EF09MA02), (EF09MA03) e (EF09MA04) \\
+Equações do segundo grau e sistemas de equações & \alg & (EF09MA09) \\
+Matemática financeira & \alg & (EF09MA05) \\
+Razão e proporção & \alg & (EF09MA07) e (EF09MA08) \\
+Noções de funções e função afim & \alg & (EF09MA06) \\
+Função quadrática & \alg & — \\
+Figuras geométricas espaciais & \geo & (EF09MA19) \\
+Grandezas e medidas & \med & (EF09MA18) \\
+Semelhança & \geo & (EF09MA10), (EF09MA12), (EF09MA15), (EF09MA16) e (EF09MA17) \\
+Relações métricas no triângulo retângulo & \geo & (EF09MA13) e (EF09MA14) \\
+Probabilidade e estatística & \est & (EF09MA20), (EF09MA21), (EF09MA22) e (EF09MA23) \\
+Circunferência e círculo & \geo & (EF09MA11) \\
+\end{tabularx}
+
+\end{document}

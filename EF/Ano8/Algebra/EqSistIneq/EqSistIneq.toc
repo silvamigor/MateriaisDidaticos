@@ -1,0 +1,7 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Equações do 1\textordmasculine \ grau com 1 incógnita}{4}{0}{1}
+\beamer@sectionintoc {4}{Equações do 1\textordmasculine \ grau com 2 incógnitas}{6}{0}{2}
+\beamer@sectionintoc {5}{Sistema de duas equações do 1º grau com 2 incógnitas}{8}{0}{3}
+\beamer@sectionintoc {6}{Resolução de sistemas de duas equações pelos métodos da substituição e da eliminação}{10}{0}{4}
+\beamer@sectionintoc {7}{Inequações do 1\textordmasculine \ grau com uma incógnita}{12}{0}{5}
+\beamer@sectionintoc {8}{Equações do 2\textordmasculine \ grau do tipo \(a\cdot x^2 = b\)}{14}{0}{6}

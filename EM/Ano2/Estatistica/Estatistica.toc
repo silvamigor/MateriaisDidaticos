@@ -1,0 +1,7 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Tipos de variáveis}{4}{0}{1}
+\beamer@sectionintoc {4}{Tabela de frequência}{6}{0}{2}
+\beamer@sectionintoc {5}{Medidas de tendência central}{8}{0}{3}
+\beamer@sectionintoc {6}{Medidas de posição}{10}{0}{4}
+\beamer@sectionintoc {7}{Medidas de dispersão}{12}{0}{5}
+\beamer@sectionintoc {8}{Gráficos}{14}{0}{6}

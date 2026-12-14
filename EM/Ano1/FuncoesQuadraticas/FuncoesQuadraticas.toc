@@ -1,0 +1,8 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Definição e exemplos de uma função quadrática}{4}{0}{1}
+\beamer@sectionintoc {4}{Gráfico de \(f(x) = x^2\)}{6}{0}{2}
+\beamer@sectionintoc {5}{Transformações gráficas de funções e gráfico de uma função quadrática}{8}{0}{3}
+\beamer@sectionintoc {6}{Zeros e valores máximo e mínimo}{10}{0}{4}
+\beamer@sectionintoc {7}{Crescimento/decrescimento, sinal e concavidade}{12}{0}{5}
+\beamer@sectionintoc {8}{Eixo de simetria e forma fatorada}{14}{0}{6}
+\beamer@sectionintoc {9}{Inequações do 2\textordmasculine \ grau}{16}{0}{7}

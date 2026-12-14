@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Múltiplos de um número natural}{4}{0}{1}
+\beamer@sectionintoc {4}{Divisores de um número natural}{6}{0}{2}
+\beamer@sectionintoc {5}{Critérios de divisibilidade}{8}{0}{3}
+\beamer@sectionintoc {6}{Números primos e números compostos}{10}{0}{4}

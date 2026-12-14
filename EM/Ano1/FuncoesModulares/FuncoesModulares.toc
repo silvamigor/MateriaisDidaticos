@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Funções definidas por mais de uma sentença}{4}{0}{1}
+\beamer@sectionintoc {4}{Definição e exemplos de uma função modular}{6}{0}{2}
+\beamer@sectionintoc {5}{Gráfico de funções modulares}{8}{0}{3}
+\beamer@sectionintoc {6}{Equações e inequações modulares}{10}{0}{4}

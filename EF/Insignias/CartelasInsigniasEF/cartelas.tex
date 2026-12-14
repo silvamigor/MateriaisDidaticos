@@ -1,0 +1,59 @@
+% ============================================================
+%  CARTELAS  (insígnias em cinza + poder + linha da data)
+%  Compile com:  pdflatex cartelas.tex
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+\input{preambulo}
+
+% ---- Layout da grade (em mm). Ajuste junto com \tam em preambulo.tex ----
+%   3,5 cm:  \ncols=4, \cellw=46.5mm, \cellh=52mm   (cabem 16 insígnias)
+%   4,0 cm:  \ncols=4, \cellw=46.5mm, \cellh=55mm
+\newcommand{\ncols}{4}
+\newlength{\cellw}\setlength{\cellw}{46.5mm}
+\newlength{\cellh}\setlength{\cellh}{52mm}
+\newlength{\xzero}\setlength{\xzero}{12mm}   % margem esquerda da grade
+\newlength{\yzero}\setlength{\yzero}{44mm}   % topo da grade
+
+% \ins{arquivo}{poder}: coloca uma insígnia cinza na próxima célula.
+% (o poder, segundo argumento, não é impresso na cartela; só vale para o registro em dados.tex)
+\newcommand{\ins}[2]{%
+  \pgfmathtruncatemacro{\col}{mod(\value{ins},\ncols)}%
+  \pgfmathtruncatemacro{\row}{int(\value{ins}/\ncols)}%
+  \pgfmathsetlengthmacro{\X}{\xzero+\col*\cellw}%
+  \pgfmathsetlengthmacro{\Y}{\yzero+\row*\cellh}%
+  \begin{textblock*}{\cellw}(\X,\Y)%
+    \centering
+    \includegraphics[width=\tam]{insignias-cinza/#1}\par
+  \end{textblock*}%
+  \stepcounter{ins}}
+
+% Uma cartela por ano: \begin{cartela}{6.º ano} \listaseis \end{cartela}
+\newenvironment{cartela}[1]{%
+  \clearpage\null\setcounter{ins}{0}%
+  \begin{textblock*}{186mm}(12mm,12mm)
+    {\Large\bfseries Cartela de Insígnias · #1\par}
+    \vspace{1mm}{\small\color[gray]{0.35} Cada insígnia acende quando você domina o assunto.\par}
+  \end{textblock*}%
+  \begin{textblock*}{186mm}(12mm,28mm)
+    Nome: \underline{\hspace{110mm}}\quad Turma: \underline{\hspace{22mm}}
+  \end{textblock*}%
+}{%
+  \begin{textblock*}{186mm}(12mm,288mm)
+    \centering{\scriptsize\color[gray]{0.4} Guarde esta cartela no caderno. O registro oficial fica com o professor.\par}
+  \end{textblock*}%
+}
+
+\input{dados}
+
+\providecommand{\anos}{6,7,8,9}   % anos a gerar; cartela-6ano.tex etc. usam só um
+\newcommand{\cartelaano}[1]{%
+  \ifcase#1\or\or\or\or\or\or
+    \begin{cartela}{6.º ano}\listaseis\end{cartela}\or
+    \begin{cartela}{7.º ano}\listasete\end{cartela}\or
+    \begin{cartela}{8.º ano}\listaoito\end{cartela}\or
+    \begin{cartela}{9.º ano}\listanove\end{cartela}
+  \fi}
+
+\begin{document}
+\foreach \a in \anos {\cartelaano{\a}}
+\end{document}

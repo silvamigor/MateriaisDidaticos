@@ -1,0 +1,12 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Expressões algébricas}{4}{0}{1}
+\beamer@sectionintoc {4}{Monômios}{6}{0}{2}
+\beamer@sectionintoc {5}{Adição e subtração de monômios}{8}{0}{3}
+\beamer@sectionintoc {6}{Multiplicação e divisão com monômios}{10}{0}{4}
+\beamer@sectionintoc {7}{Potenciação com monômios}{12}{0}{5}
+\beamer@sectionintoc {8}{Sequências}{14}{0}{6}
+\beamer@sectionintoc {9}{Polinômios}{16}{0}{7}
+\beamer@sectionintoc {10}{Adição e subtração com polinômios}{18}{0}{8}
+\beamer@sectionintoc {11}{Divisão de polinômio por monômio}{20}{0}{9}
+\beamer@sectionintoc {12}{Produtos notáveis}{22}{0}{10}
+\beamer@sectionintoc {13}{Fatoração de polinômios}{24}{0}{11}

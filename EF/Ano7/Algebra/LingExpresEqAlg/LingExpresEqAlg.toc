@@ -1,0 +1,8 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Sequências}{4}{0}{1}
+\beamer@sectionintoc {4}{Expressões algébricas}{6}{0}{2}
+\beamer@sectionintoc {5}{Igualdade}{8}{0}{3}
+\beamer@sectionintoc {6}{Equações}{10}{0}{4}
+\beamer@sectionintoc {7}{Conjunto universo e solução de uma equação}{12}{0}{5}
+\beamer@sectionintoc {8}{Equações equivalentes}{14}{0}{6}
+\beamer@sectionintoc {9}{Equações do 1\textordmasculine \ grau com uma incógnita}{16}{0}{7}

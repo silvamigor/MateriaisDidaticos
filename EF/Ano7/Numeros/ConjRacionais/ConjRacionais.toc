@@ -1,0 +1,8 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Definição}{4}{0}{1}
+\beamer@sectionintoc {4}{Comparação}{6}{0}{2}
+\beamer@sectionintoc {5}{Adição e subtração}{8}{0}{3}
+\beamer@sectionintoc {6}{Multiplicação}{10}{0}{4}
+\beamer@sectionintoc {7}{Divisão}{12}{0}{5}
+\beamer@sectionintoc {8}{Potenciação com base fracionária}{14}{0}{6}
+\beamer@sectionintoc {9}{Raiz quadrada de um número fracionário}{16}{0}{7}

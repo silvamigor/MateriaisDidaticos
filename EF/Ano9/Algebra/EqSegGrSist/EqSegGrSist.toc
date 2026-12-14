@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Equações do 2\textordmasculine \ grau com uma incógnita}{4}{0}{1}
+\beamer@sectionintoc {4}{Resolução de equações do 2\textordmasculine \ grau}{6}{0}{2}
+\beamer@sectionintoc {5}{Estudando as raízes de equações do 2\textordmasculine \ grau}{8}{0}{3}

@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Aritmética}{4}{0}{1}
+\beamer@sectionintoc {4}{Álgebra}{6}{0}{2}
+\beamer@sectionintoc {5}{Geometria}{8}{0}{3}

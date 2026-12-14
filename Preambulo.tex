@@ -1,0 +1,281 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%       PREÂMBULO
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{ucs}
+
+\usepackage[utf8]{inputenc} 
+%para configurar a codificação do arquivo de entrada (ex.: \usepackage[latin1]{inputenc} permite usar os caracteres acentuadas); traduzir todos os ë's que digitar em \"e's antes da compilação.
+
+\usepackage[brazil,portuguese]{babel}
+%para configurar a linguagem do documento, para hifenização, nomes, etc (opção do pacote é a linguagem ou dialeto. Ex.:  \usepackage[brazil]{babel}, \usepackage[english]{babel}). Para desativar hifenização, use o parámetro nohyphenation no ambiente hyphenrules.
+
+\usepackage[T1]{fontenc}
+%para especificar a codificação da fonte. e.g. \usepackage[T1]{fontenc} usa a codificação em 8 bits (permite hifenização correta dos caracteres acentudos).
+
+\usepackage{amsmath}
+%amsmath, amscd, amsthm, e amsxtra são pacotes para ambiente matemática sofisticada,diagrama comutativa,  newtheorem sofiticada, e suporte para versão antiga do amsmath, respectivamente.
+%\numberwithin{equation}{section}
+
+\usepackage{amsfonts} 
+%amssymb oferece conjunto de fontes e símbolos do AMS (use amsfonts se requer somente as fontes), eucalou euscript com opção eucal troca a letra caligráfica de mathcal por Euler Script, a opção mathscr em eucal ou euscript cria um comando mathscr para Euler Script, mantendo mathcal inalterado.
+
+\usepackage{amsthm}
+%para ambiente de demonstração.
+
+\usepackage{mathtools} 
+%para usar símbolo de isomorficamente imerso
+
+\usepackage{siunitx} 
+%Sistema internacional
+
+\usepackage{graphicx}
+%pacote padrão para incluir figuras, usando comando \includegraphics[]{}. O nome do drive pode ser indicado na opção do pacote. Ex.: \usepackage[dvips]{graphicx).
+
+\usepackage{graphicx}
+
+% \slideinsignia{arquivo}{Nome da insígnia}{Poder}
+\newcommand{\slideinsignia}[2]{%
+  \begin{frame}
+  \frametitle{Insígnia}
+    \begin{center}
+      \includegraphics[height=0.55\textheight]{#1}\\[2ex]
+      {\large\itshape #2}
+    \end{center}
+    \vfill
+  \end{frame}%
+}
+
+% \slideinsignias{arquivo1}{arquivo2}: duas insígnias lado a lado
+\newcommand{\slideinsignias}[2]{%
+  \begin{frame}
+  \frametitle{Insígnias}
+    \begin{center}
+      \includegraphics[height=0.5\textheight]{#1}\hspace{0.08\textwidth}%
+      \includegraphics[height=0.5\textheight]{#2}
+    \end{center}
+    \vfill
+  \end{frame}%
+}
+
+\usepackage{float} 
+%mater figura onde especificado
+
+\usepackage{caption} 
+%Ficar sem numeração nas figuras
+
+\usepackage{subfigure}
+
+\usepackage{wrapfig} 
+%figura ao lado do texto
+
+\usepackage{hyperref}
+%para criar dvi, ps e pdf com hyperlinks. Os links são inseridos automaticamente em índices, referências cruzadas, citações, etc. drive tais como dvips, dvipdfm e pdftex pode ser indicado na opção do pacote.
+
+\usepackage{arydshln}
+% linhas pontilhadas
+
+\usepackage[all]{xy} 
+%construir diagramas
+
+\usepackage{tikz} 
+%fazer desenhos
+\usetikzlibrary{matrix,arrows,patterns,snakes, decorations.pathreplacing,3d}
+
+\usepackage{animate}
+
+\usepackage{frcursive} 
+%Caligrafia cursiva
+
+\usepackage{xfrac} 
+%fração meia quebra
+
+\usepackage{hhline}
+\usepackage{multicol}
+
+\usepackage{tabularx}
+\usepackage{longtable}
+\setlength{\LTpost}{0pt}
+
+\usepackage{array, multirow}
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\usepackage{blkarray}
+
+\usepackage{arydshln}
+% linhas pontilhadas
+
+\usepackage{vcell}
+
+\usepackage[mathscr]{euscript} 
+%escrever o conjunto potência
+
+\usepackage{calrsfs} 
+%tipo de letras rsfs produzidas por Ralph Smith
+\DeclareMathAlphabet{\mathcaln}{OMS}{zplm}{m}{n} %definindo mathcal normal
+
+\usepackage{pifont} 
+%caracteres especiais
+
+\usepackage{accents}
+
+\usepackage[round,sort,comma,numbers]{natbib} 
+%para citação no texto
+\setcitestyle{square}
+
+\usepackage{faktor} 
+%quociente de grupos
+
+\usepackage[shortlabels]{enumitem}
+% ambiente enumerate com letras
+
+\usepackage{xcolor}
+% texto colorido
+
+\usepackage{comment}
+% para comentar
+
+\usepackage{lipsum}
+
+\usepackage[makeroom]{cancel}
+%cortar elementos iguais em uma igualdade
+
+\usepackage{lmodern}
+
+\usepackage{bm} %boldsymbol substituto 
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+
+\usepackage{varwidth}
+
+\lstdefinelanguage{Sage}[]{Python}
+{morekeywords={False,sage,True},sensitive=true}
+\lstset{
+  frame=none,
+  showtabs=False,
+  showspaces=False,
+  showstringspaces=False,
+  commentstyle={\ttfamily\color{dgreencolor}},
+  keywordstyle={\ttfamily\color{dbluecolor}\bfseries},
+  stringstyle={\ttfamily\color{dgraycolor}\bfseries},
+  language=Sage,
+  basicstyle={\fontsize{10pt}{10pt}\ttfamily},
+  aboveskip=0.3em,
+  belowskip=0.1em,
+  numbers=left,
+  numberstyle=\footnotesize
+}
+\definecolor{dblackcolor}{rgb}{0.0,0.0,0.0}
+\definecolor{dbluecolor}{rgb}{0.01,0.02,0.7}
+\definecolor{dgreencolor}{rgb}{0.2,0.4,0.0}
+\definecolor{dgraycolor}{rgb}{0.30,0.3,0.30}
+\newcommand{\dblue}{\color{dbluecolor}\bf}
+\newcommand{\dred}{\color{dredcolor}\bf}
+\newcommand{\dblack}{\color{dblackcolor}\bf}
+
+\AtBeginSection{\frame{\sectionpage}}
+
+\AtBeginSection[]{
+    \ifnum\value{section}>0
+        \begin{frame}
+            \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
+                \Large \insertsection
+            \end{beamercolorbox}
+        \end{frame}
+    \fi
+}
+
+\setbeamertemplate{footline}[frame number]
+% Colocando numero de paginas no slide
+
+\hypersetup{pdfpagelayout=SinglePage}
+% Layout da pagina
+
+%\usetheme{Montpellier}
+%\usecolortheme{orchid}
+%\usetheme{Frankfurt}
+%\usecolortheme{seahorse}
+\usetheme{Darmstadt}
+\usecolortheme{beaver}
+\usefonttheme{default}
+
+% Definição de cores
+\definecolor{background-color}{RGB}{233 227 206}
+\definecolor{frametitle-color}{RGB}{213 113 0}
+\definecolor{title-color}{RGB}{90 0 0}
+%\definecolor{azulpetroleo}{RGB}{0 102 102}
+\definecolor{begeforte}{RGB}{210 180 140}
+\definecolor{laranjafraco}{RGB}{193, 133, 70}
+
+% Ajustes de cores 
+\setbeamercolor{frametitle}{fg=black,bg=frametitle-color}
+\setbeamercolor{background canvas}{bg=background-color}
+%\setbeamercolor{palette primary}{fg=black}
+\setbeamercolor{palette quaternary}{fg=title-color, bg=background-color}
+\setbeamercolor{subsection in head/foot}{fg=black, bg=begeforte}
+\setbeamercolor{block title}{fg=black, bg=laranjafraco}
+\setbeamercolor{block body}{bg=begeforte}
+
+% Configurar cabeçalho
+\setbeamertemplate{headline}
+{
+  % Linha com as bolinhas indicando as seções
+  \begin{beamercolorbox}[wd=\paperwidth,ht=6pt,dp=4pt]{section in head/foot}
+    \usebeamerfont{section in head/foot}\hfill\insertnavigation{\paperwidth}\hfill
+  \end{beamercolorbox}%
+  % Linha divisória
+  \begin{beamercolorbox}{customline}
+  \end{beamercolorbox}%
+  % Linha com o nome da subseção
+  \begin{beamercolorbox}{subsection in head/foot}
+  \end{beamercolorbox}%
+}
+\makeatother
+
+% Configurar espaço de título de um frame
+\setbeamertemplate{frametitle}
+{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=20pt,dp=8pt,leftskip=0.3cm,rightskip=0.3cm plus1fil]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}
+}
+
+% Configurar sumário
+\setbeamertemplate{section in toc}[square]
+\setbeamerfont{section number projected}{size=\normalsize}
+\setbeamercolor{section number projected}{bg=frametitle-color, fg=black}
+
+% Configurar itemize
+%\setbeamertemplate{itemize item}{\color{begeforte}}
+%\setbeamertemplate{enumerate items}{\color{begeforte}}
+
+\newcommand{\pontocirc}{%
+    \ooalign{%
+        .\cr
+        \hidewidth\kern 0.20em\raisebox{0.7ex}{\scriptsize\(\circ\)}\hidewidth\cr
+    }%
+    \kern 0.2em
+}
+\newcommand{\ordinal}[1]{#1\pontocirc}
+
+\newcommand{\disciplina}{MATEMÁTICA}
+\newcommand{\professor}{Igor Martins Silva}
+\newcommand{\instituicao}{CEFET-MG -- Campus Contagem}
+\newcommand{\ano}{2027}
+
+% Substitui \pontocirc por "º" nos metadados/título do PDF
+\makeatletter
+\@ifpackageloaded{hyperref}{%
+    \pdfstringdefDisableCommands{\def\pontocirc{º}}%
+}{%
+    \AtBeginDocument{\@ifpackageloaded{hyperref}{\pdfstringdefDisableCommands{\def\pontocirc{º}}}{}}%
+}
+\makeatother
+
+

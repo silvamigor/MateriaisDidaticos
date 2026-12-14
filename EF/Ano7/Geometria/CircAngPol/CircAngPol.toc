@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Ângulos}{4}{0}{1}
+\beamer@sectionintoc {4}{Polígonos}{6}{0}{2}
+\beamer@sectionintoc {5}{Triângulos}{8}{0}{3}
+\beamer@sectionintoc {6}{Formas circulares}{10}{0}{4}

@@ -1,0 +1,4 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{As ideias de ângulos}{4}{0}{1}
+\beamer@sectionintoc {4}{Medindo ângulos}{6}{0}{2}
+\beamer@sectionintoc {5}{Retas e segmentos de retas}{8}{0}{3}

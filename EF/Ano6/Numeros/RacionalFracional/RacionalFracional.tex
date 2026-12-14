@@ -1,0 +1,72 @@
+\documentclass[14pt,aspectratio=169,plain]{beamer}
+
+\input{../../../../Preambulo.tex}
+
+\newcommand{\assunto}{A forma fracionária de um número racional}
+\newcommand{\turma}{\ordinal{6} ano do Ensino Fundamental}
+\newcommand{\periodo}{\ordinal{1} bimestre}
+
+\hypersetup{
+    pdfauthor={\professor},
+    pdftitle={\disciplina \@ \--- \assunto \@ \--- \turma},
+}
+
+\title{\disciplina \@ \--- \assunto \@ \--- \turma}
+\author{\professor}
+\date{\periodo\ de \ano}
+
+\graphicspath{
+    {../../../Insignias/pdf/}
+}
+
+%************* INÍCIO DO DOCUMENTO *************
+\begin{document}
+
+%---------------------------------------
+\input{../../../../Capa.tex}
+%---------------------------------------
+
+%\slideinsignia{6ano-05-mestre-das-partes.pdf}{} %Poder da Pizza Partida
+
+%\slideinsignia{6ano-06-alquimista-das-fracoes.pdf}{} %Poder da Fusão
+
+\slideinsignias{6ano-05-mestre-das-partes.pdf}{6ano-06-alquimista-das-fracoes.pdf}
+
+%---------------------------------------
+\section*{Sumário}
+\label{sumario}
+\begin{frame}
+    \frametitle{Sumário}
+    \tableofcontents
+\end{frame}
+%---------------------------------------
+
+    \input{./RF-IdeiaFracao}
+    \input{./RF-FracaoPropriaImpropria}
+    \input{./RF-FormaMista}
+    \input{./RF-FracoesEquiv}
+    \input{./RF-Simplificacao}
+    \input{./RF-Comparacao}
+    \input{./RF-AdicaoSubtracao}
+    \input{./RF-Multiplicacao}
+    \input{./RF-FracaoPorcentagem}
+
+    %Referencia
+    \input{../../bibliografia6ano}
+    
+%---------------------------------------
+\section*{Fim}
+\label{fim}
+\begin{frame}
+    \only<1>{
+        \begin{center}
+            \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
+                \Large{Obrigado!}
+            \end{beamercolorbox}
+        \end{center}
+    }
+\end{frame}
+%---------------------------------------
+ 
+\end{document}
+%*************** FINAL DO DOCUMENTO ***************

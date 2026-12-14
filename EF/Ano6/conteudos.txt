@@ -1,0 +1,64 @@
+(1) Figuras geométricas espaciais (eixo: geometria)
+    - poliedros e não poliedros
+    - paralelepípedo retângulo e cubo
+    - prisma e pirâmide
+    - cone, cilindro e esfera
+(2) Sistemas de numeração (eixo: números)
+    - sistema egípicio
+    - sistema romano
+    - sistema decimal
+(3) Operações com números naturais (eixo: números e álgebra)
+    - adição
+    - subtração
+    - multiplicação
+    - divisão
+    - igualdade
+    - potenciação
+    - raiz quadrada
+    - expressões numéricas
+(4) Múltiplos e divisores (eixo: números)
+    - múltiplos de um número natural
+    - divisores de um número natural
+    - critérios de divisibilidade
+    - números primos e números compostos
+(5) A forma fracionária dos números racionais (eixo: números)
+    - as ideias de frações
+    - frações próprias e impróprias
+    - números na forma mista
+    - frações equivalentes
+    - simplificação de frações
+    - comparação de frações
+    - adição e subtração
+    - multiplicação
+    - frações e porcentagens
+(6) A forma decimal dos números racionais (eixo: números)
+    - representação decimal
+    - comparação de decimais
+    - adição e subtração
+    - multiplicação
+    - divisão
+    - forma decimal e porcentagem
+(7) Ângulos e retas (eixo: geometria)
+    - as ideias de ângulos
+    - retas e segmentos de retas
+    - medindo ângulos
+(8) Polígonos e figuras semelhantes (eixo: geometria)
+    - polígonos
+    - triângulos
+    - quadriláteros
+    - ampliação, redução e reprodução de figuras
+(9) Localização e pares ordenados (eixo: geometria)
+    - localização
+    - pares ordenados
+(10) Medidas (eixo: grandezas e medidas)
+    - grandeza comprimento
+    - grandeza área
+    - grandeza volume
+    - grandeza capacidade
+    - grandeza massa
+    - grandeza tempo
+    - grandeza temperatura
+(11) Estatística e probabilidade (eixo: estatística e probabilidade)
+    - gráficos e tabelas
+    - coleta e organização de dados
+    - probabilidade

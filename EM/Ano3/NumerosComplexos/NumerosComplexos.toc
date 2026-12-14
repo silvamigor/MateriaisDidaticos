@@ -1,0 +1,6 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Definição e exemplos de um número complexo}{4}{0}{1}
+\beamer@sectionintoc {4}{Operações com números complexos}{6}{0}{2}
+\beamer@sectionintoc {5}{Representação geométrica}{8}{0}{3}
+\beamer@sectionintoc {6}{Forma trigonométrica}{10}{0}{4}
+\beamer@sectionintoc {7}{Potenciação e radiciação}{12}{0}{5}

@@ -1,0 +1,5 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Polígonos}{4}{0}{1}
+\beamer@sectionintoc {4}{Triângulos}{6}{0}{2}
+\beamer@sectionintoc {5}{Quadriláteros}{8}{0}{3}
+\beamer@sectionintoc {6}{Ampliação, redução e reprodução de figuras}{10}{0}{4}

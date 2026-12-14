@@ -1,0 +1,8 @@
+\babel@toc {portuguese}{}\relax 
+\beamer@sectionintoc {3}{Grandeza comprimento}{4}{0}{1}
+\beamer@sectionintoc {4}{Grandeza área}{6}{0}{2}
+\beamer@sectionintoc {5}{Grandeza volume}{8}{0}{3}
+\beamer@sectionintoc {6}{Grandeza capacidade}{10}{0}{4}
+\beamer@sectionintoc {7}{Grandeza massa}{12}{0}{5}
+\beamer@sectionintoc {8}{Grandeza tempo}{14}{0}{6}
+\beamer@sectionintoc {9}{Grandeza temperatura}{16}{0}{7}
