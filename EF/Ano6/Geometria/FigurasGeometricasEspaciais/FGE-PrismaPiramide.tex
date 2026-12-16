@@ -8,9 +8,284 @@
 \label{prisma&piramide}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Prisma}
     \only<1>{
-        
+        \begin{block}{Definição}
+            Um \alert{prisma} é um poliedro com duas faces paralelas e congruentes, as
+            \alert{bases}, e cujas demais faces, as \alert{faces laterais}, são paralelogramos.
+          \end{block}
+          \vspace{13pt}
+          
+          \begin{columns}[b]
+            \column{.45\textwidth}\centering
+              \figPrismaPentagonal\\[4pt]\small Prisma reto de base pentagonal
+            \column{.45\textwidth}\centering
+              \figPrismaHexagonalObliquo\\[4pt]\small Prisma oblíquo de base hexagonal
+          \end{columns}
+          \vfill
     }
+    \only<2>{%
+      \begin{columns}[c]
+        \column{.5\textwidth}
+          \centering
+          \begin{tikzpicture}[scale=.68]
+        % Elipse externa (prismas)
+        \filldraw[fill=brown!18!white, draw=brown!65!black, thick]
+          (0,0) ellipse (2.75 and 3.65);
+        \node[font=\sffamily] at (0, 2.9) {prismas};
+
+        % Elipse intermediária (paralelepípedo)
+        \filldraw[fill=brown!36!white, draw=brown!70!black, thick]
+          (0,-0.4) ellipse (2.15 and 2.55);
+
+        % Elipse interna (cubos)
+        \filldraw[fill=brown!55!white, draw=brown!75!black, thick]
+          (0,-1.2) ellipse (1.2 and 1.15);
+        \node[font=\sffamily] at (0, -1.2) {cubos};
+
+        % Rótulo externo e seta apontando para a região intermediária
+        \draw[->, thick] (-2.95, 1.45) -- (-1.65, 1.05);
+        \node[font=\sffamily, anchor=east] at (-2.98, 1.45) {paralelepípedo};
+      \end{tikzpicture}
+
+        \column{.5\textwidth}
+          \centering
+          \figCubo[.4]\par\vspace{7pt}
+          \figParalelepipedoDeitado[0.7]\par\vspace{7pt}
+          \figPrismaHexagonal[.6]
+      \end{columns}%
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Pirâmide}
+  \begin{block}{Definição}
+    Uma \alert{pirâmide} é um poliedro com uma \alert{base} poligonal e faces laterais
+    triangulares que se encontram em um ponto, o \alert{vértice}.
+  \end{block}
+  \vfill
+  \begin{columns}[b]
+    \column{.45\textwidth}\centering
+      \figPiramideQuadrangular\\[4pt]\small Pirâmide reta de base quadrada
+    \column{.45\textwidth}\centering
+      \figPiramidePentagonalObliqua\\[4pt]\small Pirâmide oblíqua de base pentagonal
+  \end{columns}
+  \vfill
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Planificação}
+    \only<1>{
+        \begin{columns}[b]
+            \column{.5\textwidth}\centering
+              \figPrismaPentagonalCotas
+            \column{.5\textwidth}\centering
+              \planPrismaPentagonal
+        \end{columns}
+    }
+    \only<2>{
+        \begin{columns}[b]
+            \column{.5\textwidth}\centering
+              \figPiramideQuadrangularCotas
+            \column{.5\textwidth}\centering
+              \planPiramideQuadrangular
+        \end{columns}
+    }
+\end{frame}
+%---------------------------------------
+
+% Caso ainda não tenha macros 3D específicas para esses 4 sólidos:
+\newcommand{\solPiramideQuadradaFGEPP}[1][0.55]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.8,-0.35);
+  \coordinate (C) at (2.7,0.55);
+  \coordinate (D) at (0.9,0.9);
+  \coordinate (V) at (1.35,2.4);
+
+  \fill[azulF] (A)--(B)--(V)--cycle;
+  \fill[azulF!70!white] (B)--(C)--(V)--cycle;
+  \draw[dashed, black] (D)--(A) (D)--(C) (D)--(V);
+  \draw[thick, black] (A)--(B)--(C) (A)--(V) (B)--(V) (C)--(V);
+\end{tikzpicture}}
+
+\newcommand{\solPrismaHexagonalFGEPP}[1][0.52]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  \def\h{1.75}
+  % Base inferior (hexágono em perspectiva)
+  \coordinate (A1) at (0.2,0.3);
+  \coordinate (B1) at (0.9,-0.25);
+  \coordinate (C1) at (2.1,-0.25);
+  \coordinate (D1) at (2.8,0.3);
+  \coordinate (E1) at (2.1,0.85);
+  \coordinate (F1) at (0.9,0.85);
+
+  % Base superior
+  \coordinate (A2) at (0.2,{0.3+\h});
+  \coordinate (B2) at (0.9,{-0.25+\h});
+  \coordinate (C2) at (2.1,{-0.25+\h});
+  \coordinate (D2) at (2.8,{0.3+\h});
+  \coordinate (E2) at (2.1,{0.85+\h});
+  \coordinate (F2) at (0.9,{0.85+\h});
+
+  \fill[azulF] (A1)--(B1)--(B2)--(A2)--cycle
+               (B1)--(C1)--(C2)--(B2)--cycle
+               (C1)--(D1)--(D2)--(C2)--cycle;
+  \fill[azulF!65!white] (A2)--(B2)--(C2)--(D2)--(E2)--(F2)--cycle;
+
+  \draw[dashed, black] (A1)--(F1)--(E1)--(D1) (F1)--(F2) (E1)--(E2);
+  \draw[thick, black]
+    (A1)--(B1)--(C1)--(D1)
+    (A2)--(B2)--(C2)--(D2)--(E2)--(F2)--cycle
+    (A1)--(A2) (B1)--(B2) (C1)--(C2) (D1)--(D2);
+\end{tikzpicture}}
+
+\newcommand{\solPiramideTriangularFGEPP}[1][0.58]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  \coordinate (A) at (0.2,0);
+  \coordinate (B) at (2.2,-0.25);
+  \coordinate (C) at (1.35,0.85);
+  \coordinate (V) at (1.2,2.25);
+
+  \fill[azulF] (A)--(B)--(V)--cycle;
+  \fill[azulF!70!white] (B)--(C)--(V)--cycle;
+  \draw[thick, black] (A)--(C) (C)--(V);
+  \draw[thick, black] (A)--(B)--(C) (A)--(V) (B)--(V);
+\end{tikzpicture}}
+
+\newcommand{\solPrismaTriangularFGEPP}[1][0.56]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  \def\h{1.75}
+  % Base inferior: A1 (frente-esquerda), B1 (frente-direita), C1 (fundo)
+  \coordinate (A1) at (0.2,0.1);
+  \coordinate (B1) at (2.2,-0.2);
+  \coordinate (C1) at (1.25,0.85);
+
+  % Base superior
+  \coordinate (A2) at (0.2,{0.1+\h});
+  \coordinate (B2) at (2.2,{-0.2+\h});
+  \coordinate (C2) at (1.25,{0.85+\h});
+
+  % Preenchimento das faces (base inferior, faces laterais e base superior)
+  \fill[azulF!55!white] (A1)--(B1)--(C1)--cycle;
+  \fill[azulF] (A1)--(B1)--(B2)--(A2)--cycle;
+  \fill[azulF!82!white] (B1)--(C1)--(C2)--(B2)--cycle;
+  \fill[azulF!70!white] (A2)--(B2)--(C2)--cycle;
+
+  % Arestas ocultas na base e aresta vertical posterior (tracejadas)
+  \draw[dashed, black] (A1)--(C1) (B1)--(C1) (C1)--(C2);
+
+  % Arestas visíveis (contínuas)
+  \draw[thick, black]
+    (A1)--(B1)
+    (A2)--(B2)--(C2)--cycle
+    (A1)--(A2) (B1)--(B2);
+\end{tikzpicture}}
+
+% a) Planificação de pirâmide de base quadrada (quadrado central de lado 1.4 e 4 triângulos)
+\newcommand{\planPiramideQuadradaFGEPP}[1][0.85]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  \filldraw[fill=azulF, draw=black, thick]
+    (0,0) rectangle (1.4,1.4)
+    (0,1.4) -- (0.7,2.45) -- (1.4,1.4) -- cycle
+    (0,0) -- (0.7,-1.05) -- (1.4,0) -- cycle
+    (0,0) -- (-1.05,0.7) -- (0,1.4) -- cycle
+    (1.4,0) -- (2.45,0.7) -- (1.4,1.4) -- cycle;
+\end{tikzpicture}}
+
+% b) Planificação de prisma de base hexagonal (6 quadrados em faixa e 2 hexágonos regulares)
+\newcommand{\planPrismaHexagonalFGEPP}[1][0.68]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  \def\s{1.0}
+  % Faixa de 6 faces laterais quadradas
+  \foreach \i in {0,...,5} {
+    \filldraw[fill=azulF, draw=black, thick]
+      (\i*\s, 0) rectangle ({(\i+1)*\s}, \s);
+  }
+  % Hexágono superior apoiado no 3º quadrado (x de 2s a 3s, y = s)
+  % Lado do hexágono = s -> apótema = s*sqrt(3)/2
+  \pgfmathsetmacro{\ap}{0.866025*\s}
+  \filldraw[fill=azulF, draw=black, thick]
+    (2*\s, \s) -- (3*\s, \s)
+    -- ({3.5*\s}, {\s + \ap})
+    -- (3*\s, {\s + 2*\ap})
+    -- (2*\s, {\s + 2*\ap})
+    -- ({1.5*\s}, {\s + \ap}) -- cycle;
+
+  % Hexágono inferior apoiado no 3º quadrado (x de 2s a 3s, y = 0)
+  \filldraw[fill=azulF, draw=black, thick]
+    (2*\s, 0) -- (3*\s, 0)
+    -- ({3.5*\s}, {-\ap})
+    -- (3*\s, {-2*\ap})
+    -- (2*\s, {-2*\ap})
+    -- ({1.5*\s}, {-\ap}) -- cycle;
+\end{tikzpicture}}
+
+% c) Planificação de tetraedro / pirâmide triangular (triângulo central e 3 triângulos externos)
+\newcommand{\planPiramideTriangularFGEPP}[1][0.85]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  % Triângulo central (base)
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.6,0);
+  \coordinate (C) at (0.8,1.3856);
+  \filldraw[fill=azulF, draw=black, thick] (A)--(B)--(C)--cycle;
+  % Três triângulos laterais rebatidos para fora
+  \filldraw[fill=azulF, draw=black, thick] (A)--(B)--(0.8,-1.3856)--cycle;
+  \filldraw[fill=azulF, draw=black, thick] (A)--(C)--(-0.8,1.3856)--cycle;
+  \filldraw[fill=azulF, draw=black, thick] (B)--(C)--(2.4,1.3856)--cycle;
+\end{tikzpicture}}
+
+% d) Planificação de prisma de base triangular (3 retângulos laterais e 2 triângulos)
+\newcommand{\planPrismaTriangularFGEPP}[1][0.8]{%
+\begin{tikzpicture}[scale=#1, line join=round]
+  % 3 faces laterais retangulares (largura 1.1, altura 1.7)
+  \foreach \i in {0,1,2} {
+    \filldraw[fill=azulF, draw=black, thick]
+      (\i*1.1, 0) rectangle ({(\i+1)*1.1}, 1.7);
+  }
+  % Base superior (triângulo apoiado no retângulo do meio: x de 1.1 a 2.2, y = 1.7)
+  \filldraw[fill=azulF, draw=black, thick]
+    (1.1, 1.7) -- (2.2, 1.7) -- (1.65, 2.75) -- cycle;
+  % Base inferior (triângulo apoiado no retângulo do meio: x de 1.1 a 2.2, y = 0)
+  \filldraw[fill=azulF, draw=black, thick]
+    (1.1, 0) -- (2.2, 0) -- (1.65, -1.05) -- cycle;
+\end{tikzpicture}}
+
+%---------------------------------------
+\begin{frame}{Exercício}
+    Determine o sólido geométrico a partir da planificação.
+    \vspace{13pt}
+    
+    \begin{columns}[c]
+      \column{.25\textwidth}\centering
+        \planPiramideQuadradaFGEPP[0.52]
+      \column{.25\textwidth}\centering
+        \planPrismaHexagonalFGEPP[0.42]
+      \column{.25\textwidth}\centering
+        \planPiramideTriangularFGEPP[0.52]
+      \column{.25\textwidth}\centering
+        \planPrismaTriangularFGEPP[0.48]
+    \end{columns}%
+  \vspace{13pt}
+
+  % Linha inferior: figuras em 3D com o nome embaixo
+  \visible<2>{%
+    \begin{columns}[c]
+      \column{.25\textwidth}\centering
+        \solPiramideQuadradaFGEPP[0.52]\\[4pt]
+        {\small Pirâmide de\\base quadrada}
+      \column{.25\textwidth}\centering
+        \solPrismaHexagonalFGEPP[0.48]\\[4pt]
+        {\small Prisma de\\base hexagonal}
+      \column{.25\textwidth}\centering
+        \solPiramideTriangularFGEPP[0.54]\\[4pt]
+        {\small Pirâmide de\\base triangular}
+      \column{.25\textwidth}\centering
+        \solPrismaTriangularFGEPP[0.52]\\[4pt]
+        {\small Prisma de\\base triangular}
+    \end{columns}%
+  }
 \end{frame}
 %---------------------------------------

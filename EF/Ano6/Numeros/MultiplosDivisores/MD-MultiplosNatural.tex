@@ -8,9 +8,209 @@
 \label{multiplos}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Exemplos}
     \only<1>{
+        \textbf{Exemplo 1}.
+        \vspace{13pt}
         
+        Uma granja organiza seus ovos em embalagens com 6 unidades.
+        \vspace{13pt}
+        
+        \hspace{20pt} - Quantos ovos são necessários para preencher 2 embalagens?
+        \vspace{13pt}
+        
+        \hspace{20pt} - E 5 embalagens?
+        \vspace{13pt}
+    }
+    \only<2>{
+        \textbf{Exemplo 2}.
+        \vspace{13pt}
+        
+        Em um jogo, um jogador ganha 5 pontos sempre que completa uma rodada.
+        \vspace{13pt}
+        
+        \hspace{20pt} - Quantos pontos terá depois de 3 rodadas?
+        \vspace{13pt}
+        
+        \hspace{20pt} - Quais pontuações são possíveis?
+        \vspace{13pt}
     }
 \end{frame}
 %---------------------------------------
+
+
+%---------------------------------------
+\begin{frame}{Múltiplos}
+    \only<1>{
+        \(\scriptstyle\bullet\) Paula coleciona miniaturas de carros. Para saber quantas miniaturas tem, ela está contando de 3 em 3, a partir do 0.
+        \vspace{13pt}
+        
+        \(\scriptstyle\bullet\) A sequência
+        \[
+            0, 3, 6, 9, 12, 15, 18, \ldots
+        \]
+        é a sequência dos números naturais \textbf{múltiplos} de \(3\).
+        \vspace{13pt}
+        
+        \(\scriptstyle\bullet\) Denotamos essa sequência por \(m(3)\).
+    }
+    \only<2-10>{
+        \(\scriptstyle\bullet\) Determine:
+        \vspace{20pt}
+        
+        \begin{columns}[b]
+            \column{.5\textwidth}\raggedright
+            \(m(4) = \visible<3-10>{ 0, 4, 8, 12, 16, 20, \ldots}\) \\[13pt] \(\visible<6-10>{m(1) = \visible<7-10>{ 0, 1, 2, 3, 4, 5, \ldots}}\)
+            \column{.5\textwidth}\raggedright
+             \(\visible<4-10>{m(5) = \visible<5-10>{ 0, 5, 10, 15, 20, 25, \ldots}}\)\\[13pt] \(\visible<8-10>{m(0) = \visible<9-10>{ 0}}\)
+        \end{columns}
+        \vspace{13pt}
+        
+        \visible<10>{
+            \(\scriptstyle\bullet\) Observe que:
+            \vspace{7pt}
+            
+            \hspace{20pt} - O primeiro termo da sequência dos múltiplos de um número natural é sempre o 0.
+            \vspace{7pt}
+            
+            \hspace{20pt} - A sequência dos múltiplos de um número natural diferente de 0 não tem fim, é infinita.
+        }
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{É múltiplo ou não é?}
+    \only<1>{
+        Para saber se um número natural é múltiplo de outro número natural, basta efetuar uma divisão entre eles.
+    }
+    \only<2-7>{
+        \begin{center}
+        \begin{tikzpicture}[scale=0.72, line cap=round]
+        % Passo: dividendo, divisor, chave e arco em 34
+            \visible<2->{%
+              \node at (1, 4) {$3$};
+              \node at (2, 4) {$4$};
+              \node at (3, 4) {$3$};
+              \node at (4.3, 4) {$7$};
+              \draw[thick] (1.05, 4.32) to[bend left=42] (1.95, 4.32);
+              \draw[thick] (3.65, 4.45) -- (3.65, 0.35);
+              \draw[thick] (3.65, 3.65) -- (4.95, 3.65);
+            }
+
+            % Passo: primeiro algarismo do quociente (4) e - 28
+            \visible<3->{%
+              \node at (4.12, 3.25) {$4$};
+              \node at (0, 3.25) {$-$};
+              \node at (1, 3.25) {$2$};
+              \node at (2, 3.25) {$8$};
+            }
+
+            % Passo: traço e resto 06
+            \visible<4->{%
+              \draw[thick] (-0.35, 2.88) -- (2.45, 2.88);
+              \node at (1, 2.45) {$0$};
+              \node at (2, 2.45) {$6$};
+            }
+
+            % Passo: baixa o 3, segundo algarismo do quociente (9) e - 63
+            \visible<5->{%
+              \node at (3, 2.45) {$3$};
+              \node at (4.52, 3.25) {$9$};
+              \node at (1, 1.65) {$-$};
+              \node at (2, 1.65) {$6$};
+              \node at (3, 1.65) {$3$};
+            }
+
+            % Passo: traço e resto final 00
+            \visible<6->{%
+              \draw[thick] (0.65, 1.28) -- (3.45, 1.28);
+              \node at (2, 0.85) {$0$};
+              \node at (3, 0.85) {$0$};
+            }
+        \end{tikzpicture}
+        \end{center}
+        \vspace{13pt}
+        
+        % Passo: conclusão
+        \visible<7->{%
+            Logo,
+            \[
+                343 = 7 \times 49,
+            \]
+            ou seja, 343 é \textbf{múltiplo} de 7. Em particular, 343 também é múltiplo de 49.
+        }
+    }
+    \only<8-13>{
+        \centering
+  \begin{tikzpicture}[scale=0.65, line cap=round, line join=round]
+    % Passo <1>: dividendo (362), divisor (7), chave e arco em 36
+    \visible<1->{%
+      \node at (1, 4) {$3$};
+      \node at (2, 4) {$6$};
+      \node at (3, 4) {$2$};
+      \node at (4.3, 4) {$7$};
+      \draw[thick] (1.05, 4.32) to[bend left=42] (1.95, 4.32);
+      \draw[thick] (3.65, 4.45) -- (3.65, 0.35);
+      \draw[thick] (3.65, 3.65) -- (4.95, 3.65);
+    }
+
+    % Passo <2>: primeiro algarismo do quociente (5) e - 35
+    \visible<2->{%
+      \node at (4.12, 3.25) {$5$};
+      \node at (0, 3.25) {$-$};
+      \node at (1, 3.25) {$3$};
+      \node at (2, 3.25) {$5$};
+    }
+
+    % Passo <3>: traço e resto 01
+    \visible<3->{%
+      \draw[thick] (-0.35, 2.88) -- (2.45, 2.88);
+      \node at (1, 2.45) {$0$};
+      \node at (2, 2.45) {$1$};
+    }
+
+    % Passo <4>: baixa o 2, segundo algarismo do quociente (1) e - 7
+    \visible<4->{%
+      \node at (3, 2.45) {$2$};
+      \node at (4.52, 3.25) {$1$};
+      \node at (2, 1.65) {$-$};
+      \node at (3, 1.65) {$7$};
+    }
+
+    % Passo <5>: traço e resto final 05
+    \visible<5->{%
+      \draw[thick] (1.65, 1.28) -- (3.45, 1.28);
+      \node at (2, 0.85) {$0$};
+      \node at (3, 0.85) {\alert{$5$}};
+    }
+
+    % Passo <6>: seta para a direita e igualdade resultante
+    \visible<6->{%
+      \draw[->, very thick, line cap=round] (5.2, 2.2) -- (6.35, 2.2);
+      \node[anchor=west, align=left, font=\small] at (6.5, 2.2) {%
+        $362 = 7 \times 51 + 5$\\[4pt]
+        {\footnotesize $(\text{dividendo} = \text{divisor} \times \text{quociente} + \text{resto})$}
+      };
+    }
+
+    % Passo <7>: conclusão sobre múltiplos
+    \visible<7->{%
+      \node[align=center, font=\small] at (2.15, -0.35)
+        {362 não é múltiplo de 7 e não é múltiplo de 51\\(divisão não exata, com resto 5).};
+    }
+  \end{tikzpicture}
+        \vspace{13pt}
+        
+        % Passo: conclusão
+        \visible<13->{
+            Logo, 362 \textbf{não} é múltiplo de 7 e também não é múltiplo de 51.
+            Logo, 362 não é múltiplo de 7 e não é múltiplo de 51 (divisão não exata, com resto 5).
+        }
+    }
+\end{frame}
+%---------------------------------------
+
+\begin{frame}{Divisão não exata e relação fundamental}
+  
+\end{frame}

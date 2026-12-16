@@ -1,0 +1,151 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%       
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Poliedros}
+\label{poliedros}
+
+%---------------------------------------
+\begin{frame}{Poliedros}
+    \only<1>{
+        \begin{block}{Definição}
+            Um \alert{poliedro} é um sólido geométrico cuja superfície é formada apenas por \alert{faces planas}, cada uma delas uma região poligonal.
+        \end{block}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exemplos}
+    \only<1>{
+        \textbf{Exemplos de poliedros convexos}. \\[13pt]
+        
+        \begin{columns}[b]
+            \column{.3\textwidth}\centering
+            \figParalelepipedo\\[4pt]\small Paralelepípedo
+            \column{.3\textwidth}\centering
+            \figPrismaHexagonal\\[4pt]\small Prisma hexagonal
+            \column{.3\textwidth}\centering
+            \figPiramideQuadrangular\\[4pt]\small Pirâmide
+        \end{columns}
+        \vspace{13pt}
+        
+        \textbf{Observação}. Um poliedro é \alert{convexo} quando o segmento de reta que une quaisquer dois de seus pontos está inteiramente contido nele.
+    }
+    \only<2>{
+        \textbf{Exemplos de poliedros não convexos (ou côncavos)}. \\[13pt]
+        
+        \begin{columns}[b]
+            \column{.4\textwidth}\centering
+            \figPrismaLSeg\\[4pt]\small Prisma de base em L
+            \column{.4\textwidth}\centering
+             \figMoldura{\segMoldura}\\[4pt]\small Poliedro com um buraco
+        \end{columns}
+        \vspace{13pt}
+        
+        \textbf{Observação}. Um poliedro é \alert{não convexo} (ou côncavo) quando existem dois de seus pontos tais que o segmento que os une \alert{não está inteiramente contido} nele.
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Faces, arestas e vértices}
+    \only<1>{
+        Em um poliedro, as \textbf{faces} se encontram em \textbf{arestas}, e as arestas em \textbf{vértices}.
+        \vspace{13pt}
+
+        \centering
+        \begin{tikzpicture}[scale=0.8, line join=round, >=stealth]
+          % vértices
+          \coordinate (A) at (0,0);
+          \coordinate (B) at (3,0);
+          \coordinate (C) at (3,3);
+          \coordinate (D) at (0,3);
+          \coordinate (T) at (1.5,4.1);   % vértice de trás, em cima
+          \coordinate (V) at (1.5,1.1);   % vértice de trás, embaixo (oculto)
+
+          % faces
+          \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+          \fill[azulT] (D)--(C)--(T)--cycle;
+
+          % arestas ocultas
+          \draw[dashed] (T)--(V);
+          \draw[dashed] (V)--(A);
+          \draw[dashed] (V)--(B);
+
+          % arestas visíveis
+          \draw[thick] (A)--(B)--(C)--(D)--cycle;
+          \draw[thick] (D)--(T)--(C);
+
+          % vértice destacado
+          \fill[red] (C) circle (2pt);
+
+          % rótulos com setas
+          \node[right] at (3.7,3)   {vértice};
+          \draw[->] (3.65,3)   -- (3.1,3);
+
+          \node[right] at (3.7,1.5) {aresta};
+          \draw[->] (3.65,1.5) -- (3.05,1.5);
+
+          \node[right] at (3.7,0.5) {face};
+          \draw[->] (3.65,0.5) -- (1.7,0.5);
+        \end{tikzpicture}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Fórmula de Euler}
+    \only<1-6>{
+        Conte os vértices (V), as faces (F) e as arestas (A).
+        \vspace{13pt}
+
+        \begin{columns}[b]
+            \column{.24\textwidth}\centering
+            \figParalelepipedo[0.5]\\[13pt]
+            \VFA{8}{6}{12}{2}{2}{2}
+            \column{.24\textwidth}\centering
+            \figPrismaHexagonal[0.5]\\[13pt]
+            \VFA{12}{8}{18}{3}{3}{3}
+            \column{.24\textwidth}\centering
+            \figPiramideQuadrangular[0.5]\\[13pt]
+            \VFA{5}{5}{8}{4}{4}{4}
+            \column{.24\textwidth}\centering
+            \figPrismaL[0.5]\\[13pt]
+            \VFA{12}{8}{18}{5}{5}{5}
+        \end{columns}
+
+        \vspace{6pt}
+        \uncover<6->{%
+          \begin{center}
+            \(\boxed{V + F - A = 2}\)
+          \end{center}}
+        \vfill
+    }
+    \only<7>{
+        \begin{block}{Fórmula de Euler}
+            Em todo poliedro \alert{sem buracos}, vale a seguinte fórmula
+            \[
+                V + F - A = 2.
+            \]
+        \end{block}
+    }
+    \only<8-11>{
+        E se o poliedro tiver um buraco?
+        \vspace{13pt}
+        
+        \begin{columns}[c]
+        \column{.4\textwidth}\centering
+          \figMoldura{}
+        \column{.6\textwidth}
+          \begin{enumerate}[\(\bullet\)]
+            \item<9-> $V = 16$, \; $A = 32$, \; $F = 16$;\\[13pt]
+            \item<10-> $V + F - A = 16 + 16 - 32 = \alert{0}$;\\[13pt]
+            \item<11-> A fórmula de Euler \alert{não} vale.
+          \end{enumerate}
+      \end{columns}
+    }
+\end{frame}
+%---------------------------------------

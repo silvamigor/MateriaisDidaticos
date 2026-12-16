@@ -4,13 +4,82 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Paralelepípedo retângulo e cubo}
+\section[Bloco retangular]{Paralelepípedo retângulo e cubo}
 \label{paraRet&cubo}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Paralelepípedo retângulo}
+  \begin{columns}[c]
+    \column{.4\textwidth}\centering
+      \figParalelepipedoCotas
+    \column{.6\textwidth}
+      \begin{enumerate}[\(\bullet\)]
+        \item É um poliedro com \alert{6 faces}, todas retangulares;\\[13pt]
+        \item Possui \alert{8 vértices} e \alert{12 arestas};\\[13pt]
+        \item Suas três dimensões são o \alert{comprimento}, a \alert{largura} e a \alert{altura}.
+      \end{enumerate}
+  \end{columns}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Cubo}
+  \begin{columns}[c]
+    \column{.4\textwidth}\centering
+      \figCuboCotas
+    \column{.6\textwidth}
+      \begin{enumerate}[\(\bullet\)]
+        \item É um paralelepípedo retângulo com comprimento, largura e altura \alert{iguais}, com a mesma medida $a$;\\[13pt]
+        \item Todo cubo é um paralelepípedo retângulo, mas nem todo paralelepípedo retângulo é um cubo.
+      \end{enumerate}
+  \end{columns}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Planificação}
     \only<1>{
-        
+        \begin{block}{Definição}
+            A \alert{planificação} de um sólido é a figura plana obtida ao ``abrir'' a sua superfície e estendê-la sobre um plano.
+        \end{block}
+    }
+    \only<2>{
+        \begin{columns}[b]
+            \column{.5\textwidth}\centering
+              \figParalelepipedoCotasMed
+            \column{.5\textwidth}\centering
+              \planParalelepipedo
+        \end{columns}
+    }
+    \only<3>{
+        \begin{columns}[b]
+            \column{.5\textwidth}\centering
+              \figCuboCotas
+            \column{.5\textwidth}\centering
+              \planCubo
+        \end{columns}
+    }
+    \only<4>{
+        \centering
+        O cubo possui \alert{11 planificações} diferentes.
+
+        \vfill
+        % linha 1: faixa de 4 quadrados, com um quadrado acima e outro abaixo
+        \netCubo{0/1,1/1,2/1,3/1,0/2,0/0}\quad
+        \netCubo{0/1,1/1,2/1,3/1,0/2,1/0}\quad
+        \netCubo{0/1,1/1,2/1,3/1,0/2,2/0}\quad
+        \netCubo{0/1,1/1,2/1,3/1,0/2,3/0}\\[10pt]
+
+        % linha 2: cruz, mais uma de faixa de 4, a escada 2-2-2 e a primeira 2-3-1
+        \netCubo{0/1,1/1,2/1,3/1,1/2,1/0}\quad
+        \netCubo{0/1,1/1,2/1,3/1,1/2,2/0}\quad
+        \netCubo{0/2,1/2,1/1,2/1,2/0,3/0}\quad
+        \netCubo{1/1,2/1,3/1,0/2,1/2,1/0}\\[10pt]
+
+        % linha 3: as outras duas 2-3-1 e a 3-3
+        \netCubo{1/1,2/1,3/1,0/2,1/2,2/0}\quad
+        \netCubo{1/1,2/1,3/1,0/2,1/2,3/0}\quad
+        \netCubo{0/1,1/1,2/1,2/0,3/0,4/0}
     }
 \end{frame}
 %---------------------------------------

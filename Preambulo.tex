@@ -82,7 +82,8 @@
 
 \usepackage{tikz} 
 %fazer desenhos
-\usetikzlibrary{matrix,arrows,patterns,snakes, decorations.pathreplacing,3d}
+\usetikzlibrary{matrix,arrows,patterns,snakes, decorations.pathreplacing,3d, calc}
+\usetikzlibrary{arrows.meta}
 
 \usepackage{animate}
 
@@ -154,23 +155,7 @@
 
 \usepackage{varwidth}
 
-\lstdefinelanguage{Sage}[]{Python}
-{morekeywords={False,sage,True},sensitive=true}
-\lstset{
-  frame=none,
-  showtabs=False,
-  showspaces=False,
-  showstringspaces=False,
-  commentstyle={\ttfamily\color{dgreencolor}},
-  keywordstyle={\ttfamily\color{dbluecolor}\bfseries},
-  stringstyle={\ttfamily\color{dgraycolor}\bfseries},
-  language=Sage,
-  basicstyle={\fontsize{10pt}{10pt}\ttfamily},
-  aboveskip=0.3em,
-  belowskip=0.1em,
-  numbers=left,
-  numberstyle=\footnotesize
-}
+
 \definecolor{dblackcolor}{rgb}{0.0,0.0,0.0}
 \definecolor{dbluecolor}{rgb}{0.01,0.02,0.7}
 \definecolor{dgreencolor}{rgb}{0.2,0.4,0.0}
@@ -277,5 +262,3 @@
     \AtBeginDocument{\@ifpackageloaded{hyperref}{\pdfstringdefDisableCommands{\def\pontocirc{º}}}{}}%
 }
 \makeatother
-
-

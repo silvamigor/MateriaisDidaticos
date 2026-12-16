@@ -1,0 +1,810 @@
+% Cores (poliedros em azul, corpos redondos em laranja, como no livro)
+\definecolor{azulF}{RGB}{0,172,214}   % face frontal
+\definecolor{azulE}{RGB}{0,122,152}   % face lateral (escura)
+\definecolor{azulT}{RGB}{64,196,232}  % face superior (clara)
+\definecolor{lar}{RGB}{245,110,60}
+\definecolor{larC}{RGB}{250,145,105}  % laranja claro
+\definecolor{larE}{RGB}{200,60,20}    % laranja escuro
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- PRISMAS ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ----------
+\newcommand{\figParalelepipedo}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);     \coordinate (B) at (1.4,0);
+  \coordinate (C) at (1.4,3.2); \coordinate (D) at (0,3.2);
+  \coordinate (E) at (.7,.6);   \coordinate (F) at (2.1,.6);
+  \coordinate (G) at (2.1,3.8); \coordinate (H) at (.7,3.8);
+  \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+  \fill[azulT] (D)--(C)--(G)--(H)--cycle;
+  \fill[azulE] (B)--(F)--(G)--(C)--cycle;
+  \draw[dashed] (E)--(A); \draw[dashed] (E)--(F); \draw[dashed] (E)--(H);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (D)--(H)--(G)--(C);
+  \draw[thick] (G)--(F)--(B);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figParalelepipedoDeitado}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);      \coordinate (B) at (3.2,0);
+  \coordinate (C) at (3.2,1.4);  \coordinate (D) at (0,1.4);
+  \coordinate (E) at (.7,.6);    \coordinate (F) at (3.9,.6);
+  \coordinate (G) at (3.9,2);    \coordinate (H) at (.7,2);
+  \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+  \fill[azulT] (D)--(C)--(G)--(H)--cycle;
+  \fill[azulE] (B)--(F)--(G)--(C)--cycle;
+  \draw[dashed] (E)--(A);
+  \draw[dashed] (E)--(F);
+  \draw[dashed] (E)--(H);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (D)--(H)--(G)--(C);
+  \draw[thick] (G)--(F)--(B);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figParalelepipedoCotas}[1][0.75]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);     \coordinate (B) at (4,0);
+  \coordinate (C) at (4,2);     \coordinate (D) at (0,2);
+  \coordinate (E) at (1.1,.75); \coordinate (F) at (5.1,.75);
+  \coordinate (G) at (5.1,2.75);\coordinate (H) at (1.1,2.75);
+  \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+  \fill[azulT] (D)--(C)--(G)--(H)--cycle;
+  \fill[azulE] (B)--(F)--(G)--(C)--cycle;
+  \draw[dashed] (E)--(A);
+  \draw[dashed] (E)--(F);
+  \draw[dashed] (E)--(H);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (D)--(H)--(G)--(C);
+  \draw[thick] (G)--(F)--(B);
+  % cotas
+  \draw[|<->|] (0,-.45)--(4,-.45)      node[midway,below]{comprimento};
+  \draw[|<->|] (4.35,-.3)--(5.45,.45)  node[midway,below right]{largura};
+  \draw[|<->|] (5.55,.75)--(5.55,2.75) node[midway,right]{altura};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figParalelepipedoCotasMed}[1][0.75]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);     \coordinate (B) at (4,0);
+  \coordinate (C) at (4,2);     \coordinate (D) at (0,2);
+  \coordinate (E) at (1.1,.75); \coordinate (F) at (5.1,.75);
+  \coordinate (G) at (5.1,2.75);\coordinate (H) at (1.1,2.75);
+  \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+  \fill[azulT] (D)--(C)--(G)--(H)--cycle;
+  \fill[azulE] (B)--(F)--(G)--(C)--cycle;
+  \draw[dashed] (E)--(A);
+  \draw[dashed] (E)--(F);
+  \draw[dashed] (E)--(H);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (D)--(H)--(G)--(C);
+  \draw[thick] (G)--(F)--(B);
+  % cotas
+  \node[below] at (2,-.15) {\(c\)};
+  \node[below right] at (4.5, 0.3) {\(\ell\)};
+  \node[right] at (5.1, 1.75) {\(h\)};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figCubo}[1][0.8]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);    \coordinate (B) at (2.4,0);
+  \coordinate (C) at (2.4,2.4);\coordinate (D) at (0,2.4);
+  \coordinate (E) at (1,.7);   \coordinate (F) at (3.4,.7);
+  \coordinate (G) at (3.4,3.1);\coordinate (H) at (1,3.1);
+  \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+  \fill[azulT] (D)--(C)--(G)--(H)--cycle;
+  \fill[azulE] (B)--(F)--(G)--(C)--cycle;
+  \draw[dashed] (E)--(A);
+  \draw[dashed] (E)--(F);
+  \draw[dashed] (E)--(H);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (D)--(H)--(G)--(C);
+  \draw[thick] (G)--(F)--(B);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figCuboCotas}[1][0.8]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);    \coordinate (B) at (2.4,0);
+  \coordinate (C) at (2.4,2.4);\coordinate (D) at (0,2.4);
+  \coordinate (E) at (1,.7);   \coordinate (F) at (3.4,.7);
+  \coordinate (G) at (3.4,3.1);\coordinate (H) at (1,3.1);
+  \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+  \fill[azulT] (D)--(C)--(G)--(H)--cycle;
+  \fill[azulE] (B)--(F)--(G)--(C)--cycle;
+  \draw[dashed] (E)--(A);
+  \draw[dashed] (E)--(F);
+  \draw[dashed] (E)--(H);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (D)--(H)--(G)--(C);
+  \draw[thick] (G)--(F)--(B);
+  \node[below] at (1.2,0) {$a$};
+  \node[below right] at (2.9,.35) {$a$};
+  \node[right] at (3.4,1.9) {$a$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPrismaTriangular}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);     \coordinate (B) at (3,0);
+  \coordinate (C) at (3,3);     \coordinate (D) at (0,3);
+  \coordinate (T) at (1.5,4.1); % vértice de trás, em cima
+  \coordinate (V) at (1.5,1.1); % vértice de trás, embaixo (oculto)
+  \fill[azulF] (A)--(B)--(C)--(D)--cycle;
+  \fill[azulT] (D)--(C)--(T)--cycle;
+  \draw[dashed] (T)--(V);
+  \draw[dashed] (V)--(A);
+  \draw[dashed] (V)--(B);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[thick] (D)--(T)--(C);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPrismaTriangularDeitado}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);      \coordinate (B) at (3,0);
+  \coordinate (P) at (1.5,2.6);
+  \coordinate (A') at (3.2,1);   \coordinate (B') at (6.2,1);
+  \coordinate (P') at (4.7,3.6);
+  \fill[azulT] (B)--(B')--(P')--(P)--cycle;
+  \fill[azulF] (A)--(B)--(P)--cycle;
+  \draw[dashed] (A)--(A'); \draw[dashed] (A')--(B'); \draw[dashed] (A')--(P');
+  \draw[thick] (A)--(B)--(P)--cycle;
+  \draw[thick] (B)--(B')--(P')--(P);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPrismaPentagonal}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \foreach \k in {0,...,4}{
+    \coordinate (t\k) at ({1.3*cos(234+72*\k)},{0.45*sin(234+72*\k)+2.6});
+    \coordinate (b\k) at ({1.3*cos(234+72*\k)},{0.45*sin(234+72*\k)});
+  }
+  \fill[azulF] (b4)--(b0)--(t0)--(t4)--cycle;
+  \fill[azulF] (b0)--(b1)--(t1)--(t0)--cycle;
+  \fill[azulE] (b1)--(b2)--(t2)--(t1)--cycle;
+  \fill[azulT] (t0)--(t1)--(t2)--(t3)--(t4)--cycle;
+  \draw[dashed] (b2)--(b3)--(b4);
+  \draw[dashed] (b3)--(t3);
+  \draw[thick] (t0)--(t1)--(t2)--(t3)--(t4)--cycle;
+  \draw[thick] (b4)--(b0)--(b1)--(b2);
+  \foreach \k in {0,1,2,4}{\draw[thick] (t\k)--(b\k);}
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPrismaPentagonalCotas}[1][0.8]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \foreach \k in {0,...,4}{
+    \coordinate (t\k) at ({1.3*cos(234+72*\k)},{0.45*sin(234+72*\k)+2.6});
+    \coordinate (b\k) at ({1.3*cos(234+72*\k)},{0.45*sin(234+72*\k)});
+  }
+  \fill[azulF] (b4)--(b0)--(t0)--(t4)--cycle;
+  \fill[azulF] (b0)--(b1)--(t1)--(t0)--cycle;
+  \fill[azulE] (b1)--(b2)--(t2)--(t1)--cycle;
+  \fill[azulT] (t0)--(t1)--(t2)--(t3)--(t4)--cycle;
+  \draw[dashed] (b2)--(b3)--(b4);
+  \draw[dashed] (b3)--(t3);
+  \draw[thick] (t0)--(t1)--(t2)--(t3)--(t4)--cycle;
+  \draw[thick] (b4)--(b0)--(b1)--(b2);
+  \foreach \k in {0,1,2,4}{\draw[thick] (t\k)--(b\k);}
+  % cotas
+  \draw[|<->|] (-0.76,-0.76)--(0.76,-0.76) node[midway,below] {$a$};
+  \draw[|<->|] (1.65,0.14)--(1.65,2.74)    node[midway,right] {$h$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPrismaHexagonal}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \foreach \k in {0,...,5}{
+    \coordinate (t\k) at ({1.3*cos(60*\k)},{0.45*sin(60*\k)+2.6});
+    \coordinate (b\k) at ({1.3*cos(60*\k)},{0.45*sin(60*\k)});
+  }
+  \fill[azulF] (b3)--(b4)--(t4)--(t3)--cycle;
+  \fill[azulF] (b4)--(b5)--(t5)--(t4)--cycle;
+  \fill[azulE] (b5)--(b0)--(t0)--(t5)--cycle;
+  \fill[azulT] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--cycle;
+  \draw[dashed] (b0)--(b1)--(b2)--(b3);
+  \draw[dashed] (b1)--(t1); \draw[dashed] (b2)--(t2);
+  \draw[thick] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--cycle;
+  \draw[thick] (b3)--(b4)--(b5)--(b0);
+  \foreach \k in {0,3,4,5}{\draw[thick] (t\k)--(b\k);}
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPrismaHexagonalObliquo}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round,>=stealth]
+  \foreach \k/\x/\y in {0/-0.65/-0.39,1/0.65/-0.39,2/1.30/0,3/0.65/0.39,4/-0.65/0.39,5/-1.30/0}{\coordinate (b\k) at (\x,\y);}
+  \foreach \k/\x/\y in {0/0.65/2.21,1/1.95/2.21,2/2.60/2.60,3/1.95/2.99,4/0.65/2.99,5/0/2.60}{\coordinate (t\k) at (\x,\y);}
+  \fill[azulT] (t0)--(t1)--(t2)--(t3)--(t4)--(t5)--cycle;
+  \fill[azulF] (b0)--(b1)--(t1)--(t0)--cycle;
+  \fill[azulE] (b1)--(b2)--(t2)--(t1)--cycle;
+  \fill[azulF] (b5)--(b0)--(t0)--(t5)--cycle;
+  \draw[dashed] (b2)--(b3) (b3)--(t3) (b3)--(b4) (b4)--(t4) (b4)--(b5);
+  \draw[thick] (b0)--(b1) (b1)--(t1) (t0)--(t1) (b0)--(t0) (b1)--(b2) (b2)--(t2) (t1)--(t2) (t2)--(t3) (t3)--(t4) (b5)--(t5) (t4)--(t5) (b0)--(b5) (t0)--(t5);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPrismaL}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \fill[azulF] (0,0)--(2.4,0)--(2.4,1)--(1,1)--(1,3)--(0,3)--cycle;
+  \fill[azulT] (0,3)--(1,3)--(1.6,3.5)--(.6,3.5)--cycle;
+  \fill[azulT] (1,1)--(2.4,1)--(3,1.5)--(1.6,1.5)--cycle;
+  \fill[azulE] (1,1)--(1,3)--(1.6,3.5)--(1.6,1.5)--cycle;
+  \fill[azulE] (2.4,0)--(2.4,1)--(3,1.5)--(3,.5)--cycle;
+  \draw[dashed] (0,0)--(.6,.5)--(3,.5);
+  \draw[dashed] (.6,.5)--(.6,3.5);
+  \draw[thick] (0,0)--(2.4,0)--(2.4,1)--(1,1)--(1,3)--(0,3)--cycle;
+  \draw[thick] (0,3)--(.6,3.5)--(1.6,3.5)--(1,3);
+  \draw[thick] (1.6,3.5)--(1.6,1.5)--(3,1.5)--(2.4,1);
+  \draw[thick] (1,1)--(1.6,1.5);
+  \draw[thick] (2.4,0)--(3,.5)--(3,1.5);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% Prisma de base em L com um segmento que "sai" do poliedro
+\newcommand{\figPrismaLSeg}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \fill[azulF] (0,0)--(2.4,0)--(2.4,1)--(1,1)--(1,3)--(0,3)--cycle;
+  \fill[azulT] (0,3)--(1,3)--(1.6,3.5)--(.6,3.5)--cycle;
+  \fill[azulT] (1,1)--(2.4,1)--(3,1.5)--(1.6,1.5)--cycle;
+  \fill[azulE] (1,1)--(1,3)--(1.6,3.5)--(1.6,1.5)--cycle;
+  \fill[azulE] (2.4,0)--(2.4,1)--(3,1.5)--(3,.5)--cycle;
+  \draw[dashed] (0,0)--(.6,.5)--(3,.5);
+  \draw[dashed] (.6,.5)--(.6,3.5);
+  \draw[thick] (0,0)--(2.4,0)--(2.4,1)--(1,1)--(1,3)--(0,3)--cycle;
+  \draw[thick] (0,3)--(.6,3.5)--(1.6,3.5)--(1,3);
+  \draw[thick] (1.6,3.5)--(1.6,1.5)--(3,1.5)--(2.4,1);
+  \draw[thick] (1,1)--(1.6,1.5);
+  \draw[thick] (2.4,0)--(3,.5)--(3,1.5);
+  % segmento que sai do poliedro
+  \draw[red,thick,dashed] (0.5,2.5)--(2.1,0.5);
+  \fill[red] (0.5,2.5) circle (2pt);
+  \fill[red] (2.1,0.5) circle (2pt);
+\end{tikzpicture}}
+% ----------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- PIRÂMIDES ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ----------
+\newcommand{\figPiramideQuadrangular}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);   \coordinate (B) at (3,0);
+  \coordinate (C) at (4,1);   \coordinate (D) at (1,1);
+  \coordinate (V) at (2,3.5);
+  \fill[azulF] (A)--(B)--(V)--cycle;
+  \fill[azulE] (B)--(C)--(V)--cycle;
+  \draw[dashed] (A)--(D)--(C); \draw[dashed] (D)--(V);
+  \draw[thick] (A)--(B)--(C)--(V)--cycle;
+  \draw[thick] (A)--(V); \draw[thick] (B)--(V);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPiramideQuadrangularCotas}[1][0.8]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (A) at (0,0);   \coordinate (B) at (3,0);
+  \coordinate (C) at (4,1);   \coordinate (D) at (1,1);
+  \coordinate (V) at (2,3.5);
+  \coordinate (M) at (1.5,0);   % ponto médio da aresta AB
+  \fill[azulF] (A)--(B)--(V)--cycle;
+  \fill[azulE] (B)--(C)--(V)--cycle;
+  \draw[dashed] (A)--(D)--(C);
+  \draw[dashed] (D)--(V);
+  \draw[thick] (A)--(B)--(C)--(V)--cycle;
+  \draw[thick] (A)--(V);
+  \draw[thick] (B)--(V);
+  % cotas
+  \draw[dotted,very thick] (M)--(V) node[midway,right] {$g$};
+  \draw[|<->|] (0,-0.5)--(3,-0.5) node[midway,below] {$a$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figPiramidePentagonalObliqua}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round,>=stealth]
+  \foreach \k/\x/\y in {0/-0.94/-0.44,1/0.94/-0.44,2/1.52/0.17,3/0/0.55,4/-1.52/0.17}{\coordinate (b\k) at (\x,\y);}
+  \coordinate (V) at (1.4,3.0);
+  \fill[azulF] (b0)--(b1)--(V)--cycle;
+  \fill[azulE] (b1)--(b2)--(V)--cycle;
+  \fill[azulF] (b4)--(b0)--(V)--cycle;
+  \draw[dashed] (b2)--(b3) (V)--(b3) (b3)--(b4);
+  \draw[thick] (b0)--(b1) (V)--(b1) (V)--(b0) (b1)--(b2) (V)--(b2) (V)--(b4) (b0)--(b4);
+\end{tikzpicture}}
+% ----------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- CORPOS REDONDOS ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ----------
+\newcommand{\figCilindro}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \shade[left color=larC,right color=larE]
+    (-1.3,0)--(-1.3,2.8)--(1.3,2.8)--(1.3,0) arc(0:-180:1.3 and 0.45)--cycle;
+  \draw[thick] (-1.3,0)--(-1.3,2.8); \draw[thick] (1.3,0)--(1.3,2.8);
+  \draw[thick]  (1.3,0) arc(0:-180:1.3 and 0.45);
+  \draw[dashed] (1.3,0) arc(0:180:1.3 and 0.45);
+  \filldraw[thick,fill=larC] (0,2.8) ellipse (1.3 and 0.45);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figEsfera}[1][0.7]{%
+\begin{tikzpicture}[scale=#1]
+  \shade[ball color=lar] (0,0) circle (1.5);
+  \draw[thick] (0,0) circle (1.5);
+  \draw[thick]  (-1.5,0) arc(180:360:1.5 and 0.5);
+  \draw[dashed] (-1.5,0) arc(180:0:1.5 and 0.5);
+\end{tikzpicture}}
+% ----------
+
+\newcommand{\figEsferaElementos}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round,>=stealth]
+  \shade[ball color=lar] (0,0) circle (1.5);
+  \draw[thick] (0,0) circle (1.5);
+  \draw[thick]  (-1.5,0) arc(180:360:1.5 and 0.5);
+  \draw[dashed] (-1.5,0) arc(180:0:1.5 and 0.5);
+  \draw[thick] (0,0)--(1.5,0) node[midway,above] {$r$};
+  \fill (0,0) circle (1.5pt) node[above left] {$O$};
+\end{tikzpicture}}
+
+% ----------
+\newcommand{\figCone}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \shade[left color=larC,right color=larE]
+    (-1.3,0)--(0,3.4)--(1.3,0) arc(0:-180:1.3 and 0.45)--cycle;
+  \draw[thick] (-1.3,0)--(0,3.4)--(1.3,0);
+  \draw[thick]  (1.3,0) arc(0:-180:1.3 and 0.45);
+  \draw[dashed] (1.3,0) arc(0:180:1.3 and 0.45);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figConeObliquo}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round,>=stealth]
+  \shade[left color=larC,right color=larE]
+    (1.5,3.4)--({1.3*cos(163.8)},{0.45*sin(163.8)})
+    arc(163.8:358.84:1.3 and 0.45)--cycle;
+  \draw[thick] (1.5,3.4)--({1.3*cos(163.8)},{0.45*sin(163.8)});
+  \draw[thick] (1.5,3.4)--({1.3*cos(-1.16)},{0.45*sin(-1.16)});
+  \draw[thick]  ({1.3*cos(163.8)},{0.45*sin(163.8)}) arc(163.8:358.84:1.3 and 0.45);
+  \draw[dashed] ({1.3*cos(-1.16)},{0.45*sin(-1.16)}) arc(-1.16:163.8:1.3 and 0.45);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% cilindro com um "pedaço" retirado (queijo)
+\newcommand{\figCilindroCortado}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (C)  at (0,1);  \coordinate (Cb) at (0,0);
+  \coordinate (P)  at ({2*cos(-110)},{0.7*sin(-110)+1});
+  \coordinate (P0) at ({2*cos(-110)},{0.7*sin(-110)});
+  \coordinate (Q)  at ({2*cos(-25)},{0.7*sin(-25)+1});
+  \coordinate (Q0) at ({2*cos(-25)},{0.7*sin(-25)});
+  % superfície lateral (parte visível)
+  \fill[larC] (-2,1) arc(180:250:2 and 0.7)--(P0) arc(250:180:2 and 0.7)--cycle;
+  \fill[larE] (Q) arc(335:360:2 and 0.7)--(2,0) arc(360:335:2 and 0.7)--cycle;
+  % paredes do corte
+  \fill[lar]    (C)--(P)--(P0)--(Cb)--cycle;
+  \fill[larE!85!black] (C)--(Q)--(Q0)--(Cb)--cycle;
+  % face superior
+  \filldraw[thick,fill=larC] (P) arc(-110:-385:2 and 0.7)--(C)--cycle;
+  % arestas
+  \draw[thick] (-2,0)--(-2,1); \draw[thick] (2,0)--(2,1);
+  \draw[thick] (P)--(P0); \draw[thick] (Q)--(Q0); \draw[thick] (Cb)--(C);
+  \draw[thick] (-2,0) arc(180:250:2 and 0.7);
+  \draw[thick] (Q0) arc(335:360:2 and 0.7);
+  \draw[thick] (Cb)--(P0); \draw[thick] (Cb)--(Q0);
+\end{tikzpicture}}
+% ----------
+
+\newcommand{\figCilindroObliquo}[1][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round,>=stealth]
+  \shade[left color=larC,right color=larE]
+    (-1.3,0)--(0,2.8)--(2.6,2.8)--(1.3,0) arc(0:-180:1.3 and 0.45)--cycle;
+  \draw[thick] (-1.3,0)--(0,2.8);  \draw[thick] (1.3,0)--(2.6,2.8);
+  \draw[thick]  (1.3,0) arc(0:-180:1.3 and 0.45);
+  \draw[dashed] (1.3,0) arc(0:180:1.3 and 0.45);
+  \filldraw[thick,fill=larC] (1.3,2.8) ellipse (1.3 and 0.45);
+\end{tikzpicture}}
+% ----------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- POLIEDRO COM BURACO ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ----------
+% Poliedro com um buraco (moldura). O 2.º argumento é código TikZ extra:
+% use \figMoldura{} para a figura simples.
+\newcommand{\figMoldura}[2][0.7]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (O1) at (0,.8);    \coordinate (O2) at (4,.8);
+  \coordinate (O3) at (5.8,2);   \coordinate (O4) at (1.8,2);
+  \coordinate (I1) at (1.6,1.2); \coordinate (I2) at (3.6,1.2);
+  \coordinate (I3) at (4.2,1.6); \coordinate (I4) at (2.2,1.6);
+  \coordinate (J1) at (1.6,.4);  \coordinate (J3) at (4.2,.8);
+  \coordinate (J4) at (2.2,.8);
+  \coordinate (B1) at (0,0);     \coordinate (B2) at (4,0);
+  \coordinate (B3) at (5.8,1.2);
+  % paredes internas visíveis
+  \filldraw[thick,fill=azulF] (I4)--(I3)--(J3)--(J4)--cycle;
+  \filldraw[thick,fill=azulE] (I1)--(I4)--(J4)--(J1)--cycle;
+  % paredes externas
+  \filldraw[thick,fill=azulF] (B1)--(B2)--(O2)--(O1)--cycle;
+  \filldraw[thick,fill=azulE] (B2)--(B3)--(O3)--(O2)--cycle;
+  % face superior: anel dividido em 4 trapézios
+  \filldraw[thick,fill=azulT] (O1)--(O2)--(I2)--(I1)--cycle;
+  \filldraw[thick,fill=azulT] (O2)--(O3)--(I3)--(I2)--cycle;
+  \filldraw[thick,fill=azulT] (O3)--(O4)--(I4)--(I3)--cycle;
+  \filldraw[thick,fill=azulT] (O4)--(O1)--(I1)--(I4)--cycle;
+  #2
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% segmento que atravessa o buraco
+\newcommand{\segMoldura}{%
+  \draw[red,thick,dashed] (1.2,1.4)--(4.6,1.4);
+  \fill[red] (1.2,1.4) circle (2pt);
+  \fill[red] (4.6,1.4) circle (2pt);}
+% ----------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- MACROS DIVERSAS ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ----------
+% \VFA{V}{F}{A}{slide de V}{slide de F}{slide de A} Fórmula de Euler
+\newcommand{\VFA}[6]{%
+  \begin{tabular}{@{}r@{\,=\,}l@{}}
+    V & \underline{\makebox[1.6em][c]{\uncover<#4->{#1}}}\\[2pt]
+    F & \underline{\makebox[1.6em][c]{\uncover<#5->{#2}}}\\[2pt]
+    A & \underline{\makebox[1.6em][c]{\uncover<#6->{#3}}}
+  \end{tabular}}
+% ----------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- PLANIFICAÇÕES ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ----------
+\newcommand{\planParalelepipedo}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round,
+    f/.style={thick,draw=azulE!60!black}]
+  \filldraw[f,fill=azulE] (0,0)   rectangle (1.5,1.2);   % esquerda
+  \filldraw[f,fill=azulF] (1.5,0) rectangle (4.5,1.2);   % frente
+  \filldraw[f,fill=azulE] (4.5,0) rectangle (6,1.2);     % direita
+  \filldraw[f,fill=azulF] (6,0)   rectangle (9,1.2);     % trás
+  \filldraw[f,fill=azulT] (1.5,1.2) rectangle (4.5,2.7); % topo
+  \filldraw[f,fill=azulT] (1.5,-1.5) rectangle (4.5,0);  % base
+  \node[above] at (3,-2.7)    {$c$};
+  \node[left]  at (1.5,-.8) {$\ell$};
+  \node[left]  at (0,.6)     {$h$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% Planificação do cubo
+\newcommand{\planCubo}[1][0.9]{%
+\begin{tikzpicture}[scale=#1,line join=round,
+    f/.style={thick,draw=azulE!60!black,fill=azulF}]
+  \foreach \x in {0,1,2,3}{\filldraw[f] (\x,0) rectangle (\x+1,1);}
+  \filldraw[f,fill=azulT] (1,1)  rectangle (2,2);
+  \filldraw[f,fill=azulT] (1,-1) rectangle (2,0);
+  \node[below] at (1.5,-1) {$a$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% Planificação do cubo: recebe a lista de quadradinhos "x/y" (canto inferior esquerdo)
+\newcommand{\netCubo}[2][0.5]{%
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.center),line join=round]
+  \foreach \x/\y in {#2}{%
+    \filldraw[thick,draw=azulE!60!black,fill=azulF] (\x,\y) rectangle (\x+1,\y+1);}
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% prisma de base quadrangular
+\newcommand{\planPrismaQuadrangular}[1][0.5]{%
+\begin{tikzpicture}[scale=#1,line join=round,f/.style={thick,draw=azulE!60!black}]
+  \foreach \i/\cor in {0/azulF,1/azulE,2/azulF,3/azulE}{
+    \filldraw[f,fill=\cor] ({1.6*\i},0) rectangle ({1.6*\i+1.6},2.6);}
+  \filldraw[f,fill=azulT] (1.6,2.6) rectangle (3.2,4.2);
+  \filldraw[f,fill=azulT] (1.6,-1.6) rectangle (3.2,0);
+  \node[above] at (2.4,4.2) {$a$};
+  \node[left]  at (0,1.3)   {$h$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% pentágono regular: centro (x,y), raio, ângulo do 1.º vértice, estilo
+\newcommand{\pentagono}[5]{%
+  \draw[#5] ({#1+#3*cos(#4)},{#2+#3*sin(#4)})
+    -- ({#1+#3*cos(#4+72)},{#2+#3*sin(#4+72)})
+    -- ({#1+#3*cos(#4+144)},{#2+#3*sin(#4+144)})
+    -- ({#1+#3*cos(#4+216)},{#2+#3*sin(#4+216)})
+    -- ({#1+#3*cos(#4+288)},{#2+#3*sin(#4+288)}) -- cycle;}
+% ----------
+
+% ----------
+% prisma de base pentagonal
+\newcommand{\planPrismaPentagonal}[1][0.5]{%
+\begin{tikzpicture}[scale=#1,line join=round,f/.style={thick,draw=azulE!60!black}]
+  \pgfmathsetmacro{\lado}{1.3}
+  \pgfmathsetmacro{\alturaP}{2.6}
+  \pgfmathsetmacro{\Rp}{\lado/(2*sin(36))}      % raio do pentágono
+  \pgfmathsetmacro{\ap}{\lado/(2*tan(36))}      % apótema
+  \pgfmathsetmacro{\xc}{2.5*\lado}              % centro do 3.º retângulo
+  \foreach \i/\cor in {0/azulF,1/azulE,2/azulF,3/azulE,4/azulF}{
+    \filldraw[f,fill=\cor] ({\lado*\i},0) rectangle ({\lado*\i+\lado},\alturaP);}
+  \pentagono{\xc}{\alturaP+\ap}{\Rp}{90}{f,fill=azulT}   % base de cima
+  \pentagono{\xc}{-\ap}{\Rp}{270}{f,fill=azulT}          % base de baixo
+  \node[left] at (0,{\alturaP/2}) {$h$};
+  \node[above] at ({4.5*\lado},\alturaP) {$a$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% Planificação da pirâmide de base quadrada
+\newcommand{\planPiramideQuadrangular}[1][0.5]{%
+\begin{tikzpicture}[scale=#1,line join=round,>=stealth,
+    f/.style={thick,draw=azulE!60!black}]
+  \filldraw[f,fill=azulT] (0,0) rectangle (2,2);                 % base
+  \filldraw[f,fill=azulF] (0,0)--(2,0)--(1,-2.6)--cycle;         % baixo
+  \filldraw[f,fill=azulF] (0,2)--(2,2)--(1,4.6)--cycle;          % cima
+  \filldraw[f,fill=azulE] (0,0)--(0,2)--(-2.6,1)--cycle;         % esquerda
+  \filldraw[f,fill=azulE] (2,0)--(2,2)--(4.6,1)--cycle;          % direita
+  \draw[<->] (0.15,1)--(1.85,1) node[midway,above] {$a$};
+  \draw[dashed] (1,2)--(1,4.6) node[midway,right] {$g$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% cilindro (r = 1; retângulo com comprimento 2 pi r)
+\newcommand{\planCilindro}[1][0.5]{%
+\begin{tikzpicture}[scale=#1,line join=round,f/.style={thick,draw=azulE!60!black}]
+  \pgfmathsetmacro{\larg}{2*pi}
+  \filldraw[f,fill=azulF] (0,0) rectangle (\larg,2.6);
+  \filldraw[f,fill=azulT] ({\larg/2},3.6) circle (1);
+  \filldraw[f,fill=azulT] ({\larg/2},-1)  circle (1);
+  \draw[thick] ({\larg/2},3.6)--({\larg/2+1},3.6) node[midway,above] {$r$};
+  \node at ({\larg/2},1.3) {$2\pi r$};
+  \node[left] at (0,1.3) {$h$};
+\end{tikzpicture}}
+% ----------
+
+% ----------
+% cone (r = 1; geratriz g = 3; setor de 360 r/g = 120 graus)
+\newcommand{\planCone}[1][0.5]{%
+\begin{tikzpicture}[scale=#1,line join=round,f/.style={thick,draw=azulE!60!black}]
+  \filldraw[f,fill=azulF] (0,0)--(210:3) arc(210:330:3)--cycle;
+  \filldraw[f,fill=azulT] (0,-4) circle (1);
+  \node[left] at (210:1.5) {$g$};
+  \node[right] at (300:3.1) {\small $2\pi r$};
+  \draw[thick] (0,-4)--(1,-4) node[midway,above] {$r$};
+\end{tikzpicture}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- PLATÃO ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% ----------
+% arestas ocultas: tetraedro, cubo e octaedro (mostradas)
+\newcommand{\ocultas}[1]{#1}
+% arestas ocultas: dodecaedro e icosaedro (escondidas, para não poluir)
+% ----------
+
+% ----------
+\newcommand{\ocultasG}[1]{}
+% para mostrá-las:  \renewcommand{\ocultasG}[1]{#1}
+% ----------
+
+% ----------
+\newcommand{\platoTetraedro}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (v0) at (0.00,1.76);
+  \coordinate (v1) at (-1.55,-0.25);
+  \coordinate (v2) at (-0.00,-1.26);
+  \coordinate (v3) at (1.55,-0.25);
+  \fill[azulT!88!azulE] (v2)--(v0)--(v1)--cycle;
+  \fill[azulT!52!azulE] (v3)--(v0)--(v2)--cycle;
+  \ocultas{\draw[dashed,azulE!60!black] (v1)--(v3);}
+  \draw[thick] (v0)--(v1) (v0)--(v2) (v0)--(v3) (v1)--(v2) (v2)--(v3);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\platoCubo}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (v0) at (-1.50,-0.87);
+  \coordinate (v1) at (-0.40,-1.58);
+  \coordinate (v2) at (-1.50,1.17);
+  \coordinate (v3) at (-0.40,0.46);
+  \coordinate (v4) at (0.40,-0.46);
+  \coordinate (v5) at (1.50,-1.17);
+  \coordinate (v6) at (0.40,1.58);
+  \coordinate (v7) at (1.50,0.87);
+  \fill[azulT!75!azulE] (v2)--(v0)--(v1)--(v3)--cycle;
+  \fill[azulT!49!azulE] (v3)--(v1)--(v5)--(v7)--cycle;
+  \fill[azulT!93!azulE] (v6)--(v2)--(v3)--(v7)--cycle;
+  \ocultas{\draw[dashed,azulE!60!black] (v0)--(v4) (v4)--(v5) (v4)--(v6);}
+  \draw[thick] (v0)--(v1) (v0)--(v2) (v1)--(v3) (v1)--(v5) (v2)--(v3) (v2)--(v6) (v3)--(v7) (v5)--(v7) (v6)--(v7);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\platoOctaedro}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (v0) at (1.79,0.22);
+  \coordinate (v1) at (-1.79,-0.22);
+  \coordinate (v2) at (0.00,1.79);
+  \coordinate (v3) at (0.00,-1.79);
+  \coordinate (v4) at (0.65,-0.61);
+  \coordinate (v5) at (-0.65,0.61);
+  \fill[azulT!63!azulE] (v4)--(v0)--(v2)--cycle;
+  \fill[azulT!13!azulE] (v3)--(v0)--(v4)--cycle;
+  \fill[azulT!92!azulE] (v2)--(v1)--(v4)--cycle;
+  \fill[azulT!43!azulE] (v4)--(v1)--(v3)--cycle;
+  \ocultas{\draw[dashed,azulE!60!black] (v0)--(v5) (v1)--(v5) (v2)--(v5) (v3)--(v5);}
+  \draw[thick] (v0)--(v2) (v0)--(v3) (v0)--(v4) (v1)--(v2) (v1)--(v3) (v1)--(v4) (v2)--(v4) (v3)--(v4);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\platoDodecaedro}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (v0) at (-0.98,1.74);
+  \coordinate (v1) at (0.38,0.95);
+  \coordinate (v2) at (0.61,1.13);
+  \coordinate (v3) at (1.96,0.34);
+  \coordinate (v4) at (-1.96,-0.34);
+  \coordinate (v5) at (-0.61,-1.13);
+  \coordinate (v6) at (-0.38,-0.95);
+  \coordinate (v7) at (0.98,-1.74);
+  \coordinate (v8) at (-1.59,0.83);
+  \coordinate (v9) at (-0.98,1.14);
+  \coordinate (v10) at (0.38,1.93);
+  \coordinate (v11) at (0.61,-0.45);
+  \coordinate (v12) at (1.59,0.15);
+  \coordinate (v13) at (-1.21,-1.44);
+  \coordinate (v14) at (-0.61,0.45);
+  \coordinate (v15) at (-1.59,-0.15);
+  \coordinate (v16) at (1.21,1.44);
+  \coordinate (v17) at (1.59,-0.83);
+  \coordinate (v18) at (0.98,-1.14);
+  \coordinate (v19) at (-0.38,-1.93);
+  \fill[azulT!94!azulE] (v16)--(v10)--(v0)--(v9)--(v1)--cycle;
+  \fill[azulT!90!azulE] (v15)--(v9)--(v0)--(v8)--(v4)--cycle;
+  \fill[azulT!58!azulE] (v3)--(v16)--(v1)--(v11)--(v17)--cycle;
+  \fill[azulT!84!azulE] (v5)--(v11)--(v1)--(v9)--(v15)--cycle;
+  \fill[azulT!51!azulE] (v5)--(v15)--(v4)--(v13)--(v19)--cycle;
+  \fill[azulT!32!azulE] (v17)--(v11)--(v5)--(v19)--(v7)--cycle;
+  \ocultasG{\draw[dashed,azulE!60!black] (v2)--(v10) (v2)--(v12) (v2)--(v14) (v3)--(v12) (v6)--(v13) (v6)--(v14) (v6)--(v18) (v7)--(v18) (v8)--(v14) (v12)--(v18);}
+  \draw[thick] (v0)--(v8) (v0)--(v9) (v0)--(v10) (v1)--(v9) (v1)--(v11) (v1)--(v16) (v3)--(v16) (v3)--(v17) (v4)--(v8) (v4)--(v13) (v4)--(v15) (v5)--(v11) (v5)--(v15) (v5)--(v19) (v7)--(v17) (v7)--(v19) (v9)--(v15) (v10)--(v16) (v11)--(v17) (v13)--(v19);
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\platoIcosaedro}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round]
+  \coordinate (v0) at (0.00,1.85);
+  \coordinate (v1) at (-1.05,1.37);
+  \coordinate (v2) at (-1.70,0.62);
+  \coordinate (v3) at (0.00,-0.16);
+  \coordinate (v4) at (-1.05,-1.37);
+  \coordinate (v5) at (1.70,0.62);
+  \coordinate (v6) at (0.00,0.16);
+  \coordinate (v7) at (1.05,1.37);
+  \coordinate (v8) at (-1.70,-0.62);
+  \coordinate (v9) at (0.00,-1.85);
+  \coordinate (v10) at (1.05,-1.37);
+  \coordinate (v11) at (1.70,-0.62);
+  \fill[azulT!95!azulE] (v2)--(v0)--(v1)--cycle;
+  \fill[azulT!98!azulE] (v6)--(v0)--(v2)--cycle;
+  \fill[azulT!82!azulE] (v5)--(v0)--(v6)--cycle;
+  \fill[azulT!69!azulE] (v7)--(v0)--(v5)--cycle;
+  \fill[azulT!80!azulE] (v6)--(v2)--(v4)--cycle;
+  \fill[azulT!66!azulE] (v4)--(v2)--(v8)--cycle;
+  \fill[azulT!53!azulE] (v6)--(v4)--(v10)--cycle;
+  \fill[azulT!23!azulE] (v10)--(v4)--(v9)--cycle;
+  \fill[azulT!54!azulE] (v10)--(v5)--(v6)--cycle;
+  \fill[azulT!24!azulE] (v11)--(v5)--(v10)--cycle;
+  \ocultasG{\draw[dashed,azulE!60!black] (v1)--(v3) (v1)--(v7) (v1)--(v8) (v3)--(v7) (v3)--(v8) (v3)--(v9) (v3)--(v11) (v7)--(v11) (v8)--(v9) (v9)--(v11);}
+  \draw[thick] (v0)--(v1) (v0)--(v2) (v0)--(v5) (v0)--(v6) (v0)--(v7) (v1)--(v2) (v2)--(v4) (v2)--(v6) (v2)--(v8) (v4)--(v6) (v4)--(v8) (v4)--(v9) (v4)--(v10) (v5)--(v6) (v5)--(v7) (v5)--(v10) (v5)--(v11) (v6)--(v10) (v9)--(v10) (v10)--(v11);
+\end{tikzpicture}}
+% ----------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ---------- OUTROS SÓLIDOS ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ----------
+\newcommand{\figPequenoDodecaedroEstrelado}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round,f/.style={thick,draw=azulE!60!black}]
+  \foreach \k/\x/\y in {0/-0.53/0.93,1/0.20/0.51,2/0.32/0.60,3/1.05/0.18,4/-1.05/-0.18,5/-0.32/-0.60,6/-0.20/-0.51,7/0.53/-0.93,8/-0.85/0.44,9/-0.53/0.61,10/0.20/1.03,11/0.32/-0.24,12/0.85/0.08,13/-0.65/-0.77,14/-0.32/0.24,15/-0.85/-0.08,16/0.65/0.77,17/0.85/-0.44,18/0.53/-0.61,19/-0.20/-1.03}{\coordinate (w\k) at (\x,\y);}
+  \foreach \k/\x/\y in {0/0.00/1.72,1/-0.53/1.45,2/-1.70/0.77,3/1.37/0.35,4/-0.53/0.09,5/1.37/1.19,6/0.53/-0.09,7/1.70/-0.77,8/-1.37/-1.19,9/-1.37/-0.35,10/0.53/-1.45,11/-0.00/-1.72}{\coordinate (a\k) at (\x,\y);}
+  \filldraw[f,fill=azulT!90!azulE] (a9)--(w4)--(w8)--cycle;
+  \filldraw[f,fill=azulT!51!azulE] (a9)--(w13)--(w4)--cycle;
+  \filldraw[f,fill=azulT!90!azulE] (a1)--(w8)--(w0)--cycle;
+  \filldraw[f,fill=azulT!94!azulE] (a1)--(w0)--(w10)--cycle;
+  \filldraw[f,fill=azulT!51!azulE] (a11)--(w19)--(w13)--cycle;
+  \filldraw[f,fill=azulT!32!azulE] (a11)--(w7)--(w19)--cycle;
+  \filldraw[f,fill=azulT!94!azulE] (a5)--(w10)--(w16)--cycle;
+  \filldraw[f,fill=azulT!58!azulE] (a5)--(w16)--(w3)--cycle;
+  \filldraw[f,fill=azulT!32!azulE] (a7)--(w17)--(w7)--cycle;
+  \filldraw[f,fill=azulT!58!azulE] (a7)--(w3)--(w17)--cycle;
+  \filldraw[f,fill=azulT!51!azulE] (a2)--(w4)--(w15)--cycle;
+  \filldraw[f,fill=azulT!94!azulE] (a2)--(w9)--(w0)--cycle;
+  \filldraw[f,fill=azulT!90!azulE] (a8)--(w15)--(w4)--cycle;
+  \filldraw[f,fill=azulT!90!azulE] (a0)--(w0)--(w9)--cycle;
+  \filldraw[f,fill=azulT!32!azulE] (a8)--(w19)--(w5)--cycle;
+  \filldraw[f,fill=azulT!84!azulE] (a2)--(w15)--(w9)--cycle;
+  \filldraw[f,fill=azulT!84!azulE] (a8)--(w5)--(w15)--cycle;
+  \filldraw[f,fill=azulT!58!azulE] (a0)--(w1)--(w16)--cycle;
+  \filldraw[f,fill=azulT!51!azulE] (a10)--(w5)--(w19)--cycle;
+  \filldraw[f,fill=azulT!84!azulE] (a0)--(w9)--(w1)--cycle;
+  \filldraw[f,fill=azulT!94!azulE] (a3)--(w16)--(w1)--cycle;
+  \filldraw[f,fill=azulT!58!azulE] (a10)--(w17)--(w11)--cycle;
+  \filldraw[f,fill=azulT!32!azulE] (a3)--(w11)--(w17)--cycle;
+  \filldraw[f,fill=azulT!84!azulE] (a10)--(w11)--(w5)--cycle;
+  \filldraw[f,fill=azulT!84!azulE] (a3)--(w1)--(w11)--cycle;
+  \filldraw[f,fill=azulT!90!azulE] (a4)--(w9)--(w15)--cycle;
+  \filldraw[f,fill=azulT!51!azulE] (a4)--(w15)--(w5)--cycle;
+  \filldraw[f,fill=azulT!94!azulE] (a4)--(w1)--(w9)--cycle;
+  \filldraw[f,fill=azulT!32!azulE] (a4)--(w5)--(w11)--cycle;
+  \filldraw[f,fill=azulT!58!azulE] (a4)--(w11)--(w1)--cycle;
+\end{tikzpicture}}
+% ----------
+
+% ----------
+\newcommand{\figTetraedroTruncado}[1][0.55]{%
+\begin{tikzpicture}[scale=#1,line join=round,f/.style={thick,draw=azulE!60!black}]
+  \coordinate (v0) at (-0.90,1.60);   \coordinate (v1) at (-1.81,0.50);
+  \coordinate (v2) at (0.24,1.12);    \coordinate (v3) at (0.66,1.78);
+  \coordinate (v4) at (-1.57,-1.08);  \coordinate (v5) at (-1.15,-0.42);
+  \coordinate (v6) at (0.48,-0.46);   \coordinate (v7) at (-0.42,-1.56);
+  \coordinate (v8) at (1.32,0.86);    \coordinate (v9) at (0.42,-0.24);
+  \coordinate (v10) at (1.15,-1.38);  \coordinate (v11) at (1.57,-0.72);
+  \fill[azulT!86!azulE] (v6)--(v2)--(v0)--(v1)--(v4)--(v7)--cycle;
+  \fill[azulT!94!azulE] (v3)--(v0)--(v2)--cycle;
+  \fill[azulT!46!azulE] (v8)--(v3)--(v2)--(v6)--(v10)--(v11)--cycle;
+  \fill[azulT!38!azulE] (v10)--(v6)--(v7)--cycle;
+  \ocultas{\draw[dashed,azulE!60!black] (v1)--(v5) (v4)--(v5) (v5)--(v9) (v8)--(v9) (v9)--(v11);}
+  \draw[f] (v0)--(v1) (v0)--(v2) (v0)--(v3) (v1)--(v4) (v2)--(v3) (v2)--(v6) (v3)--(v8) (v4)--(v7) (v6)--(v7) (v6)--(v10) (v7)--(v10) (v8)--(v11) (v10)--(v11);
+\end{tikzpicture}}
+% ----------
+
