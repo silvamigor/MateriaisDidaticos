@@ -1,0 +1,113 @@
+\newcommand{\retaNumerica}[2][1]{%
+  \begin{tikzpicture}[
+    scale=#1,
+    font=\sffamily,
+    line cap=round,
+    line join=round
+  ]
+    \def\passo{1.15}     % distância entre inteiros consecutivos
+    \def\marca{0.12}     % meia-altura de cada traço vertical
+    \def\yUnid{0.34}     % altura da cota "unidade"
+
+    % Eixo principal com seta à direita
+    \draw[
+      -{Stealth[length=5.5pt,width=3.8pt]},
+      draw=black,
+      line width=0.95pt
+    ] (-0.35,0) -- (#2*\passo + 0.45,0);
+
+    % Marcações e rótulos inteiros
+    \foreach \k in {0,...,#2}{
+      \pgfmathsetmacro{\x}{\k*\passo}
+      \draw[black, line width=0.9pt] (\x,-\marca) -- (\x,\marca);
+      \node[
+        anchor=north,
+        inner sep=0pt,
+        yshift=-5pt,
+        font=\small,
+        text=black
+      ] at (\x,-\marca) {\k};
+    }
+
+    % Indicação de "Origem" sob o 0
+    \node[
+      anchor=north,
+      inner sep=0pt,
+      yshift=-20pt,
+      font=\small,
+      text=black
+    ] at (0,-\marca) {Origem};
+
+    % Segmento "unidade" entre 0 e 1 com terminais verticais curtos
+    \draw[black, line width=0.8pt]
+      (0,\yUnid - 0.06) -- (0,\yUnid + 0.06);
+    \draw[black, line width=0.8pt]
+      (\passo,\yUnid - 0.06) -- (\passo,\yUnid + 0.06);
+    \draw[black, line width=0.8pt]
+      (0,\yUnid) -- (\passo,\yUnid);
+
+    \node[
+      anchor=south,
+      inner sep=0pt,
+      yshift=3pt,
+      font=\small,
+      text=black
+    ] at (0.5*\passo,\yUnid) {unidade};
+  \end{tikzpicture}%
+}
+
+\definecolor{passoFundo}{RGB}{238,238,238}
+
+% Macro escalável: \sequenciaAditiva[escala][maximo][passo]
+\newcommand{\sequenciaAditiva}[3][1]{%
+  \begin{tikzpicture}[
+    scale=#1,
+    font=\sffamily,
+    line cap=round,
+    line join=round,
+    caixaNum/.style={
+      draw=black,
+      fill=white,
+      line width=0.8pt,
+      minimum width=0.66cm,
+      minimum height=0.62cm,
+      inner sep=0pt,
+      font=\small,
+      text=black
+    },
+    setaSalto/.style={
+      draw=black,
+      line width=0.85pt,
+      rounded corners=4.5pt,
+      -{Stealth[length=4.5pt,width=3.2pt]}
+    },
+    rotuloPasso/.style={
+      fill=passoFundo,
+      text=black,
+      font=\scriptsize\bfseries,
+      inner xsep=3.2pt,
+      inner ysep=2.2pt
+    }
+  ]
+    \def\passoX{0.94} % distância centro a centro entre caixas
+
+    % Caixas de 0 até #2
+    \foreach \k in {0,...,#2}{
+      \node[caixaNum] (n\k) at (\k*\passoX, 0) {\k};
+    }
+
+    % Saltos entre caixas adjacentes
+    \pgfmathsetmacro{\limite}{#2 - 1}
+    \foreach \k in {0,...,\limite}{
+      \pgfmathtruncatemacro{\prox}{\k + 1}
+      \coordinate (pIni) at ([xshift=-0.10cm]n\k.north);
+      \coordinate (pFim) at ([xshift=-0.10cm]n\prox.north);
+      \coordinate (pTopo) at ({(\k + 0.5)*\passoX}, 0.66);
+
+      \draw[setaSalto]
+        (pIni) -- (pIni |- pTopo) -- (pFim |- pTopo) -- (pFim);
+
+      \node[rotuloPasso] at (pTopo) {#3};
+    }
+  \end{tikzpicture}%
+}

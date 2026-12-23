@@ -4,13 +4,125 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section[Sistema romano]{Sistema de numeração romano}
+\section[Romano]{Sistema de numeração romano}
 \label{sistRomano}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Localização}
     \only<1>{
+        \mapaHistorico{roma_antiga.pdf}{c. 500 a.C.}{c. 100 d.C.}{\fontesMapa}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}[t]{Sistema de numeração}
+    \relax
+    {\centering
+      \only<1>{\tabelaRomana}
+      \only<2>{\tabelaRomana[0,2,4,6]}% I, X, C, M
+      \only<3>{\tabelaRomana[1,3,5]}% V, L, D
+      \only<4->{\tabelaRomana}%
+    \par}
+    
+    \only<1>{
+        \bigskip
+        \textbullet\ Sistema \textbf{decimal}, com apoio do 5
+        \bigskip
         
+        \textbullet\ Sistema \textbf{não posicional}, em que a ordem dos símbolos indica soma ou subtração.
+    }
+    \only<2>{
+        \bigskip
+        \textbullet\ Os símbolos \textrm{I}, \textrm{X}, \textrm{C} e \textrm{M} podem se repetir até \emph{três vezes consecutivas}
+    }
+    \only<3>{
+        \bigskip
+        \textbullet\ Os símbolos \textrm{V}, \textrm{L} e \textrm{D} só podem aparecer uma \emph{única vez}
+    }
+    \only<4-7>{
+        \bigskip
+        \textbullet\ Símbolo romano à direita de outro de maior ou igual valor, adiciona-se seus valores
+        \bigskip
+        
+        \only<5>{
+            \centralExemplo{\textrm{XXX}}{10 + 10 + 10 = 30}
+        }
+        \only<6>{
+            \centralExemplo{\textrm{CCLX}}{100 + 100 + 50 + 10 = 260}
+        }
+        \only<7>{
+            \centralExemplo{\textrm{MD}}{1000 + 500 = 1500}
+        }
+    }
+    \only<8-11>{
+        \bigskip\vspace{5pt}
+        
+        \begin{columns}[c]
+            \begin{column}{0.3\textwidth}
+                \centering
+                \textbullet\ \textrm{I} à esquerda de \textrm{V} ou \textrm{X}
+            \end{column}
+            
+            \hfill
+            
+            \begin{column}{0.3\textwidth}
+                \centering
+                \textbullet\ \textrm{X} à esquerda de \textrm{L} ou \textrm{C}
+            \end{column}
+            
+            \hfill
+            
+            \begin{column}{0.3\textwidth}
+                \centering
+                \textbullet\ \textrm{C} à esquerda de \textrm{D} ou \textrm{M}
+            \end{column}
+        \end{columns}
+        
+        \only<8>{
+            \bigskip\bigskip
+            \centering
+            Realiza-se uma subtração
+        }
+        \only<9>{
+            \bigskip\bigskip
+            \centering
+            \centralExemplo{\textrm{IX}}{10 - 1 = 9}
+        }
+        \only<10>{
+            \bigskip\bigskip
+            \centering
+            \centralExemplo{\textrm{XC}}{100 - 10 = 90}
+        }
+        \only<11>{
+            \bigskip\bigskip
+            \centering
+            \centralExemplo{\textrm{XLIV}}{50 - 10 + 5 - 1 = 44}
+        }
+    }
+    \only<12-15>{
+        \bigskip
+        \textbullet\ 1 traço para representar os milhares e 2 traços para representar os milhões.
+        \bigskip
+        
+        \only<13>{
+            \centralExemplo{\(\overline{\mathrm{V}}\)}{5000}
+        }
+        \only<14>{
+            \centralExemplo{\(\overline{\overline{\mathrm{V}}}\)}{\n{5000000}}
+        }
+        \only<15>{
+            \centralExemplo{\(\overline{\overline{\mathrm{X}}}\overline{\mathrm{C}}\mathrm{V}\)}{\n{10100005}}
+        }
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------

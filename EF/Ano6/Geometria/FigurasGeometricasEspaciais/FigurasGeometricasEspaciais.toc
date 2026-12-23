@@ -1,7 +1,7 @@
 \babel@toc {portuguese}{}\relax 
 \beamer@sectionintoc {3}{Noções gerais}{4}{0}{1}
 \beamer@sectionintoc {4}{Poliedros}{11}{0}{2}
-\beamer@sectionintoc {5}{Paralelepípedo retângulo e cubo}{27}{0}{3}
-\beamer@sectionintoc {6}{Prisma e pirâmide}{34}{0}{4}
-\beamer@sectionintoc {7}{Sólidos de Platão}{42}{0}{5}
-\beamer@sectionintoc {8}{Cilindro, cone e esfera}{48}{0}{6}
+\beamer@sectionintoc {5}{Paralelepípedo retângulo e cubo}{28}{0}{3}
+\beamer@sectionintoc {6}{Prisma e pirâmide}{36}{0}{4}
+\beamer@sectionintoc {7}{Sólidos de Platão}{45}{0}{5}
+\beamer@sectionintoc {8}{Cilindro, cone e esfera}{52}{0}{6}

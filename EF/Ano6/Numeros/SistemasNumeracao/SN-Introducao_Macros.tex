@@ -1,0 +1,190 @@
+\definecolor{contorno}{RGB}{48,42,38}
+\definecolor{macaVermelha}{RGB}{204,58,52}
+\definecolor{macaBrilho}{RGB}{238,132,118}
+\definecolor{cauleMarrom}{RGB}{126,76,42}
+\definecolor{folhaVerde}{RGB}{92,152,72}
+\definecolor{folhaClara}{RGB}{152,198,118}
+\definecolor{madeiraCadeira}{RGB}{166,108,58}
+\definecolor{madeiraEscura}{RGB}{112,68,34}
+\definecolor{pele}{RGB}{235,186,152}
+\definecolor{peleSombra}{RGB}{198,144,112}
+
+% 1. Maçã
+\newcommand{\figMaca}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    % Sombra
+    \fill[black!15] (0,-0.98) ellipse (0.55 and 0.12);
+    % Corpo
+    \draw[line width=1.6pt, draw=contorno, fill=macaVermelha]
+      (0,0.52)
+      .. controls (0.48,0.88) and (1.02,0.56) .. (0.94,-0.06)
+      .. controls (0.86,-0.62) and (0.44,-0.94) .. (0.14,-0.88)
+      .. controls (0.05,-0.86) and (-0.05,-0.86) .. (-0.14,-0.88)
+      .. controls (-0.44,-0.94) and (-0.86,-0.62) .. (-0.94,-0.06)
+      .. controls (-1.02,0.56) and (-0.48,0.88) .. cycle;
+    % Realce
+    \draw[line width=1.2pt, draw=macaBrilho, fill=macaBrilho!60]
+      (-0.55,0.28) .. controls (-0.68,0.02) and (-0.64,-0.32) .. (-0.45,-0.48)
+      .. controls (-0.38,-0.18) and (-0.38,0.12) .. cycle;
+    % Caule
+    \draw[line width=1.5pt, draw=contorno, fill=cauleMarrom]
+      (-0.04,0.48) .. controls (0.02,0.78) and (0.14,0.98) .. (0.30,1.06)
+      -- (0.42,0.96) .. controls (0.28,0.84) and (0.18,0.68) .. (0.12,0.46) -- cycle;
+    % Folhinha
+    \draw[line width=1.3pt, draw=contorno, fill=folhaVerde]
+      (0.14,0.68) .. controls (0.45,1.02) and (0.88,0.98) .. (0.98,0.74)
+      .. controls (0.68,0.62) and (0.38,0.56) .. cycle;
+  \end{tikzpicture}%
+}
+
+% 2. Folha de planta
+\newcommand{\figFolha}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    % Caule
+    \draw[line width=1.5pt, draw=contorno] (-0.95,-0.65) -- (-0.45,-0.22);
+    % Limbo
+    \draw[line width=1.6pt, draw=contorno, fill=folhaVerde]
+      (-0.55,-0.30)
+      .. controls (-0.75,0.38) and (-0.05,0.96) .. (1.02,0.78)
+      .. controls (0.92,-0.22) and (0.22,-0.78) .. cycle;
+    % Metade clara
+    \draw[line width=0.9pt, draw=folhaClara, fill=folhaClara!55]
+      (-0.42,-0.22) .. controls (0.12,0.08) and (0.58,0.38) .. (0.94,0.70)
+      .. controls (0.42,0.66) and (-0.06,0.42) .. cycle;
+    % Nervura central e secundárias
+    \draw[line width=1.3pt, draw=contorno] (-0.55,-0.30) -- (0.98,0.75);
+    \draw[line width=1pt, draw=contorno] (-0.12,0.00) -- (-0.02,0.52);
+    \draw[line width=1pt, draw=contorno] (0.28,0.27) -- (0.38,0.68);
+    \draw[line width=1pt, draw=contorno] (0.04,0.11) -- (0.58,0.06);
+    \draw[line width=1pt, draw=contorno] (0.42,0.37) -- (0.82,0.32);
+  \end{tikzpicture}%
+}
+
+% 3. Cadeira
+\newcommand{\figCadeira}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    % Sombra
+    \fill[black!15] (0,-1.05) ellipse (0.72 and 0.11);
+    % Pernas traseiras e encosto
+    \draw[line width=1.5pt, draw=contorno, fill=madeiraEscura]
+      (-0.42,0.95) -- (-0.26,0.95) -- (-0.26,-0.98) -- (-0.42,-0.98) -- cycle;
+    \draw[line width=1.5pt, draw=contorno, fill=madeiraEscura]
+      (0.24,0.78) -- (0.38,0.78) -- (0.38,-0.88) -- (0.24,-0.88) -- cycle;
+    % Ripas do encosto
+    \draw[line width=1.4pt, draw=contorno, fill=madeiraCadeira]
+      (-0.48,0.82) rectangle (0.32,0.56);
+    \draw[line width=1.4pt, draw=contorno, fill=madeiraCadeira]
+      (-0.48,0.42) rectangle (0.32,0.18);
+    % Assento
+    \draw[line width=1.6pt, draw=contorno, fill=madeiraCadeira]
+      (-0.68,-0.02) -- (0.46,-0.02) -- (0.64,-0.24) -- (-0.50,-0.24) -- cycle;
+    % Pernas dianteiras
+    \draw[line width=1.5pt, draw=contorno, fill=madeiraCadeira]
+      (-0.56,-0.24) -- (-0.40,-0.24) -- (-0.40,-1.00) -- (-0.56,-1.00) -- cycle;
+    \draw[line width=1.5pt, draw=contorno, fill=madeiraCadeira]
+      (0.38,-0.24) -- (0.54,-0.24) -- (0.54,-1.00) -- (0.38,-1.00) -- cycle;
+  \end{tikzpicture}%
+}
+
+% 4. Mão com dedo indicador esticado
+\newcommand{\figMaoIndicador}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    % Dedo indicador esticado
+    \draw[line width=1.6pt, draw=contorno, fill=pele]
+      (-0.18,0.08) -- (-0.18,0.92)
+      .. controls (-0.18,1.12) and (0.14,1.12) .. (0.14,0.92)
+      -- (0.14,0.08) -- cycle;
+    % Palma / base
+    \draw[line width=1.6pt, draw=contorno, fill=pele]
+      (-0.48,-0.78)
+      .. controls (-0.58,-0.45) and (-0.52,-0.08) .. (-0.28,0.04)
+      -- (0.46,0.04)
+      .. controls (0.64,0.02) and (0.68,-0.28) .. (0.52,-0.55)
+      .. controls (0.46,-0.68) and (0.36,-0.74) .. (0.28,-0.78) -- cycle;
+    % Dedos dobrados (médio, anelar, mínimo)
+    \foreach \y/\w in {-0.08/0.54, -0.28/0.52, -0.48/0.46} {
+      \draw[line width=1.3pt, draw=contorno, fill=peleSombra]
+        (0.08,\y) -- (\w,\y)
+        .. controls (\w+0.12,\y-0.02) and (\w+0.12,\y-0.18) .. (\w,\y-0.20)
+        -- (0.08,\y-0.20);
+    }
+    % Polegar dobrado à frente
+    \draw[line width=1.5pt, draw=contorno, fill=pele]
+      (-0.42,-0.25) .. controls (-0.18,-0.46) and (0.08,-0.48) .. (0.24,-0.36)
+      .. controls (0.32,-0.28) and (0.26,-0.16) .. (0.12,-0.16)
+      -- (-0.34,-0.06) -- cycle;
+    % Punho
+    \draw[line width=1.5pt, draw=contorno, fill=peleSombra]
+      (-0.42,-0.78) -- (0.28,-0.78) -- (0.24,-1.04) -- (-0.38,-1.04) -- cycle;
+  \end{tikzpicture}%
+}
+
+\definecolor{ponto}{RGB}{85,130,205}
+\definecolor{grupoDez}{RGB}{100,180,70}
+\definecolor{grupoCem}{RGB}{200,90,40}
+\newcommand{\bolinha}[2]{\fill[ponto] (#1,#2) circle (0.16);}
+% 15 = 1 dezena e 5 unidades
+\newcommand{\figDezena}{%
+\begin{tikzpicture}[scale=0.5]
+  \foreach \x in {0,...,4} \foreach \y in {0,1} {\bolinha{\x}{\y}}
+  \foreach \x/\y in {5.2/1, 6.2/1, 7.2/1, 5.2/0, 6.2/0} {\bolinha{\x}{\y}}
+  \draw[grupoDez, line width=1.2pt] (-0.45,-0.45) rectangle (4.45,1.45);
+  \node at (2,-1.2) {\small 1 dezena};
+  \node at (6.2,-1.2) {\small 5 unidades};
+\end{tikzpicture}}
+% 124 = 1 centena, 2 dezenas e 4 unidades
+\newcommand{\figCentena}{%
+\begin{tikzpicture}[scale=0.3]
+  % centena: 10 dezenas
+  \foreach \x in {0,...,9} {
+    \foreach \y in {0,...,9} {\bolinha{\x}{\y}}
+    \draw[grupoDez] (\x-0.34,-0.34) rectangle (\x+0.34,9.34);
+  }
+  \draw[grupoCem, line width=1.4pt] (-0.6,-0.6) rectangle (9.6,9.6);
+  % duas dezenas
+  \foreach \x in {11,12.2} {
+    \foreach \y in {0,...,9} {\bolinha{\x}{\y}}
+    \draw[grupoDez, line width=1pt] (\x-0.4,-0.4) rectangle (\x+0.4,9.4);
+  }
+  % quatro unidades
+  \foreach \y in {0,...,3} {\bolinha{14.6}{\y}}
+  \node at (4.5,-1.5) {\small 1 centena};
+  \node at (11.6,-1.5) {\small 2 dezenas};
+  \node[right] at (15.1,1.5) {\small 4 unidades};
+\end{tikzpicture}}
+
+% Macro reutilizável:
+% #1 = dezena, #2 = unidade, #3 = texto unidade, #4 = texto dezena
+\newcommand{\valorPosicionalDois}[4]{%
+  \begin{tikzpicture}[
+    baseline=(d1.base),
+    font=\sffamily,
+    seta/.style={
+      -{Stealth[length=4.2pt,width=3pt]},
+      draw=black,
+      line width=0.9pt,
+      line cap=round,
+      line join=round
+    }
+  ]
+    \node[inner sep=0pt, text=black] (d1) at (0,0) {#1};
+    \node[inner sep=0pt, text=black] (d2) at (0.55,0) {#2};
+
+    % Patamares verticais abaixo dos algarismos
+    \coordinate (c2) at ([yshift=-0.68cm]d2.south);
+    \coordinate (c1) at ([yshift=-1.15cm]d1.south);
+
+    % Coluna comum mais curta para os textos
+    \coordinate (txtX) at ([xshift=0.72cm]d2.east);
+
+    % Unidade
+    \draw[seta] (c2 -| txtX) -- (c2) -- (d2.south);
+    \node[anchor=west, inner sep=0pt, font=\small, text=black]
+      at ([xshift=0.10cm]c2 -| txtX) {#3};
+
+    % Dezena
+    \draw[seta] (c1 -| txtX) -- (c1) -- (d1.south);
+    \node[anchor=west, inner sep=0pt, font=\small, text=black]
+      at ([xshift=0.10cm]c1 -| txtX) {#4};
+  \end{tikzpicture}%
+}

@@ -1,0 +1,96 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%       
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{SN-Introducao_Macros.tex}
+
+\section{Introdução}
+\label{introducao}
+
+%---------------------------------------
+\begin{frame}{Ideia de contar}
+    \only<1>{
+        \centering
+        \renewcommand{\arraystretch}{1.25}
+        \begin{tabular}{ccc}
+            \figMadeira[0.62] & \figNosCorda[0.62] & \figGravetos[0.62] \\[-0.4em]
+            \small Marcas em madeira & \small Nós em corda & \small Gravetos \\[2.0em]
+            \figLascas[0.62] & \figPedrinhas[0.62] & \figOsso[0.62] \\[-0.4em]
+            \small Lascas de pedra & \small Pedrinhas & \small Marcas em osso
+        \end{tabular}
+    }
+    \only<2>{
+        Necessidade de \emph{símbolos} para registrar \emph{quantidades}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}[t]{Sistema de numeração}
+    \only<1->{
+        \textbf{Sistema de numeração} é um conjunto de símbolos e regras que permitem representar números
+        \vspace{13pt}
+    }
+        
+    \only<2-3>{
+        \hspace{20pt} - \textbf{Número}: ideia abstrata usada para contar e ordenar
+        \vspace{13pt}
+            
+        \centering
+        \begin{tabular}{cccc}
+            \figMaca[0.75] & \figFolha[0.75] & \figCadeira[0.75] & \figMaoIndicador[0.75] \\
+            \small Maçã & \small Folha & \small Cadeira & \small Dedo indicador
+        \end{tabular}
+        \vspace{13pt}
+            
+        \only<3>{Objetos com a mesma quantidade (número)}
+    }
+    \only<4>{
+        \hspace{20pt} - \textbf{Numeral}: palavra ou símbolo para representar um número
+        \vspace{13pt}
+            
+        \centering
+        \begin{tabular}{cccc}
+            \figMaca[0.75] & \figFolha[0.75] & \figCadeira[0.75] & \figMaoIndicador[0.75] \\
+            \small Maçã & \small Folha & \small Cadeira & \small Dedo indicador
+        \end{tabular}
+        \vspace{13pt}
+            
+        Essa quantidade é representada pela palavra \emph{um} ou o símbolo \(1\)
+    }
+    \only<5>{
+        \hspace{20pt} - \textbf{Algarismo} (ou dígito): símbolo gráfico para montar o numeral
+        \vspace{13pt}
+        
+        \centering
+        O símbolo \(1\) ou as letras de \emph{um} são os algarismos (ou dígitos)
+    }
+    \only<6-7>{
+        \begin{columns}[T, onlytextwidth]
+            \begin{column}[T]{0.45\textwidth}
+              \hspace{20pt}--\ \textbf{Base}: quantidade usada para agrupar. Em um sistema \emph{decimal}, agrupamos de dez em dez.
+            \end{column}
+            \begin{column}[T]{0.55\textwidth}
+              \centering
+              % Reserva a altura máxima entre \figDezena e \figCentena para não "dançar"
+              \phantom{\figCentena}%
+              \llap{\only<6>{\figDezena}}%
+              \llap{\only<7>{\figCentena}}%
+            \end{column}
+          \end{columns}%
+    }
+    \only<8>{
+        \hspace{20pt} - \textbf{Sistema posicional}: o valor de um símbolo depende do lugar que ele ocupa.
+        \vspace{13pt}
+        
+        \centering
+        \begin{tabular}{ccc}
+            \valorPosicionalDois{2}{5}{5 unidades}{2 dezenas ou 20 unidades}
+            & \hspace{15pt} &
+            \valorPosicionalDois{5}{2}{2 unidades}{5 dezenas ou 50 unidades}
+        \end{tabular}
+    }
+\end{frame}
+%---------------------------------------

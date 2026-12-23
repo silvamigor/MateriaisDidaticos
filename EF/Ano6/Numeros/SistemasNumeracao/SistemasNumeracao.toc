@@ -1,4 +1,7 @@
 \babel@toc {portuguese}{}\relax 
-\beamer@sectionintoc {3}{Sistema de numeração egípcio}{4}{0}{1}
-\beamer@sectionintoc {4}{Sistema de numeração romano}{6}{0}{2}
-\beamer@sectionintoc {5}{Sistema de numeração decimal}{8}{0}{3}
+\beamer@sectionintoc {3}{Introdução}{4}{0}{1}
+\beamer@sectionintoc {4}{Sistema de numeração egípcio}{15}{0}{2}
+\beamer@sectionintoc {5}{Sistema de numeração romano}{24}{0}{3}
+\beamer@sectionintoc {6}{Sistema de numeração babilônico}{42}{0}{4}
+\beamer@sectionintoc {7}{Sistema de numeração indo-arábico}{51}{0}{5}
+\beamer@sectionintoc {8}{Números naturais}{65}{0}{6}

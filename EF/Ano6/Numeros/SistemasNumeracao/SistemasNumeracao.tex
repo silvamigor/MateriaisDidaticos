@@ -1,6 +1,7 @@
 \documentclass[14pt,aspectratio=169,plain]{beamer}
 
 \input{../../../../Preambulo.tex}
+\input{../../../../macrosNumeros.tex}
 
 \newcommand{\assunto}{Sistemas de numeração}
 \newcommand{\turma}{\ordinal{6} ano do Ensino Fundamental}
@@ -18,6 +19,20 @@
 \graphicspath{
     {../../../Insignias/pdf/}
 }
+
+\newcommand{\mapaHistorico}[4]{%
+  \centering
+  {\bfseries Sistema em uso desde #2}\par\smallskip
+  \includegraphics[width=\textwidth, height=0.68\textheight,
+                   keepaspectratio]{#1}\par
+  \smallskip
+  {\tiny Mapa: território em #3. Fontes: #4\par}}
+  
+\newcommand{\fontesMapa}{fronteiras históricas: A. Ourednik, \textit{historical-basemaps};
+  fronteiras atuais: Natural Earth. Projeção Equal Earth.}
+
+\newcommand{\centralExemplo}[2]{%
+  \centering\(\vcenter{\hbox{#1}} \quad\rightarrow\quad #2\)\par}
 
 %************* INÍCIO DO DOCUMENTO *************
 \begin{document}
@@ -37,10 +52,13 @@
 \end{frame}
 %---------------------------------------
 
+    \input{./SN-Introducao}
     \input{./SN-SistemaEgipcio}
     \input{./SN-SistemaRomano}
-    \input{./SN-SistemaDecimal}
-
+    \input{./SN-SistemaBabilonico}
+    \input{./SN-SistemaIndoArabico}
+    \input{./SN-NumerosNaturais}
+    
     %Referencia
     \input{../../bibliografia6ano}
     

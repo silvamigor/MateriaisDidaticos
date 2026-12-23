@@ -1,0 +1,326 @@
+\usetikzlibrary{shadows.blur, decorations.pathmorphing, decorations.markings}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Cores inspiradas nas ilustrações
+\definecolor{madeira}{RGB}{176,112,56}
+\definecolor{madeiraEscura}{RGB}{118,68,28}
+\definecolor{madeiraClara}{RGB}{214,166,115}
+\definecolor{corda}{RGB}{184,112,66}
+\definecolor{cordaClara}{RGB}{222,164,112}
+\definecolor{cordaEscura}{RGB}{112,58,32}
+\definecolor{pedraAzul}{RGB}{118,154,174}
+\definecolor{pedraAzulClara}{RGB}{165,196,212}
+\definecolor{pedraVerde}{RGB}{118,136,88}
+\definecolor{pedraVerdeClara}{RGB}{162,180,126}
+\definecolor{osso}{RGB}{216,204,132}
+\definecolor{ossoEscuro}{RGB}{152,138,76}
+\definecolor{ossoClaro}{RGB}{238,232,188}
+\definecolor{contorno}{RGB}{48,42,38}
+\definecolor{sombra}{RGB}{195,188,176}
+\definecolor{fundoCelula}{RGB}{250,247,236}
+\definecolor{destaque}{RGB}{245,200,90}
+
+% 1. Marcas em madeira
+\newcommand{\figMadeira}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \fill[sombra, opacity=0.5] (0.1,-0.36) ellipse (1.85 and 0.09);
+    % toco de galho
+    \draw[line width=1.2pt, draw=contorno, fill=madeira]
+      (-1.05,0.17) -- (-1.22,0.40) -- (-1.03,0.47) -- (-0.78,0.19);
+    \draw[line width=0.8pt, draw=contorno, fill=madeiraClara,
+      rotate around={22:(-1.125,0.435)}] (-1.125,0.435) ellipse (0.105 and 0.048);
+    % tronco (um só contorno, levemente irregular)
+    \def\tronco{(-1.75,0.14) .. controls (-1.0,0.22) and (-0.4,0.15) .. (0.2,0.20)
+      .. controls (0.8,0.25) and (1.3,0.19) .. (1.75,0.22)
+      -- (1.75,-0.24) .. controls (1.0,-0.19) and (0.3,-0.28) .. (-0.4,-0.22)
+      .. controls (-1.0,-0.17) and (-1.4,-0.24) .. (-1.75,-0.18) -- cycle}
+    \begin{scope}
+      \clip \tronco;
+      \fill[madeira] (-2,-0.4) rectangle (2,0.4);
+      \fill[madeiraEscura, opacity=0.55] (-2,-0.4) rectangle (2,-0.09);
+      \fill[madeiraClara, opacity=0.55] (-2,0.08) rectangle (2,0.14);
+      % veios
+      \foreach \x/\y/\c in {-1.55/0.01/0.55, -0.75/-0.10/0.7, 0.15/-0.04/0.45,
+                            0.8/-0.13/0.6, -0.35/0.03/0.25, 1.3/0.02/0.3}
+        \draw[line width=0.6pt, madeiraEscura]
+          (\x,\y) .. controls +(0.2,0.04) and +(-0.2,-0.02) .. +(\c,0.01);
+    \end{scope}
+    \draw[line width=1.5pt, draw=contorno] \tronco;
+    % cortes nas pontas
+    \draw[line width=1.3pt, draw=contorno, fill=madeiraClara] (1.75,-0.01) ellipse (0.12 and 0.23);
+    \draw[line width=0.6pt, madeiraEscura] (1.75,-0.01) ellipse (0.075 and 0.15);
+    \draw[line width=0.6pt, madeiraEscura] (1.75,-0.01) ellipse (0.03 and 0.065);
+    % entalhes em V, abertos na borda de cima
+    \foreach \x/\t in {-0.35/0.212, 0.10/0.222, 0.55/0.243, 1.00/0.235} {
+      \fill[madeiraClara] (\x-0.02,\t) -- (\x+0.08,-0.01) -- (\x+0.18,\t) -- cycle;
+      \fill[madeiraEscura] (\x-0.02,\t) -- (\x+0.08,-0.01) -- (\x+0.07,\t) -- cycle;
+      \draw[line width=1.1pt, contorno] (\x-0.02,\t) -- (\x+0.08,-0.01) -- (\x+0.18,\t);
+    }
+  \end{tikzpicture}%
+}
+ 
+% 2. Nós em corda
+\newcommand{\figNosCorda}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \def\fio{(-1.85,-0.03) .. controls (-1.2,0.14) and (-0.6,-0.18) .. (0,-0.04)
+      .. controls (0.6,0.10) and (1.2,-0.12) .. (1.85,0.05)}
+    \fill[sombra, opacity=0.5] (0,-0.36) ellipse (1.85 and 0.08);
+    % pontas desfiadas
+    \foreach \px/\py/\a in {-1.85/-0.03/188, 1.85/0.05/10}
+      \foreach \d in {-22,-8,6,20}
+        \draw[line width=1pt, cordaEscura] (\px,\py) -- +(\a+\d:0.22);
+    % corda torcida
+    \draw[line width=6pt, contorno] \fio;
+    \draw[line width=4pt, corda,
+      postaction={decorate, decoration={markings,
+        mark=between positions 0.02 and 0.98 step 4.5pt with
+          {\draw[line width=0.7pt, cordaEscura] (-1.6pt,-1.8pt) -- (1.6pt,1.8pt);}}}] \fio;
+    % nós: voltas sobrepostas
+    \foreach \nx/\ny/\r in {-1.05/0.01/-6, 0/-0.04/8, 1.05/-0.01/-4} {
+      \begin{scope}[shift={(\nx,\ny)}, rotate=\r]
+        \foreach \dx in {-0.13,0,0.13} {
+          \draw[line width=8.5pt, contorno] (\dx-0.05,-0.15) .. controls +(-0.03,0.1) and +(-0.05,-0.08) .. (\dx+0.05,0.15);
+          \draw[line width=6pt, corda] (\dx-0.05,-0.15) .. controls +(-0.03,0.1) and +(-0.05,-0.08) .. (\dx+0.05,0.15);
+          \draw[line width=1.4pt, cordaClara] (\dx-0.055,-0.08) .. controls +(-0.005,0.07) and +(-0.03,-0.05) .. (\dx+0.012,0.11);
+        }
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% 3. Gravetos
+\newcommand{\figGravetos}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \foreach \y/\shiftx/\ang in {0.34/-0.15/2, 0.04/-0.28/5, -0.26/0.18/-3} {
+      % Sombra
+      \fill[sombra!60] (-1.2+\shiftx,\y-0.14) -- (1.1+\shiftx,\y-0.12) -- (1.0+\shiftx,\y-0.05) -- (-1.1+\shiftx,\y-0.07) -- cycle;
+      % Graveto
+      \begin{scope}[shift={(\shiftx,\y)}, rotate=\ang]
+        \draw[line width=1.4pt, draw=contorno, fill=corda]
+          (-1.35,-0.03) .. controls (-0.7,0.12) and (0.5,0.14) .. (1.25,0.04)
+          .. controls (0.5,-0.08) and (-0.7,-0.10) .. cycle;
+        \draw[line width=0.7pt, draw=cordaEscura] (-0.6,0.02) -- (-0.45,-0.03);
+        \draw[line width=0.7pt, draw=cordaEscura] (0.35,0.05) -- (0.52,-0.01);
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% 4. Lascas de pedra
+\newcommand{\figLascas}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \foreach \x/\y/\sc/\rot in {-0.85/-0.12/1.05/28, 0.05/0.02/0.82/24, 0.85/0.16/0.76/22} {
+      \begin{scope}[shift={(\x,\y)}, scale=\sc, rotate=\rot]
+        \draw[line width=1.5pt, draw=contorno, fill=pedraAzul]
+          (0,-0.75) -- (-0.32,0.35) -- (0.0,0.12) -- (0.30,0.42) -- cycle;
+        \draw[line width=0.9pt, draw=pedraAzulClara, fill=pedraAzulClara!70]
+          (0,-0.70) -- (-0.24,0.28) -- (0.0,0.12) -- cycle;
+        \draw[line width=0.8pt, draw=contorno] (0,-0.72) -- (0.0,0.12);
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% 5. Pedrinhas
+\newcommand{\figPedrinhas}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \foreach \x/\y/\sc in {-0.95/-0.22/0.95, -0.08/0.18/0.88, 0.85/0.06/0.92} {
+      \fill[sombra!65] (\x-0.05,\y-0.25) ellipse (0.34*#1 and 0.11*#1);
+      \begin{scope}[shift={(\x,\y)}, scale=\sc]
+        \draw[line width=1.6pt, draw=contorno, fill=pedraVerde]
+          (-0.34,-0.08) .. controls (-0.38,0.24) and (-0.05,0.38) .. (0.26,0.26)
+          .. controls (0.44,0.08) and (0.32,-0.24) .. (0.02,-0.26)
+          .. controls (-0.24,-0.26) and (-0.32,-0.18) .. cycle;
+        \draw[line width=0.9pt, draw=pedraVerdeClara]
+          (-0.18,0.14) .. controls (0.0,0.26) and (0.18,0.18) .. (0.24,0.04);
+        \fill[contorno] (-0.04,-0.08) circle (0.025) (0.12,-0.02) circle (0.02);
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% 6. Marcas em osso
+\newcommand{\figOsso}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    % Sombra
+    \fill[sombra!65, rounded corners=4pt] (-1.85,-0.38) -- (1.95,-0.34) -- (2.05,-0.22) -- (-1.65,-0.25) -- cycle;
+    % Corpo e extremidades do osso
+    \draw[line width=1.6pt, draw=contorno, fill=osso]
+      (-1.65,0.34) .. controls (-1.92,0.28) and (-1.95,0.08) .. (-1.62,0.02)
+      .. controls (-1.96,-0.08) and (-1.95,-0.32) .. (-1.60,-0.34)
+      .. controls (-1.34,-0.34) and (-1.26,-0.16) .. (-1.12,-0.14)
+      .. controls (-0.4,-0.18) and (0.4,-0.18) .. (1.16,-0.14)
+      .. controls (1.35,-0.18) and (1.52,-0.32) .. (1.82,-0.28)
+      .. controls (2.06,-0.22) and (2.06,0.02) .. (1.84,0.06)
+      .. controls (2.06,0.14) and (2.02,0.34) .. (1.76,0.34)
+      .. controls (1.48,0.34) and (1.34,0.18) .. (1.16,0.16)
+      .. controls (0.4,0.20) and (-0.4,0.20) .. (-1.12,0.16)
+      .. controls (-1.30,0.22) and (-1.42,0.38) .. (-1.65,0.34) -- cycle;
+    % Realce claro superior
+    \draw[line width=1.0pt, draw=ossoClaro]
+      (-1.58,0.24) .. controls (-0.4,0.13) and (0.6,0.13) .. (1.74,0.24);
+    % Entalhes diagonais (marcas de contagem)
+    \foreach \x in {-0.45, -0.22, 0.01} {
+      \draw[line width=1.3pt, draw=ossoEscuro] (\x,0.17) -- (\x+0.14,-0.15);
+      \draw[line width=0.7pt, draw=contorno] (\x+0.02,0.15) -- (\x+0.15,-0.13);
+    }
+  \end{tikzpicture}%
+}
+
+% --- Hieróglifos em TikZ ---
+% Cada comando aceita uma escala opcional: \egPeixe ou \egPeixe[2]
+\newcommand{\egSimbolo}[2]{\scalebox{#1}{\begin{tikzpicture}[line cap=round, line join=round, line width=0.9pt]#2\end{tikzpicture}}}
+% coordenadas em "pixels" do desenho de referência (y para baixo)
+\tikzset{traco/.style={x=0.0019cm, y=-0.0019cm}}
+ 
+\newcommand{\egBastao}[1][1]{\egSimbolo{#1}{\draw[line width=2.2pt] (0,0) -- (0,0.66);}}
+ 
+\newcommand{\egCalcanhar}[1][1]{\egSimbolo{#1}{
+  \draw (0,0) -- (0,0.36) .. controls (0,0.76) and (0.56,0.76) .. (0.56,0.36) -- (0.56,0);}}
+ 
+\newcommand{\egCorda}[1][1]{\egSimbolo{#1}{
+  \draw (0.68,0) -- (0.32,0.35) .. controls (0.12,0.60) and (0.38,0.74) .. (0.53,0.68)
+    .. controls (0.72,0.58) and (0.62,0.38) .. (0.47,0.44);}}
+ 
+\newcommand{\egLotus}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  \draw (122,512) .. controls (128,440) and (175,388) .. (267,388)
+    .. controls (355,388) and (402,440) .. (410,512) -- cycle;
+  \draw (267,388) -- (267,200);
+  \draw (327,68) .. controls (270,80) and (225,100) .. (225,142)
+    .. controls (225,185) and (270,205) .. (327,215)
+    .. controls (265,175) and (260,115) .. (327,68) -- cycle;
+\end{scope}}}
+ 
+\newcommand{\egDedo}[1][1]{\egSimbolo{#1}{
+  \draw (0.10,0) -- (0.10,0.54) .. controls (0.08,0.64) and (-0.04,0.62) .. (0,0.70)
+    .. controls (0.08,0.78) and (0.26,0.68) .. (0.26,0.54) -- (0.26,0) -- cycle;}}
+ 
+\newcommand{\egPeixe}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  \draw (685,105) .. controls (660,108) and (660,82) .. (700,76)
+    .. controls (790,62) and (920,125) .. (975,195)
+    .. controls (1010,245) and (1030,285) .. (1145,348)
+    .. controls (1090,365) and (1020,380) .. (975,372)
+    .. controls (940,365) and (915,335) .. (880,332)
+    .. controls (850,330) and (825,340) .. (790,328)
+    .. controls (715,300) and (695,200) .. (695,100);
+\end{scope}}}
+ 
+\newcommand{\egPessoa}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  % braços erguidos e ombros
+  \draw (1280,140) .. controls (1300,160) and (1292,230) .. (1298,278) -- (1358,278);
+  \draw (1520,140) .. controls (1492,160) and (1505,230) .. (1496,278) -- (1442,278);
+  % enfeite e cabeça
+  \draw (1430,160) -- (1402,160) -- (1402,230) -- (1408,278);
+  \draw (1400,252) ellipse [x radius=42, y radius=33];
+  % tronco
+  \draw (1355,285) .. controls (1390,335) and (1392,385) .. (1368,420);
+  \draw (1462,285) .. controls (1420,340) and (1420,400) .. (1456,430)
+    .. controls (1475,455) and (1490,465) .. (1505,473);
+  % pernas
+  \draw (1368,420) -- (1280,343) -- (1256,460) -- (1440,412);
+  \draw (1256,460) .. controls (1215,465) and (1228,492) .. (1270,462)
+    .. controls (1330,500) and (1430,510) .. (1456,430);
+\end{scope}}}
+ 
+\newcommand{\tabelaEgipcia}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+  % fundo do cabeçalho e moldura
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (15.3,2.45);
+    \fill[fundoCelula] (0,0) rectangle (15.3,1.55);
+    \fill[laranjafraco] (0,1.55) rectangle (15.3,2.45);
+  \end{scope}
+  \foreach \x in {2.2,4.36,6.56,8.74,11.04,13.26} {
+    \draw[laranjafraco, line width=0.6pt] (\x,0) -- (\x,1.55);
+    \draw[white, line width=0.8pt] (\x,1.55) -- (\x,2.45);
+  }
+  \draw[laranjafraco, line width=0.6pt] (0,0.56) -- (15.3,0.56);
+  \draw[laranjafraco, line width=1pt, rounded corners=6pt] (0,0) rectangle (15.3,2.45);
+  % textos
+  \foreach \x/\nome/\valor in {1.1/Bastão/1, 3.28/Calcanhar/10, 5.46/Corda enrolada/100,
+      7.65/Flor de lótus/1\,000, 9.89/Dedo indicador/10\,000,
+      12.15/Peixe ou ave/100\,000, 14.28/Pessoa/1\,000\,000} {
+    \node[font=\bfseries\footnotesize, text width=1.8cm, align=center] at (\x,2.0) {\nome};
+    \node[font=\small] at (\x,0.28) {\valor};
+  }
+  % símbolos
+  \foreach \x/\simb in {1.1/\egBastao, 3.28/\egCalcanhar, 5.46/\egCorda, 7.65/\egLotus,
+      9.89/\egDedo, 12.15/\egPeixe, 14.28/\egPessoa}
+    \node[inner sep=0pt] at (\x,1.055) {\simb};
+\end{tikzpicture}}
+
+% cunha vertical (1) e cunha angular (10), em contorno; escala opcional
+\tikzset{cunha/.style={x=0.0027cm, y=-0.0027cm, line width=1.4pt,
+  line cap=round, line join=round}}
+\newcommand{\babUm}[1][1]{\scalebox{#1}{\begin{tikzpicture}[cunha]
+  \draw (52,66) .. controls (105,44) and (175,44) .. (226,66)
+    .. controls (190,95) and (160,145) .. (141,188)
+    .. controls (118,140) and (90,100) .. (52,66) -- cycle;
+  \draw[line width=2.2pt] (140,188) -- (137,282);
+\end{tikzpicture}}}
+\newcommand{\babDez}[1][1]{\scalebox{#1}{\begin{tikzpicture}[cunha]
+  \draw (625,24) .. controls (560,75) and (500,125) .. (430,158)
+    .. controls (500,190) and (560,240) .. (625,296);
+  \draw (517,117) .. controls (537,140) and (537,175) .. (517,198);
+\end{tikzpicture}}}
+ 
+% moldura comum: #1 = largura total
+\newcommand{\molduraTabela}[1]{%
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (#1,2.45);
+    \fill[fundoCelula] (0,0) rectangle (#1,1.75);
+    \fill[laranjafraco] (0,1.75) rectangle (#1,2.45);
+  \end{scope}
+  \draw[laranjafraco, line width=0.6pt] (0,0.6) -- (#1,0.6);
+  \draw[laranjafraco, line width=1pt, rounded corners=6pt] (0,0) rectangle (#1,2.45);}
+ 
+\newcommand{\tabelaBabilonica}{%
+\begin{tikzpicture}
+  \molduraTabela{6}
+  \draw[laranjafraco] (3,0) -- (3,1.75);
+  \draw[white] (3,1.75) -- (3,2.45);
+  \foreach \x/\nome/\simb/\valor in {1.5/Cravo/\babUm/1, 4.5/Asna/\babDez/10} {
+    \node[font=\bfseries\small] at (\x,2.1) {\nome};
+    \node[inner sep=0pt] at (\x,1.175) {\simb};
+    \node[font=\small] at (\x,0.3) {\valor};
+  }
+\end{tikzpicture}}
+ 
+\newcommand{\tabelaRomana}[1][]{%
+\begin{tikzpicture}
+  \molduraTabela{11.2}
+  % fundo das colunas destacadas
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (11.2,2.45);
+    \foreach \j in {#1}
+      \fill[destaque] (1.6*\j,0) rectangle ++(1.6,1.75);
+  \end{scope}
+  % redesenha as linhas por cima do destaque
+  \draw[laranjafraco, line width=0.6pt] (0,0.6) -- (11.2,0.6);
+  \draw[laranjafraco, line width=1pt, rounded corners=6pt]
+    (0,0) rectangle (11.2,2.45);
+  \node[font=\bfseries\small] at (5.6,2.1) {Algarismos romanos};
+  \foreach \i in {1,...,6}
+    \draw[laranjafraco] (1.6*\i,0) -- (1.6*\i,1.75);
+  \foreach \simb/\valor [count=\i from 0] in
+      {I/1, V/5, X/10, L/50, C/100, D/500, M/1\,000} {
+    \node[font=\rmfamily\LARGE] at (1.6*\i+0.8,1.175) {\simb};
+    \node[font=\small] at (1.6*\i+0.8,0.3) {\valor};
+  }
+\end{tikzpicture}}
+
+% no preâmbulo, depois de \molduraTabela
+\newcommand{\tabelaIndoArabica}{%
+\begin{tikzpicture}
+  \molduraTabela{13}
+  \node[font=\bfseries\small] at (6.5,2.1)
+    {Algarismos indo-arábicos};
+  \foreach \i in {1,...,9}
+    \draw[laranjafraco] (1.3*\i,0) -- (1.3*\i,1.75);
+  \foreach \simb/\nome [count=\i from 0] in {0/zero, 1/um, 2/dois,
+      3/três, 4/quatro, 5/cinco, 6/seis, 7/sete, 8/oito, 9/nove} {
+    \node[font=\rmfamily\LARGE] at (1.3*\i+0.65,1.175) {\simb};
+    \node[font=\footnotesize] at (1.3*\i+0.65,0.3) {\nome};
+  }
+\end{tikzpicture}}

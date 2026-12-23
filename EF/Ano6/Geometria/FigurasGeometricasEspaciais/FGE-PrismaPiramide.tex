@@ -7,95 +7,6 @@
 \section{Prisma e pirâmide}
 \label{prisma&piramide}
 
-%---------------------------------------
-\begin{frame}{Prisma}
-    \only<1>{
-        \begin{block}{Definição}
-            Um \alert{prisma} é um poliedro com duas faces paralelas e congruentes, as
-            \alert{bases}, e cujas demais faces, as \alert{faces laterais}, são paralelogramos.
-          \end{block}
-          \vspace{13pt}
-          
-          \begin{columns}[b]
-            \column{.45\textwidth}\centering
-              \figPrismaPentagonal\\[4pt]\small Prisma reto de base pentagonal
-            \column{.45\textwidth}\centering
-              \figPrismaHexagonalObliquo\\[4pt]\small Prisma oblíquo de base hexagonal
-          \end{columns}
-          \vfill
-    }
-    \only<2>{%
-      \begin{columns}[c]
-        \column{.5\textwidth}
-          \centering
-          \begin{tikzpicture}[scale=.68]
-        % Elipse externa (prismas)
-        \filldraw[fill=brown!18!white, draw=brown!65!black, thick]
-          (0,0) ellipse (2.75 and 3.65);
-        \node[font=\sffamily] at (0, 2.9) {prismas};
-
-        % Elipse intermediária (paralelepípedo)
-        \filldraw[fill=brown!36!white, draw=brown!70!black, thick]
-          (0,-0.4) ellipse (2.15 and 2.55);
-
-        % Elipse interna (cubos)
-        \filldraw[fill=brown!55!white, draw=brown!75!black, thick]
-          (0,-1.2) ellipse (1.2 and 1.15);
-        \node[font=\sffamily] at (0, -1.2) {cubos};
-
-        % Rótulo externo e seta apontando para a região intermediária
-        \draw[->, thick] (-2.95, 1.45) -- (-1.65, 1.05);
-        \node[font=\sffamily, anchor=east] at (-2.98, 1.45) {paralelepípedo};
-      \end{tikzpicture}
-
-        \column{.5\textwidth}
-          \centering
-          \figCubo[.4]\par\vspace{7pt}
-          \figParalelepipedoDeitado[0.7]\par\vspace{7pt}
-          \figPrismaHexagonal[.6]
-      \end{columns}%
-    }
-\end{frame}
-%---------------------------------------
-
-%---------------------------------------
-\begin{frame}{Pirâmide}
-  \begin{block}{Definição}
-    Uma \alert{pirâmide} é um poliedro com uma \alert{base} poligonal e faces laterais
-    triangulares que se encontram em um ponto, o \alert{vértice}.
-  \end{block}
-  \vfill
-  \begin{columns}[b]
-    \column{.45\textwidth}\centering
-      \figPiramideQuadrangular\\[4pt]\small Pirâmide reta de base quadrada
-    \column{.45\textwidth}\centering
-      \figPiramidePentagonalObliqua\\[4pt]\small Pirâmide oblíqua de base pentagonal
-  \end{columns}
-  \vfill
-\end{frame}
-%---------------------------------------
-
-%---------------------------------------
-\begin{frame}{Planificação}
-    \only<1>{
-        \begin{columns}[b]
-            \column{.5\textwidth}\centering
-              \figPrismaPentagonalCotas
-            \column{.5\textwidth}\centering
-              \planPrismaPentagonal
-        \end{columns}
-    }
-    \only<2>{
-        \begin{columns}[b]
-            \column{.5\textwidth}\centering
-              \figPiramideQuadrangularCotas
-            \column{.5\textwidth}\centering
-              \planPiramideQuadrangular
-        \end{columns}
-    }
-\end{frame}
-%---------------------------------------
-
 % Caso ainda não tenha macros 3D específicas para esses 4 sólidos:
 \newcommand{\solPiramideQuadradaFGEPP}[1][0.55]{%
 \begin{tikzpicture}[scale=#1, line join=round]
@@ -253,39 +164,135 @@
     (1.1, 0) -- (2.2, 0) -- (1.65, -1.05) -- cycle;
 \end{tikzpicture}}
 
+
 %---------------------------------------
-\begin{frame}{Exercício}
-    Determine o sólido geométrico a partir da planificação.
+\begin{frame}{Prisma}
+    \only<1>{
+        \begin{block}{Definição}
+            Um \alert{prisma} é um poliedro com duas faces paralelas e congruentes, as
+            \alert{bases}, e cujas demais faces, as \alert{faces laterais}, são paralelogramos.
+          \end{block}
+          \vspace{13pt}
+          
+          \begin{columns}[b]
+            \column{.45\textwidth}\centering
+              \figPrismaPentagonal\\[4pt]\small Prisma reto de base pentagonal
+            \column{.45\textwidth}\centering
+              \figPrismaHexagonalObliquo\\[4pt]\small Prisma oblíquo de base hexagonal
+          \end{columns}
+          \vfill
+    }
+    \only<2>{%
+      \begin{columns}[c]
+        \column{.5\textwidth}
+          \centering
+          \begin{tikzpicture}[scale=.68]
+        % Elipse externa (prismas)
+        \filldraw[fill=brown!18!white, draw=brown!65!black, thick]
+          (0,0) ellipse (2.75 and 3.65);
+        \node[font=\sffamily] at (0, 2.9) {prismas};
+
+        % Elipse intermediária (paralelepípedo)
+        \filldraw[fill=brown!36!white, draw=brown!70!black, thick]
+          (0,-0.4) ellipse (2.15 and 2.55);
+
+        % Elipse interna (cubos)
+        \filldraw[fill=brown!55!white, draw=brown!75!black, thick]
+          (0,-1.2) ellipse (1.2 and 1.15);
+        \node[font=\sffamily] at (0, -1.2) {cubos};
+
+        % Rótulo externo e seta apontando para a região intermediária
+        \draw[->, thick] (-2.95, 1.45) -- (-1.65, 1.05);
+        \node[font=\sffamily, anchor=east] at (-2.98, 1.45) {paralelepípedo};
+      \end{tikzpicture}
+
+        \column{.5\textwidth}
+          \centering
+          \figCubo[.4]\par\vspace{7pt}
+          \figParalelepipedoDeitado[0.7]\par\vspace{7pt}
+          \figPrismaHexagonal[.6]
+      \end{columns}%
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Pirâmide}
+  \begin{block}{Definição}
+    Uma \alert{pirâmide} é um poliedro com uma \alert{base} poligonal e faces laterais
+    triangulares que se encontram em um ponto, o \alert{vértice}.
+  \end{block}
+  \vfill
+  \begin{columns}[b]
+    \column{.45\textwidth}\centering
+      \figPiramideQuadrangular\\[4pt]\small Pirâmide reta de base quadrada
+    \column{.45\textwidth}\centering
+      \figPiramidePentagonalObliqua\\[4pt]\small Pirâmide oblíqua de base pentagonal
+  \end{columns}
+  \vfill
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Planificação}
+    \only<1>{
+        \begin{columns}[b]
+            \column{.5\textwidth}\centering
+              \figPrismaPentagonalCotas
+            \column{.5\textwidth}\centering
+              \planPrismaPentagonal
+        \end{columns}
+    }
+    \only<2>{
+        \begin{columns}[b]
+            \column{.5\textwidth}\centering
+              \figPiramideQuadrangularCotas
+            \column{.5\textwidth}\centering
+              \planPiramideQuadrangular
+        \end{columns}
+    }
+    \only<3-4>{
+        \textbf{Exercício}. Determine o sólido geométrico a partir da planificação
     \vspace{13pt}
     
-    \begin{columns}[c]
-      \column{.25\textwidth}\centering
-        \planPiramideQuadradaFGEPP[0.52]
-      \column{.25\textwidth}\centering
-        \planPrismaHexagonalFGEPP[0.42]
-      \column{.25\textwidth}\centering
-        \planPiramideTriangularFGEPP[0.52]
-      \column{.25\textwidth}\centering
-        \planPrismaTriangularFGEPP[0.48]
-    \end{columns}%
-  \vspace{13pt}
+        \begin{columns}[c]
+          \column{.25\textwidth}\centering
+            \planPiramideQuadradaFGEPP[0.52]
+          \column{.25\textwidth}\centering
+            \planPrismaHexagonalFGEPP[0.42]
+          \column{.25\textwidth}\centering
+            \planPiramideTriangularFGEPP[0.52]
+          \column{.25\textwidth}\centering
+            \planPrismaTriangularFGEPP[0.48]
+        \end{columns}%
+      \vspace{13pt}
 
-  % Linha inferior: figuras em 3D com o nome embaixo
-  \visible<2>{%
-    \begin{columns}[c]
-      \column{.25\textwidth}\centering
-        \solPiramideQuadradaFGEPP[0.52]\\[4pt]
-        {\small Pirâmide de\\base quadrada}
-      \column{.25\textwidth}\centering
-        \solPrismaHexagonalFGEPP[0.48]\\[4pt]
-        {\small Prisma de\\base hexagonal}
-      \column{.25\textwidth}\centering
-        \solPiramideTriangularFGEPP[0.54]\\[4pt]
-        {\small Pirâmide de\\base triangular}
-      \column{.25\textwidth}\centering
-        \solPrismaTriangularFGEPP[0.52]\\[4pt]
-        {\small Prisma de\\base triangular}
-    \end{columns}%
-  }
+      % Linha inferior: figuras em 3D com o nome embaixo
+      \visible<4>{%
+        \begin{columns}[c]
+          \column{.25\textwidth}\centering
+            \solPiramideQuadradaFGEPP[0.52]\\[4pt]
+            {\small Pirâmide de\\base quadrada}
+          \column{.25\textwidth}\centering
+            \solPrismaHexagonalFGEPP[0.48]\\[4pt]
+            {\small Prisma de\\base hexagonal}
+          \column{.25\textwidth}\centering
+            \solPiramideTriangularFGEPP[0.54]\\[4pt]
+            {\small Pirâmide de\\base triangular}
+          \column{.25\textwidth}\centering
+            \solPrismaTriangularFGEPP[0.52]\\[4pt]
+            {\small Prisma de\\base triangular}
+        \end{columns}%
+      }
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
+    }
 \end{frame}
 %---------------------------------------

@@ -28,7 +28,9 @@
 \usepackage{mathtools} 
 %para usar símbolo de isomorficamente imerso
 
-\usepackage{siunitx} 
+\usepackage{siunitx}
+\sisetup{group-separator = {\,}, output-decimal-marker = {,}, group-minimum-digits = 4} % espaço fino
+\newcommand{\n}[1]{\num{#1}}
 %Sistema internacional
 
 \usepackage{graphicx}
@@ -82,7 +84,7 @@
 
 \usepackage{tikz} 
 %fazer desenhos
-\usetikzlibrary{matrix,arrows,patterns,snakes, decorations.pathreplacing,3d, calc}
+\usetikzlibrary{matrix,arrows,patterns,snakes, decorations.pathreplacing,3d, calc, shapes.misc}
 \usetikzlibrary{arrows.meta}
 
 \usepackage{animate}
@@ -104,6 +106,8 @@
 \newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\usepackage[most]{tcolorbox}
 
 \usepackage{blkarray}
 

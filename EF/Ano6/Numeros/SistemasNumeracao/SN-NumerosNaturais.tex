@@ -1,0 +1,121 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%       
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{SN-NumerosNaturais_Macros.tex}
+
+\section[Naturais]{Números naturais}
+\label{numNaturais}
+
+%---------------------------------------
+\begin{frame}{Sucessor, antecessor e consecutivo}
+  \only<1>{%
+    \vspace*{\fill}
+    Sequência dos números naturais
+    \bigskip
+
+    {\centering
+    \(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, \ldots\)
+    \par}
+    \bigskip
+
+    é \textbf{infinita} -- indicado pelas reticências (\(\cdots\))
+    \vspace*{\fill}
+  }
+  \only<2-8>{%
+    \parbox[t][\textheight][t]{\linewidth}{%
+      % Bloco superior ajustado à altura real da frase + sequência
+      \begin{minipage}[t][\dimexpr0.36\textheight\relax][t]{\linewidth}
+        O \textbf{sucessor} de um número natural é obtido acrescentando-se uma unidade a ele
+        \bigskip
+
+        {\centering
+        \sequenciaAditiva[0.86]{16}{+1}
+        \par}
+      \end{minipage}
+
+      \vspace{0.15cm}
+
+      % Área inferior colada logo abaixo, ainda absorvendo <3> a <6>
+      \begin{minipage}[t][\dimexpr0.48\textheight\relax][t]{\linewidth}
+        \only<3>{\centering O sucessor de 7 é 8, pois \(7 + 1 = 8\)}
+        \only<4>{\centering O sucessor de 101 é 102, pois \(101 + 1 = 102\)}
+        \only<5-8>{%
+          O \textbf{antecessor} de um número é obtido subtraindo-se uma unidade dele
+          \medskip
+
+          \only<6>{\centering Zero é o único número natural que não possui antecessor}
+        }
+        \only<7-8>{
+            Dois ou mais números são \textbf{consecutivos} quando eles vêm um imediatamente após o outro
+            \medskip
+            
+            \only<8>{\centering 35, 36 e 37, por exemplo, são consecutivos}
+        }
+      \end{minipage}
+    }%
+  }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}[t]{Ordem}
+    \only<1->{
+        \bigskip
+        
+        Podemos representar cada número natural por um ponto em uma reta, chamada \textbf{reta numérica}
+        \bigskip
+        
+        \relax
+        {\centering
+        \retaNumerica[0.95]{10}
+        \par}
+        \bigskip
+        
+    }
+    \only<1>{
+        Um número à direita de outro é sempre \textbf{maior do que} este (>)
+    }
+    \only<2>{
+        Um número à esquerda de outro é sempre \textbf{menor do que} este (<)
+    }
+    \only<3>{
+        \centering
+        \textbullet\ \(5 > 3\) \qquad \textbullet\ \(6 < 10\)
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Números pares e ímpares}
+    \only<1>{
+        Sequência dos números \textbf{pares}
+        \bigskip
+        
+        \relax
+        {\centering
+        \(0, 2, 4, 6, 8, 10, 12, 14, 16, \ldots\)
+        \par}
+        \bigskip
+        
+        Sequência dos números \textbf{ímpares}
+        \bigskip
+        
+        \relax
+        {\centering
+        \(1, 3, 5, 7, 9, 11, 13, 15, \ldots\)
+        \par}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
+    }
+\end{frame}
+%---------------------------------------
