@@ -56,58 +56,24 @@
   \end{tikzpicture}%
 }
 
-\definecolor{passoFundo}{RGB}{238,238,238}
-
-% Macro escalável: \sequenciaAditiva[escala][maximo][passo]
+\definecolor{clUni}{RGB}{35,92,160}
+\definecolor{clMil}{RGB}{56,122,56}
+% \sequenciaAditiva[escala]{maximo}{passo}
 \newcommand{\sequenciaAditiva}[3][1]{%
-  \begin{tikzpicture}[
-    scale=#1,
-    font=\sffamily,
-    line cap=round,
-    line join=round,
-    caixaNum/.style={
-      draw=black,
-      fill=white,
-      line width=0.8pt,
-      minimum width=0.66cm,
-      minimum height=0.62cm,
-      inner sep=0pt,
-      font=\small,
-      text=black
-    },
-    setaSalto/.style={
-      draw=black,
-      line width=0.85pt,
-      rounded corners=4.5pt,
-      -{Stealth[length=4.5pt,width=3.2pt]}
-    },
-    rotuloPasso/.style={
-      fill=passoFundo,
-      text=black,
-      font=\scriptsize\bfseries,
-      inner xsep=3.2pt,
-      inner ysep=2.2pt
-    }
-  ]
-    \def\passoX{0.94} % distância centro a centro entre caixas
-
-    % Caixas de 0 até #2
-    \foreach \k in {0,...,#2}{
-      \node[caixaNum] (n\k) at (\k*\passoX, 0) {\k};
-    }
-
-    % Saltos entre caixas adjacentes
-    \pgfmathsetmacro{\limite}{#2 - 1}
-    \foreach \k in {0,...,\limite}{
-      \pgfmathtruncatemacro{\prox}{\k + 1}
-      \coordinate (pIni) at ([xshift=-0.10cm]n\k.north);
-      \coordinate (pFim) at ([xshift=-0.10cm]n\prox.north);
-      \coordinate (pTopo) at ({(\k + 0.5)*\passoX}, 0.66);
-
-      \draw[setaSalto]
-        (pIni) -- (pIni |- pTopo) -- (pFim |- pTopo) -- (pFim);
-
-      \node[rotuloPasso] at (pTopo) {#3};
-    }
-  \end{tikzpicture}%
-}
+\begin{tikzpicture}[scale=#1, transform shape, font=\sffamily,
+    line cap=round, line join=round,
+    caixaNum/.style={draw=clUni, line width=0.9pt, fill=white, rounded corners=3pt,
+      minimum size=0.68cm, inner sep=0pt, font=\small\bfseries, text=clUni},
+    salto/.style={draw=clMil, line width=0.9pt,
+      -{Stealth[length=4.5pt,width=3.6pt]}},
+    rotulo/.style={text=clMil, font=\scriptsize\bfseries, inner sep=1.5pt}]
+  \foreach \k in {0,...,#2}
+    \node[caixaNum] (n\k) at (1.02*\k,0) {\k};
+  \pgfmathtruncatemacro{\limite}{#2-1}
+  \foreach \k in {0,...,\limite} {
+    \pgfmathtruncatemacro{\prox}{\k+1}
+    \draw[salto] ([xshift=2.5pt, yshift=1.5pt]n\k.north)
+      to[out=60, in=120] node[rotulo, above] {#3}
+      ([xshift=-2.5pt, yshift=1.5pt]n\prox.north);
+  }
+\end{tikzpicture}}

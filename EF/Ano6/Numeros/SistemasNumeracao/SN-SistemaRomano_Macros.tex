@@ -1,0 +1,32 @@
+% moldura comum: #1 = largura total
+\newcommand{\molduraTabela}[1]{%
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (#1,2.45);
+    \fill[fundoCelula] (0,0) rectangle (#1,1.75);
+    \fill[laranjafraco] (0,1.75) rectangle (#1,2.45);
+  \end{scope}
+  \draw[laranjafraco, line width=0.6pt] (0,0.6) -- (#1,0.6);
+  \draw[laranjafraco, line width=1pt, rounded corners=6pt] (0,0) rectangle (#1,2.45);}
+
+\newcommand{\tabelaRomana}[1][]{%
+\begin{tikzpicture}
+  \molduraTabela{11.2}
+  % fundo das colunas destacadas
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (11.2,2.45);
+    \foreach \j in {#1}
+      \fill[destaque] (1.6*\j,0) rectangle ++(1.6,1.75);
+  \end{scope}
+  % redesenha as linhas por cima do destaque
+  \draw[laranjafraco, line width=0.6pt] (0,0.6) -- (11.2,0.6);
+  \draw[laranjafraco, line width=1pt, rounded corners=6pt]
+    (0,0) rectangle (11.2,2.45);
+  \node[font=\bfseries\small] at (5.6,2.1) {Algarismos romanos};
+  \foreach \i in {1,...,6}
+    \draw[laranjafraco] (1.6*\i,0) -- (1.6*\i,1.75);
+  \foreach \simb/\valor [count=\i from 0] in
+      {I/1, V/5, X/10, L/50, C/100, D/500, M/1\,000} {
+    \node[font=\rmfamily\LARGE] at (1.6*\i+0.8,1.175) {\simb};
+    \node[font=\small] at (1.6*\i+0.8,0.3) {\valor};
+  }
+\end{tikzpicture}}

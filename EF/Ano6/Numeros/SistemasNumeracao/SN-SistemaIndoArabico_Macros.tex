@@ -1,223 +1,84 @@
+\definecolor{clUni}{RGB}{35,92,160}
+\definecolor{clMil}{RGB}{56,122,56}
+\definecolor{clMilhao}{RGB}{176,70,36}
+\definecolor{clBilhao}{RGB}{116,70,140}
+\definecolor{clTrilhao}{RGB}{20,112,120}
+
 \tikzset{
-  setaOrdem/.style={
-    -{Stealth[length=4.2pt,width=3pt]},
-    draw=black,
-    line width=0.85pt,
-    line cap=round,
-    line join=round
-  },
-  chaveClasse/.style={
-    draw=black,
-    line width=0.85pt,
-    line cap=round,
-    line join=round
-  }
+  liga/.style={draw=#1, line width=0.9pt, rounded corners=2.5pt,
+               -{Stealth[length=4.5pt,width=3.6pt]}},
+  digito/.style={text=#1, font=\bfseries\large, anchor=base, inner sep=0pt},
 }
-
-% Esquema da esquerda: ordens do número 8 515 760
+% número 8 515 760: x, algarismo, cor
+\newcommand{\numeroColorido}{%
+  \foreach \k/\x/\d/\c in {7/0/8/clMilhao, 6/0.55/5/clMil, 5/0.95/1/clMil,
+      4/1.35/5/clMil, 3/1.90/7/clUni, 2/2.30/6/clUni, 1/2.70/0/clUni}
+    \node[digito=\c] (d\k) at (\x,0) {\d};}
+ 
 \newcommand{\esquemaOrdens}{%
-  \begin{tikzpicture}[baseline=(d1.base), font=\sffamily]
-    \def\digitos{8,5,1,5,7,6,0}
-    \foreach \i [count=\k] in \digitos {
-      \node[inner sep=0pt, text=black, font=\small] (d\k) at ({(\k-1)*0.24},0) {\i};
-    }
-
-    % Coluna comum única para todas as setas e rótulos
-    \coordinate (txtX) at ([xshift=0.45cm]d7.east);
-
-    % 1.ª ordem (alinhada em txtX)
-    \coordinate (y1) at (0,-0.36);
-    \draw[setaOrdem] (txtX |- y1) -- (d7.south |- y1) -- (d7.south);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.08cm]txtX |- y1) {1\textsuperscript{a} ordem: 0 unidades};
-
-    % 2.ª ordem
-    \coordinate (y2) at (0,-0.74);
-    \draw[setaOrdem] (txtX |- y2) -- (d6.south |- y2) -- (d6.south);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.08cm]txtX |- y2) {2\textsuperscript{a} ordem: 6 dezenas ou $6 \cdot 10$ unidades $= 60$ unidades};
-
-    % 3.ª ordem
-    \coordinate (y3) at (0,-1.12);
-    \draw[setaOrdem] (txtX |- y3) -- (d5.south |- y3) -- (d5.south);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.08cm]txtX |- y3) {3\textsuperscript{a} ordem: 7 centenas ou $7 \cdot 100$ unidades $= 700$ unidades};
-
-    % 4.ª ordem
-    \coordinate (y4) at (0,-1.50);
-    \draw[setaOrdem] (txtX |- y4) -- (d4.south |- y4) -- (d4.south);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.08cm]txtX |- y4) {4\textsuperscript{a} ordem: 5 unidades de milhar ou $5 \cdot 1\,000$ unidades $= 5\,000$ unidades};
-
-    % 5.ª ordem
-    \coordinate (y5) at (0,-1.88);
-    \draw[setaOrdem] (txtX |- y5) -- (d3.south |- y5) -- (d3.south);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.08cm]txtX |- y5) {5\textsuperscript{a} ordem: 1 dezena de milhar ou $1 \cdot 10\,000$ unidades $= 10\,000$ unidades};
-
-    % 6.ª ordem
-    \coordinate (y6) at (0,-2.26);
-    \draw[setaOrdem] (txtX |- y6) -- (d2.south |- y6) -- (d2.south);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.08cm]txtX |- y6) {6\textsuperscript{a} ordem: 5 centenas de milhar ou $5 \cdot 100\,000$ unidades $= 500\,000$ unidades};
-
-    % 7.ª ordem
-    \coordinate (y7) at (0,-2.64);
-    \draw[setaOrdem] (txtX |- y7) -- (d1.south |- y7) -- (d1.south);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.08cm]txtX |- y7) {7\textsuperscript{a} ordem: 8 unidades de milhão ou $8 \cdot 1\,000\,000$ unidades $= 8\,000\,000$ unidades};
-  \end{tikzpicture}%
-}
-
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+  \numeroColorido
+  \foreach \k/\c/\t in {
+      1/clUni/{0 unidades},
+      2/clUni/{6 dezenas $= 6 \cdot 10 = 60$},
+      3/clUni/{7 centenas $= 7 \cdot 100 = 700$},
+      4/clMil/{5 unidades de milhar $= 5 \cdot 1\,000 = 5\,000$},
+      5/clMil/{1 dezena de milhar $= 1 \cdot 10\,000 = 10\,000$},
+      6/clMil/{5 centenas de milhar $= 5 \cdot 100\,000 = 500\,000$},
+      7/clMilhao/{8 unidades de milhão $= 8 \cdot 1\,000\,000 = 8\,000\,000$}} {
+    \draw[liga=\c] ([yshift=-3pt]d\k.base) |- (3.35,-0.52*\k);
+    \node[anchor=west, text=\c] at (3.4,-0.52*\k) {\bfseries \k.\textsuperscript{a} ordem:};
+    \node[anchor=west] at (5.25,-0.52*\k) {\t};
+  }
+\end{tikzpicture}}
+ 
 \newcommand{\esquemaClasses}{%
-  \begin{tikzpicture}[baseline=(c3a.base), font=\sffamily]
-    \node[inner sep=0pt, text=black, font=\small] (c3a) at (0,0) {8};
-    \node[inner sep=0pt, text=black, font=\small] (c2a) at (0.50,0) {515};
-    \node[inner sep=0pt, text=black, font=\small] (c1a) at (1.16,0) {760};
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+  \numeroColorido
+  \foreach \k/\a/\b/\y/\c/\t in {
+      1/1.77/2.83/-0.75/clUni/{1.\textsuperscript{a} classe: unidades},
+      2/0.42/1.48/-1.35/clMil/{2.\textsuperscript{a} classe: milhares},
+      3/-0.13/0.13/-1.95/clMilhao/{3.\textsuperscript{a} classe: milhões}} {
+    \draw[draw=\c, line width=1pt, rounded corners=2pt]
+      (\a,-0.12) -- (\a,-0.27) -- (\b,-0.27) -- (\b,-0.12);
+    \draw[liga=\c] ({(\a+\b)/2},-0.27) |- (3.5,\y);
+    \node[anchor=west, text=\c] at (3.55,\y) {\bfseries \t};
+  }
+\end{tikzpicture}}
 
-    % Altura comum da base do colchete e altura das "abinhas" que sobem
-    \def\yColchete{-0.22}
-    \def\hAba{0.11}
-    \def\padX{0.025}
-
-    % Coluna comum onde começam os textos das classes
-    \coordinate (txtC) at (2.15,0);
-
-    % 1.ª classe (unidades)
-    \coordinate (p1L) at ([xshift=-\padX]c1a.south west |- 0,\yColchete);
-    \coordinate (p1R) at ([xshift=\padX]c1a.south east |- 0,\yColchete);
-    \coordinate (p1M) at (c1a.south |- 0,\yColchete);
-    \coordinate (yC1) at (0,-0.48);
-    \draw[chaveClasse] ([yshift=\hAba]p1L) -- (p1L) -- (p1R) -- ([yshift=\hAba]p1R);
-    \draw[setaOrdem] (p1M) -- (p1M |- yC1) -- (txtC |- yC1);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.06cm]txtC |- yC1) {1\textsuperscript{a} classe ou classe das unidades};
-
-    % 2.ª classe (milhares)
-    \coordinate (p2L) at ([xshift=-\padX]c2a.south west |- 0,\yColchete);
-    \coordinate (p2R) at ([xshift=\padX]c2a.south east |- 0,\yColchete);
-    \coordinate (p2M) at (c2a.south |- 0,\yColchete);
-    \coordinate (yC2) at (0,-0.86);
-    \draw[chaveClasse] ([yshift=\hAba]p2L) -- (p2L) -- (p2R) -- ([yshift=\hAba]p2R);
-    \draw[setaOrdem] (p2M) -- (p2M |- yC2) -- (txtC |- yC2);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.06cm]txtC |- yC2) {2\textsuperscript{a} classe ou classe dos milhares};
-
-    % 3.ª classe (milhões)
-    \coordinate (p3L) at ([xshift=-\padX]c3a.south west |- 0,\yColchete);
-    \coordinate (p3R) at ([xshift=\padX]c3a.south east |- 0,\yColchete);
-    \coordinate (p3M) at (c3a.south |- 0,\yColchete);
-    \coordinate (yC3) at (0,-1.24);
-    \draw[chaveClasse] ([yshift=\hAba]p3L) -- (p3L) -- (p3R) -- ([yshift=\hAba]p3R);
-    \draw[setaOrdem] (p3M) -- (p3M |- yC3) -- (txtC |- yC3);
-    \node[anchor=west, inner sep=0pt, font=\scriptsize, text=black]
-      at ([xshift=0.06cm]txtC |- yC3) {3\textsuperscript{a} classe ou classe dos milhões};
-  \end{tikzpicture}%
-}
-
-% Paleta pastel por classe (da esquerda para a direita)
-\definecolor{corTrilhoes}{RGB}{246,204,224}
-\definecolor{corBilhoes}{RGB}{204,230,206}
-\definecolor{corMilhoes}{RGB}{248,212,174}
-\definecolor{corMilhares}{RGB}{250,238,184}
-\definecolor{corUnidades}{RGB}{208,220,242}
-\definecolor{linhaDiagrama}{RGB}{65,65,65}
-
-% Macro escalável: \figOrdensClasses[escala]
+% \figOrdensClasses[escala]
 \newcommand{\figOrdensClasses}[1][1]{%
-  \begin{tikzpicture}[
-    scale=#1,
-    font=\sffamily,
-    line cap=round,
-    line join=round
-  ]
-    \def\w{0.58}       % largura de cada coluna
-    \def\hBase{0.56}    % altura da faixa inferior (algarismos)
-    \def\hCorpo{3.15}   % altura vertical do corpo inclinado
-    \def\slantX{0.68}   % deslocamento horizontal do topo em relação à base
-
-    % Colunas: idx/ordem/cor/dig/nome
-    \foreach \idx/\ordem/\cor/\dig/\nome in {
-      1/{15\textsuperscript{a} ordem}/corTrilhoes/{}/{centenas de trilhão},
-      2/{14\textsuperscript{a} ordem}/corTrilhoes/{}/{dezenas de trilhão},
-      3/{13\textsuperscript{a} ordem}/corTrilhoes/{}/{unidades de trilhão},
-      4/{12\textsuperscript{a} ordem}/corBilhoes/{}/{centenas de bilhão},
-      5/{11\textsuperscript{a} ordem}/corBilhoes/{}/{dezenas de bilhão},
-      6/{10\textsuperscript{a} ordem}/corBilhoes/{}/{unidades de bilhão},
-      7/{9\textsuperscript{a} ordem}/corMilhoes/{}/{centenas de milhão},
-      8/{8\textsuperscript{a} ordem}/corMilhoes/{}/{dezenas de milhão},
-      9/{7\textsuperscript{a} ordem}/corMilhoes/{8}/{unidades de milhão},
-      10/{6\textsuperscript{a} ordem}/corMilhares/{5}/{centenas de milhar},
-      11/{5\textsuperscript{a} ordem}/corMilhares/{1}/{dezenas de milhar},
-      12/{4\textsuperscript{a} ordem}/corMilhares/{5}/{unidades de milhar},
-      13/{3\textsuperscript{a} ordem}/corUnidades/{7}/{centenas},
-      14/{2\textsuperscript{a} ordem}/corUnidades/{6}/{dezenas},
-      15/{1\textsuperscript{a} ordem}/corUnidades/{0}/{unidades}
-    }{%
-      \pgfmathsetmacro{\xL}{(\idx-1)*\w}
-      \pgfmathsetmacro{\xR}{\idx*\w}
-      \pgfmathsetmacro{\xMid}{(\idx-0.5)*\w}
-
-      % Faixa inferior (algarismos)
-      \fill[\cor] (\xL,0) rectangle (\xR,\hBase);
-      \draw[linhaDiagrama, line width=0.6pt] (\xL,\hBase) -- (\xL,0) -- (\xR,0);
-
-      % Corpo inclinado
-      \fill[\cor]
-        (\xL,\hBase) -- (\xR,\hBase)
-        -- (\xR+\slantX,\hBase+\hCorpo) -- (\xL+\slantX,\hBase+\hCorpo) -- cycle;
-      \draw[linhaDiagrama, line width=0.7pt]
-        (\xL,\hBase) -- (\xL+\slantX,\hBase+\hCorpo) -- (\xR+\slantX,\hBase+\hCorpo);
-
-      % Algarismo em baixo
-      \node[font=\footnotesize\bfseries, text=black]
-        at (\xMid,{0.5*\hBase}) {\dig};
-
-      % Nome da ordem no interior inclinado
-      \node[
-        rotate=72,
-        anchor=center,
-        font=\scriptsize,
-        text=linhaDiagrama
-      ] at ({\xMid + 0.52*\slantX},{\hBase + 0.52*\hCorpo}) {\nome};
-
-      % Rótulo da ordem acima do topo inclinado
-      \node[
-        anchor=south west,
-        rotate=72,
-        font=\scriptsize,
-        text=linhaDiagrama,
-        inner sep=1pt
-      ] at ({\xMid + \slantX + 0.03},{\hBase+\hCorpo+0.08}) {\ordem};
-    }
-
-    % Fecho direito da última coluna
-    \pgfmathsetmacro{\xFim}{15*\w}
-    \draw[linhaDiagrama, line width=0.7pt] (\xFim,0) -- (\xFim,\hBase) -- (\xFim+\slantX,\hBase+\hCorpo);
-    \draw[linhaDiagrama, line width=0.6pt] (0,0) -- (\xFim,0);
-
-    % Arcos e legendas das 5 classes em baixo (sem \\ dentro do \foreach)
-    \foreach \cIdx/\linhaA/\linhaB in {
-      0/classe dos/trilhões,
-      1/classe dos/bilhões,
-      2/classe dos/milhões,
-      3/classe dos/milhares,
-      4/classe das/unidades
-    }{%
-      \pgfmathsetmacro{\aL}{\cIdx*3*\w + 0.03}
-      \pgfmathsetmacro{\aR}{(\cIdx+1)*3*\w - 0.03}
-      \pgfmathsetmacro{\aM}{0.5*(\aL+\aR)}
-      \draw[linhaDiagrama, line width=0.9pt]
-        (\aL,-0.05) .. controls (\aL,-0.28) and (\aR,-0.28) .. (\aR,-0.05);
-      \node[
-        anchor=north,
-        align=center,
-        font=\scriptsize,
-        text=linhaDiagrama
-      ] at (\aM,-0.26) {\linhaA\\\linhaB};
-    }
-  \end{tikzpicture}%
-}
+\begin{tikzpicture}[scale=#1, transform shape, font=\sffamily\scriptsize]
+  \def\w{0.8}
+  \foreach \c/\cor/\nome in {0/clTrilhao/trilhões, 1/clBilhao/bilhões,
+      2/clMilhao/milhões, 3/clMil/milhares, 4/clUni/unidades} {
+    \begin{scope}[shift={(\c*2.52,0)}]
+      % fundos
+      \fill[\cor, rounded corners=4pt] (0,3.0) rectangle (3*\w,3.65);
+      \fill[\cor!13] (0,0) rectangle (3*\w,2.95);
+      \node[text=white, font=\sffamily\footnotesize\bfseries] at (1.5*\w,3.32) {\nome};
+      % grade
+      \foreach \i in {1,2} \draw[white, line width=1.2pt] (\i*\w,0) -- (\i*\w,2.95);
+      \draw[\cor, line width=0.8pt] (0,0.7) -- (3*\w,0.7);
+      \draw[\cor, line width=0.8pt] (0,0) rectangle (3*\w,2.95);
+      \foreach \i/\t in {0/centenas, 1/dezenas, 2/unidades}
+        \node[rotate=90] at (\i*\w+0.5*\w,1.62) {\t};
+    \end{scope}
+  }
+  % ordens (15.ª à esquerda, 1.ª à direita)
+  \foreach \i in {0,...,14} {
+    \pgfmathtruncatemacro{\ord}{15-\i}
+    \pgfmathtruncatemacro{\c}{\i/3}
+    \node[text=black!70] at (\i*\w+\c*0.12+0.5*\w,2.7) {\ord.\textsuperscript{a}};
+  }
+  % algarismos de 8 515 760
+  \foreach \i/\d/\cor in {8/8/clMilhao, 9/5/clMil, 10/1/clMil, 11/5/clMil,
+      12/7/clUni, 13/6/clUni, 14/0/clUni} {
+    \pgfmathtruncatemacro{\c}{\i/3}
+    \node[text=\cor, font=\sffamily\large\bfseries]
+      at (\i*\w+\c*0.12+0.5*\w,0.35) {\d};
+  }
+\end{tikzpicture}}
 
 \definecolor{hasteAbaco}{RGB}{244,196,120}
 \definecolor{baseTopo}{RGB}{255,208,16}
@@ -291,3 +152,18 @@
   ] at (1.275,-0.78) {\strut #1};
 \end{tikzpicture}%
 }
+
+% no preâmbulo, depois de \molduraTabela
+\newcommand{\tabelaIndoArabica}{%
+\begin{tikzpicture}
+  \molduraTabela{13}
+  \node[font=\bfseries\small] at (6.5,2.1)
+    {Algarismos indo-arábicos};
+  \foreach \i in {1,...,9}
+    \draw[laranjafraco] (1.3*\i,0) -- (1.3*\i,1.75);
+  \foreach \simb/\nome [count=\i from 0] in {0/zero, 1/um, 2/dois,
+      3/três, 4/quatro, 5/cinco, 6/seis, 7/sete, 8/oito, 9/nove} {
+    \node[font=\rmfamily\LARGE] at (1.3*\i+0.65,1.175) {\simb};
+    \node[font=\footnotesize] at (1.3*\i+0.65,0.3) {\nome};
+  }
+\end{tikzpicture}}

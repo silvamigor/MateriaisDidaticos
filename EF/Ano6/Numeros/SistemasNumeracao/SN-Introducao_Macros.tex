@@ -1,123 +1,297 @@
 \definecolor{contorno}{RGB}{48,42,38}
 \definecolor{macaVermelha}{RGB}{204,58,52}
-\definecolor{macaBrilho}{RGB}{238,132,118}
+\definecolor{macaEscura}{RGB}{158,36,40}
+\definecolor{macaBrilho}{RGB}{245,160,140}
 \definecolor{cauleMarrom}{RGB}{126,76,42}
 \definecolor{folhaVerde}{RGB}{92,152,72}
 \definecolor{folhaClara}{RGB}{152,198,118}
-\definecolor{madeiraCadeira}{RGB}{166,108,58}
-\definecolor{madeiraEscura}{RGB}{112,68,34}
-\definecolor{pele}{RGB}{235,186,152}
-\definecolor{peleSombra}{RGB}{198,144,112}
+\definecolor{madeiraCadeira}{RGB}{178,118,64}
+\definecolor{madeiraClara}{RGB}{212,160,104}
+\definecolor{madeiraEscura}{RGB}{122,76,40}
+\definecolor{pele}{RGB}{240,192,156}
+\definecolor{peleSombra}{RGB}{214,158,124}
+\definecolor{manga}{RGB}{66,108,150}
 
+% Cores inspiradas nas ilustrações
+\definecolor{madeira}{RGB}{176,112,56}
+\definecolor{madeiraEscura}{RGB}{118,68,28}
+\definecolor{madeiraClara}{RGB}{214,166,115}
+\definecolor{corda}{RGB}{184,112,66}
+\definecolor{cordaClara}{RGB}{222,164,112}
+\definecolor{cordaEscura}{RGB}{112,58,32}
+\definecolor{pedraAzul}{RGB}{118,154,174}
+\definecolor{pedraAzulClara}{RGB}{165,196,212}
+\definecolor{pedraVerde}{RGB}{118,136,88}
+\definecolor{pedraVerdeClara}{RGB}{162,180,126}
+\definecolor{osso}{RGB}{216,204,132}
+\definecolor{ossoEscuro}{RGB}{152,138,76}
+\definecolor{ossoClaro}{RGB}{238,232,188}
+\definecolor{contorno}{RGB}{48,42,38}
+\definecolor{sombra}{RGB}{195,188,176}
+\definecolor{fundoCelula}{RGB}{250,247,236}
+\definecolor{destaque}{RGB}{245,200,90}
+
+% 1. Marcas em madeira
+\newcommand{\figMadeira}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \fill[sombra, opacity=0.5] (0.1,-0.36) ellipse (1.85 and 0.09);
+    % toco de galho
+    \draw[line width=1.2pt, draw=contorno, fill=madeira]
+      (-1.05,0.17) -- (-1.22,0.40) -- (-1.03,0.47) -- (-0.78,0.19);
+    \draw[line width=0.8pt, draw=contorno, fill=madeiraClara,
+      rotate around={22:(-1.125,0.435)}] (-1.125,0.435) ellipse (0.105 and 0.048);
+    % tronco (um só contorno, levemente irregular)
+    \def\tronco{(-1.75,0.14) .. controls (-1.0,0.22) and (-0.4,0.15) .. (0.2,0.20)
+      .. controls (0.8,0.25) and (1.3,0.19) .. (1.75,0.22)
+      -- (1.75,-0.24) .. controls (1.0,-0.19) and (0.3,-0.28) .. (-0.4,-0.22)
+      .. controls (-1.0,-0.17) and (-1.4,-0.24) .. (-1.75,-0.18) -- cycle}
+    \begin{scope}
+      \clip \tronco;
+      \fill[madeira] (-2,-0.4) rectangle (2,0.4);
+      \fill[madeiraEscura, opacity=0.55] (-2,-0.4) rectangle (2,-0.09);
+      \fill[madeiraClara, opacity=0.55] (-2,0.08) rectangle (2,0.14);
+      % veios
+      \foreach \x/\y/\c in {-1.55/0.01/0.55, -0.75/-0.10/0.7, 0.15/-0.04/0.45,
+                            0.8/-0.13/0.6, -0.35/0.03/0.25, 1.3/0.02/0.3}
+        \draw[line width=0.6pt, madeiraEscura]
+          (\x,\y) .. controls +(0.2,0.04) and +(-0.2,-0.02) .. +(\c,0.01);
+    \end{scope}
+    \draw[line width=1.5pt, draw=contorno] \tronco;
+    % cortes nas pontas
+    \draw[line width=1.3pt, draw=contorno, fill=madeiraClara] (1.75,-0.01) ellipse (0.12 and 0.23);
+    \draw[line width=0.6pt, madeiraEscura] (1.75,-0.01) ellipse (0.075 and 0.15);
+    \draw[line width=0.6pt, madeiraEscura] (1.75,-0.01) ellipse (0.03 and 0.065);
+    % entalhes em V, abertos na borda de cima
+    \foreach \x/\t in {-0.35/0.212, 0.10/0.222, 0.55/0.243, 1.00/0.235} {
+      \fill[madeiraClara] (\x-0.02,\t) -- (\x+0.08,-0.01) -- (\x+0.18,\t) -- cycle;
+      \fill[madeiraEscura] (\x-0.02,\t) -- (\x+0.08,-0.01) -- (\x+0.07,\t) -- cycle;
+      \draw[line width=1.1pt, contorno] (\x-0.02,\t) -- (\x+0.08,-0.01) -- (\x+0.18,\t);
+    }
+  \end{tikzpicture}%
+}
+ 
+% 2. Nós em corda
+\tikzset{torcida/.style={postaction={decorate, decoration={markings,
+   mark=between positions 0.03 and 0.97 step 4.5pt with
+   {\draw[line width=0.7pt, cordaEscura] (-1.5pt,-1.9pt) -- (1.5pt,1.9pt);}}}}}
+% um trecho de corda com contorno e textura
+\newcommand{\trecho}[1]{%
+  \draw[line width=6.4pt, contorno, line cap=butt] #1;
+  \draw[line width=4.4pt, corda, torcida] #1;}
+\newcommand{\figNosCorda}[1][1]{%
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+  \fill[sombra, opacity=0.5] (0,-0.40) ellipse (1.95 and 0.08);
+  \foreach \px/\py/\a in {-1.95/-0.04/168, 1.95/0.04/14}
+    \foreach \d in {-22,-8,7,21}
+      \draw[line width=1pt, cordaEscura] (\px,\py) -- +(\a+\d:0.2);
+  \def\fio{(-1.95,-0.04) .. controls (-1.3,0.14) and (-0.6,-0.18) .. (0,-0.04)
+    .. controls (0.6,0.10) and (1.3,-0.12) .. (1.95,0.04)}
+  \trecho{\fio}
+  % nós apertados: corpo arredondado com voltas cruzadas
+  \foreach \nx/\ny/\r in {-1.05/0.01/-8, 0/-0.04/10, 1.05/-0.01/-5} {
+    \begin{scope}[shift={(\nx,\ny)}, rotate=\r]
+      \def\no{(-0.28,0) .. controls (-0.31,0.22) and (-0.07,0.28) .. (0.06,0.20)
+        .. controls (0.24,0.27) and (0.35,0.05) .. (0.27,-0.05)
+        .. controls (0.30,-0.25) and (0.04,-0.29) .. (-0.08,-0.20)
+        .. controls (-0.22,-0.27) and (-0.33,-0.12) .. cycle}
+      \fill[corda] \no;
+      \begin{scope}
+        \clip \no;
+        \trecho{(-0.34,-0.10) .. controls (-0.12,-0.04) and (0.00,0.12) .. (0.00,0.34)}
+        \trecho{(0.00,-0.34) .. controls (0.02,-0.12) and (0.14,0.02) .. (0.38,0.06)}
+        \trecho{(-0.24,0.24) .. controls (-0.04,0.12) and (0.08,-0.08) .. (0.24,-0.24)}
+      \end{scope}
+      \draw[line width=1.3pt, contorno] \no;
+      \draw[line width=1.2pt, cordaClara] (-0.20,0.08) .. controls (-0.17,0.16) .. (-0.08,0.18);
+    \end{scope}
+  }
+\end{tikzpicture}}
+
+% 3. Gravetos
+\newcommand{\figGravetos}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \foreach \y/\shiftx/\ang in {0.34/-0.15/2, 0.04/-0.28/5, -0.26/0.18/-3} {
+      % Sombra
+      \fill[sombra!60] (-1.2+\shiftx,\y-0.14) -- (1.1+\shiftx,\y-0.12) -- (1.0+\shiftx,\y-0.05) -- (-1.1+\shiftx,\y-0.07) -- cycle;
+      % Graveto
+      \begin{scope}[shift={(\shiftx,\y)}, rotate=\ang]
+        \draw[line width=1.4pt, draw=contorno, fill=corda]
+          (-1.35,-0.03) .. controls (-0.7,0.12) and (0.5,0.14) .. (1.25,0.04)
+          .. controls (0.5,-0.08) and (-0.7,-0.10) .. cycle;
+        \draw[line width=0.7pt, draw=cordaEscura] (-0.6,0.02) -- (-0.45,-0.03);
+        \draw[line width=0.7pt, draw=cordaEscura] (0.35,0.05) -- (0.52,-0.01);
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% 4. Lascas de pedra
+\newcommand{\figLascas}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \foreach \x/\y/\sc/\rot in {-0.85/-0.12/1.05/28, 0.05/0.02/0.82/24, 0.85/0.16/0.76/22} {
+      \begin{scope}[shift={(\x,\y)}, scale=\sc, rotate=\rot]
+        \draw[line width=1.5pt, draw=contorno, fill=pedraAzul]
+          (0,-0.75) -- (-0.32,0.35) -- (0.0,0.12) -- (0.30,0.42) -- cycle;
+        \draw[line width=0.9pt, draw=pedraAzulClara, fill=pedraAzulClara!70]
+          (0,-0.70) -- (-0.24,0.28) -- (0.0,0.12) -- cycle;
+        \draw[line width=0.8pt, draw=contorno] (0,-0.72) -- (0.0,0.12);
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% 5. Pedrinhas
+\newcommand{\figPedrinhas}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    \foreach \x/\y/\sc in {-0.95/-0.22/0.95, -0.08/0.18/0.88, 0.85/0.06/0.92} {
+      \fill[sombra!65] (\x-0.05,\y-0.25) ellipse (0.34*#1 and 0.11*#1);
+      \begin{scope}[shift={(\x,\y)}, scale=\sc]
+        \draw[line width=1.6pt, draw=contorno, fill=pedraVerde]
+          (-0.34,-0.08) .. controls (-0.38,0.24) and (-0.05,0.38) .. (0.26,0.26)
+          .. controls (0.44,0.08) and (0.32,-0.24) .. (0.02,-0.26)
+          .. controls (-0.24,-0.26) and (-0.32,-0.18) .. cycle;
+        \draw[line width=0.9pt, draw=pedraVerdeClara]
+          (-0.18,0.14) .. controls (0.0,0.26) and (0.18,0.18) .. (0.24,0.04);
+        \fill[contorno] (-0.04,-0.08) circle (0.025) (0.12,-0.02) circle (0.02);
+      \end{scope}
+    }
+  \end{tikzpicture}%
+}
+
+% 6. Marcas em osso
+\newcommand{\figOsso}[1][1]{%
+  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+    % Sombra
+    \fill[sombra!65, rounded corners=4pt] (-1.85,-0.38) -- (1.95,-0.34) -- (2.05,-0.22) -- (-1.65,-0.25) -- cycle;
+    % Corpo e extremidades do osso
+    \draw[line width=1.6pt, draw=contorno, fill=osso]
+      (-1.65,0.34) .. controls (-1.92,0.28) and (-1.95,0.08) .. (-1.62,0.02)
+      .. controls (-1.96,-0.08) and (-1.95,-0.32) .. (-1.60,-0.34)
+      .. controls (-1.34,-0.34) and (-1.26,-0.16) .. (-1.12,-0.14)
+      .. controls (-0.4,-0.18) and (0.4,-0.18) .. (1.16,-0.14)
+      .. controls (1.35,-0.18) and (1.52,-0.32) .. (1.82,-0.28)
+      .. controls (2.06,-0.22) and (2.06,0.02) .. (1.84,0.06)
+      .. controls (2.06,0.14) and (2.02,0.34) .. (1.76,0.34)
+      .. controls (1.48,0.34) and (1.34,0.18) .. (1.16,0.16)
+      .. controls (0.4,0.20) and (-0.4,0.20) .. (-1.12,0.16)
+      .. controls (-1.30,0.22) and (-1.42,0.38) .. (-1.65,0.34) -- cycle;
+    % Realce claro superior
+    \draw[line width=1.0pt, draw=ossoClaro]
+      (-1.58,0.24) .. controls (-0.4,0.13) and (0.6,0.13) .. (1.74,0.24);
+    % Entalhes diagonais (marcas de contagem)
+    \foreach \x in {-0.45, -0.22, 0.01} {
+      \draw[line width=1.3pt, draw=ossoEscuro] (\x,0.17) -- (\x+0.14,-0.15);
+      \draw[line width=0.7pt, draw=contorno] (\x+0.02,0.15) -- (\x+0.15,-0.13);
+    }
+  \end{tikzpicture}%
+}
+ 
 % 1. Maçã
 \newcommand{\figMaca}[1][1]{%
-  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
-    % Sombra
-    \fill[black!15] (0,-0.98) ellipse (0.55 and 0.12);
-    % Corpo
-    \draw[line width=1.6pt, draw=contorno, fill=macaVermelha]
-      (0,0.52)
-      .. controls (0.48,0.88) and (1.02,0.56) .. (0.94,-0.06)
-      .. controls (0.86,-0.62) and (0.44,-0.94) .. (0.14,-0.88)
-      .. controls (0.05,-0.86) and (-0.05,-0.86) .. (-0.14,-0.88)
-      .. controls (-0.44,-0.94) and (-0.86,-0.62) .. (-0.94,-0.06)
-      .. controls (-1.02,0.56) and (-0.48,0.88) .. cycle;
-    % Realce
-    \draw[line width=1.2pt, draw=macaBrilho, fill=macaBrilho!60]
-      (-0.55,0.28) .. controls (-0.68,0.02) and (-0.64,-0.32) .. (-0.45,-0.48)
-      .. controls (-0.38,-0.18) and (-0.38,0.12) .. cycle;
-    % Caule
-    \draw[line width=1.5pt, draw=contorno, fill=cauleMarrom]
-      (-0.04,0.48) .. controls (0.02,0.78) and (0.14,0.98) .. (0.30,1.06)
-      -- (0.42,0.96) .. controls (0.28,0.84) and (0.18,0.68) .. (0.12,0.46) -- cycle;
-    % Folhinha
-    \draw[line width=1.3pt, draw=contorno, fill=folhaVerde]
-      (0.14,0.68) .. controls (0.45,1.02) and (0.88,0.98) .. (0.98,0.74)
-      .. controls (0.68,0.62) and (0.38,0.56) .. cycle;
-  \end{tikzpicture}%
-}
-
-% 2. Folha de planta
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+  \fill[black!12] (0,-0.96) ellipse (0.62 and 0.10);
+  \def\corpo{(0,0.52) .. controls (0.48,0.88) and (1.02,0.56) .. (0.94,-0.06)
+    .. controls (0.86,-0.66) and (0.40,-1.02) .. (0,-0.84)
+    .. controls (-0.40,-1.02) and (-0.86,-0.66) .. (-0.94,-0.06)
+    .. controls (-1.02,0.56) and (-0.48,0.88) .. cycle}
+  \begin{scope}
+    \clip \corpo;
+    \fill[macaEscura] (-1.1,-1.1) rectangle (1.1,1);
+    \fill[macaVermelha] (-0.14,0.08) ellipse (0.95 and 0.90);
+    \fill[macaBrilho, opacity=0.8, rotate around={35:(-0.55,0.22)}]
+      (-0.55,0.22) ellipse (0.13 and 0.27);
+    \fill[macaBrilho, opacity=0.8] (-0.60,-0.18) circle (0.055);
+  \end{scope}
+  \draw[line width=1.5pt, contorno] \corpo;
+  \draw[line width=0.9pt, contorno] (-0.2,0.56) .. controls (-0.05,0.46) and (0.1,0.46) .. (0.22,0.57);
+  \draw[line width=4.6pt, contorno] (0.01,0.50) .. controls (0.02,0.76) and (0.10,0.94) .. (0.26,1.06);
+  \draw[line width=2.4pt, cauleMarrom] (0.01,0.50) .. controls (0.02,0.76) and (0.10,0.94) .. (0.26,1.06);
+  \draw[line width=1.2pt, draw=contorno, fill=folhaVerde]
+    (0.08,0.74) .. controls (0.30,1.14) and (0.72,1.12) .. (1.02,0.90)
+    .. controls (0.74,0.56) and (0.34,0.56) .. cycle;
+  \draw[line width=0.8pt, folhaClara] (0.14,0.75) .. controls (0.42,0.86) and (0.66,0.90) .. (0.88,0.90);
+\end{tikzpicture}}
+ 
+% 2. Folha
 \newcommand{\figFolha}[1][1]{%
-  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
-    % Caule
-    \draw[line width=1.5pt, draw=contorno] (-0.95,-0.65) -- (-0.45,-0.22);
-    % Limbo
-    \draw[line width=1.6pt, draw=contorno, fill=folhaVerde]
-      (-0.55,-0.30)
-      .. controls (-0.75,0.38) and (-0.05,0.96) .. (1.02,0.78)
-      .. controls (0.92,-0.22) and (0.22,-0.78) .. cycle;
-    % Metade clara
-    \draw[line width=0.9pt, draw=folhaClara, fill=folhaClara!55]
-      (-0.42,-0.22) .. controls (0.12,0.08) and (0.58,0.38) .. (0.94,0.70)
-      .. controls (0.42,0.66) and (-0.06,0.42) .. cycle;
-    % Nervura central e secundárias
-    \draw[line width=1.3pt, draw=contorno] (-0.55,-0.30) -- (0.98,0.75);
-    \draw[line width=1pt, draw=contorno] (-0.12,0.00) -- (-0.02,0.52);
-    \draw[line width=1pt, draw=contorno] (0.28,0.27) -- (0.38,0.68);
-    \draw[line width=1pt, draw=contorno] (0.04,0.11) -- (0.58,0.06);
-    \draw[line width=1pt, draw=contorno] (0.42,0.37) -- (0.82,0.32);
-  \end{tikzpicture}%
-}
-
-% 3. Cadeira
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+  \def\limbo{(-0.60,-0.40) .. controls (-0.95,0.35) and (-0.10,1.00) .. (1.10,0.90)
+    .. controls (1.00,-0.20) and (0.25,-0.90) .. cycle}
+  \draw[line width=4.4pt, contorno] (-1.05,-0.88) .. controls (-0.85,-0.62) .. (-0.56,-0.37);
+  \draw[line width=2.2pt, folhaVerde] (-1.05,-0.88) .. controls (-0.85,-0.62) .. (-0.56,-0.37);
+  \begin{scope}
+    \clip \limbo;
+    \fill[folhaVerde] (-1.2,-1.1) rectangle (1.2,1.1);
+    \fill[folhaClara] (-0.60,-0.40) .. controls (-0.05,0.14) and (0.45,0.42) .. (1.10,0.90)
+      -- (-1.2,1.1) -- cycle;
+  \end{scope}
+  \draw[line width=1.5pt, contorno] \limbo;
+  \draw[line width=1.2pt, contorno] (-0.60,-0.40) .. controls (-0.05,0.14) and (0.45,0.42) .. (0.95,0.79);
+  \foreach \a/\b/\c/\d/\e/\f in {
+      -0.30/-0.12/-0.34/0.12/-0.36/0.34, 0.08/0.18/0.08/0.40/0.12/0.62, 0.48/0.46/0.52/0.60/0.60/0.72,
+      -0.20/-0.04/0.06/-0.08/0.28/-0.20, 0.18/0.25/0.44/0.20/0.62/0.08, 0.55/0.51/0.72/0.48/0.86/0.42}
+    \draw[line width=0.8pt, contorno!80] (\a,\b) .. controls (\c,\d) .. (\e,\f);
+\end{tikzpicture}}
+ 
+% 3. Cadeira (vista em três quartos)
 \newcommand{\figCadeira}[1][1]{%
-  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
-    % Sombra
-    \fill[black!15] (0,-1.05) ellipse (0.72 and 0.11);
-    % Pernas traseiras e encosto
-    \draw[line width=1.5pt, draw=contorno, fill=madeiraEscura]
-      (-0.42,0.95) -- (-0.26,0.95) -- (-0.26,-0.98) -- (-0.42,-0.98) -- cycle;
-    \draw[line width=1.5pt, draw=contorno, fill=madeiraEscura]
-      (0.24,0.78) -- (0.38,0.78) -- (0.38,-0.88) -- (0.24,-0.88) -- cycle;
-    % Ripas do encosto
-    \draw[line width=1.4pt, draw=contorno, fill=madeiraCadeira]
-      (-0.48,0.82) rectangle (0.32,0.56);
-    \draw[line width=1.4pt, draw=contorno, fill=madeiraCadeira]
-      (-0.48,0.42) rectangle (0.32,0.18);
-    % Assento
-    \draw[line width=1.6pt, draw=contorno, fill=madeiraCadeira]
-      (-0.68,-0.02) -- (0.46,-0.02) -- (0.64,-0.24) -- (-0.50,-0.24) -- cycle;
-    % Pernas dianteiras
-    \draw[line width=1.5pt, draw=contorno, fill=madeiraCadeira]
-      (-0.56,-0.24) -- (-0.40,-0.24) -- (-0.40,-1.00) -- (-0.56,-1.00) -- cycle;
-    \draw[line width=1.5pt, draw=contorno, fill=madeiraCadeira]
-      (0.38,-0.24) -- (0.54,-0.24) -- (0.54,-1.00) -- (0.38,-1.00) -- cycle;
-  \end{tikzpicture}%
-}
-
-% 4. Mão com dedo indicador esticado
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round,
+    peca/.style={line width=1.2pt, draw=contorno, fill=##1}]
+  \fill[black!12] (0.08,-0.95) ellipse (0.85 and 0.17);
+  % pernas traseiras, que formam o encosto
+  \foreach \x in {-0.26,0.60}
+    \draw[peca=madeiraEscura, rounded corners=1.5pt] (\x,-0.78) rectangle (\x+0.14,1.14);
+  % travessas do encosto
+  \draw[peca=madeiraCadeira, rounded corners=1.5pt] (-0.12,0.84) rectangle (0.60,1.06);
+  \draw[peca=madeiraCadeira] (-0.12,0.52) rectangle (0.60,0.66);
+  % travessas entre as pernas
+  \draw[peca=madeiraEscura] (-0.52,-0.77) -- (-0.14,-0.49) -- (-0.14,-0.40) -- (-0.52,-0.68) -- cycle;
+  \draw[peca=madeiraEscura] (0.34,-0.77) -- (0.72,-0.49) -- (0.72,-0.40) -- (0.34,-0.68) -- cycle;
+  % assento: tampo, frente e lateral
+  \draw[peca=madeiraClara] (-0.66,-0.08) -- (0.36,-0.08) -- (0.76,0.22) -- (-0.26,0.22) -- cycle;
+  \draw[peca=madeiraCadeira] (-0.66,-0.08) rectangle (0.36,-0.22);
+  \draw[peca=madeiraEscura] (0.36,-0.08) -- (0.76,0.22) -- (0.76,0.08) -- (0.36,-0.22) -- cycle;
+  % pernas dianteiras
+  \foreach \x in {-0.66,0.22}
+    \draw[peca=madeiraCadeira, rounded corners=1.5pt] (\x,-0.22) rectangle (\x+0.14,-1.04);
+\end{tikzpicture}}
+ 
+% 4. Mão com o indicador levantado
 \newcommand{\figMaoIndicador}[1][1]{%
-  \begin{tikzpicture}[scale=#1, line cap=round, line join=round]
-    % Dedo indicador esticado
-    \draw[line width=1.6pt, draw=contorno, fill=pele]
-      (-0.18,0.08) -- (-0.18,0.92)
-      .. controls (-0.18,1.12) and (0.14,1.12) .. (0.14,0.92)
-      -- (0.14,0.08) -- cycle;
-    % Palma / base
-    \draw[line width=1.6pt, draw=contorno, fill=pele]
-      (-0.48,-0.78)
-      .. controls (-0.58,-0.45) and (-0.52,-0.08) .. (-0.28,0.04)
-      -- (0.46,0.04)
-      .. controls (0.64,0.02) and (0.68,-0.28) .. (0.52,-0.55)
-      .. controls (0.46,-0.68) and (0.36,-0.74) .. (0.28,-0.78) -- cycle;
-    % Dedos dobrados (médio, anelar, mínimo)
-    \foreach \y/\w in {-0.08/0.54, -0.28/0.52, -0.48/0.46} {
-      \draw[line width=1.3pt, draw=contorno, fill=peleSombra]
-        (0.08,\y) -- (\w,\y)
-        .. controls (\w+0.12,\y-0.02) and (\w+0.12,\y-0.18) .. (\w,\y-0.20)
-        -- (0.08,\y-0.20);
-    }
-    % Polegar dobrado à frente
-    \draw[line width=1.5pt, draw=contorno, fill=pele]
-      (-0.42,-0.25) .. controls (-0.18,-0.46) and (0.08,-0.48) .. (0.24,-0.36)
-      .. controls (0.32,-0.28) and (0.26,-0.16) .. (0.12,-0.16)
-      -- (-0.34,-0.06) -- cycle;
-    % Punho
-    \draw[line width=1.5pt, draw=contorno, fill=peleSombra]
-      (-0.42,-0.78) -- (0.28,-0.78) -- (0.24,-1.04) -- (-0.38,-1.04) -- cycle;
-  \end{tikzpicture}%
-}
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+  % silhueta única: indicador e nós dos dedos dobrados
+  \draw[line width=1.4pt, draw=contorno, fill=pele]
+    (-0.34,-0.88)
+    .. controls (-0.38,-0.70) and (-0.54,-0.52) .. (-0.53,-0.28)
+    .. controls (-0.52,-0.04) and (-0.40,0.00) .. (-0.40,0.18)
+    -- (-0.38,0.94)
+    .. controls (-0.37,1.20) and (-0.05,1.20) .. (-0.04,0.94)
+    -- (-0.02,0.22)
+    .. controls (0.02,0.38) and (0.25,0.38) .. (0.28,0.18)
+    .. controls (0.34,0.31) and (0.51,0.27) .. (0.52,0.08)
+    .. controls (0.62,0.16) and (0.73,0.04) .. (0.70,-0.14)
+    .. controls (0.70,-0.46) and (0.48,-0.58) .. (0.38,-0.88)
+    -- cycle;
+  % dedos dobrados
+  \draw[line width=1pt, contorno] (0.28,0.18) -- (0.26,-0.14);
+  \draw[line width=1pt, contorno] (0.52,0.08) -- (0.49,-0.18);
+  \draw[line width=1pt, contorno] (-0.02,0.22) -- (-0.02,-0.06);
+  % polegar cruzando a frente
+  \fill[pele] (-0.50,-0.42) .. controls (-0.30,-0.04) and (0.10,0.02) .. (0.38,-0.12)
+    .. controls (0.56,-0.22) and (0.46,-0.44) .. (0.28,-0.39)
+    .. controls (0.08,-0.34) and (-0.10,-0.46) .. (-0.14,-0.66) -- (-0.40,-0.62) -- cycle;
+  \draw[line width=1.2pt, contorno] (-0.46,-0.36)
+    .. controls (-0.26,-0.03) and (0.12,0.01) .. (0.38,-0.12)
+    .. controls (0.56,-0.22) and (0.46,-0.44) .. (0.28,-0.39)
+    .. controls (0.08,-0.34) and (-0.10,-0.46) .. (-0.14,-0.68);
+  % dobras do indicador e da palma
+  \draw[line width=0.8pt, peleSombra] (-0.30,0.66) -- (-0.13,0.66);
+  \draw[line width=0.8pt, peleSombra] (-0.31,0.26) -- (-0.11,0.26);
+  \draw[line width=0.8pt, peleSombra] (0.06,-0.56) .. controls (0.20,-0.50) .. (0.44,-0.46);
+  % manga
+  \draw[line width=1.4pt, draw=contorno, fill=manga, rounded corners=2pt]
+    (-0.44,-0.86) rectangle (0.48,-1.14);
+\end{tikzpicture}}
 
 \definecolor{ponto}{RGB}{85,130,205}
 \definecolor{grupoDez}{RGB}{100,180,70}

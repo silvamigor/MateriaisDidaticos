@@ -1,0 +1,26 @@
+% cunha vertical (1) e cunha angular (10), em contorno; escala opcional
+\tikzset{cunha/.style={x=0.0027cm, y=-0.0027cm, line width=1.4pt,
+  line cap=round, line join=round}}
+\newcommand{\babUm}[1][1]{\scalebox{#1}{\begin{tikzpicture}[cunha]
+  \draw (52,66) .. controls (105,44) and (175,44) .. (226,66)
+    .. controls (190,95) and (160,145) .. (141,188)
+    .. controls (118,140) and (90,100) .. (52,66) -- cycle;
+  \draw[line width=2.2pt] (140,188) -- (137,282);
+\end{tikzpicture}}}
+\newcommand{\babDez}[1][1]{\scalebox{#1}{\begin{tikzpicture}[cunha]
+  \draw (625,24) .. controls (560,75) and (500,125) .. (430,158)
+    .. controls (500,190) and (560,240) .. (625,296);
+  \draw (517,117) .. controls (537,140) and (537,175) .. (517,198);
+\end{tikzpicture}}}
+ 
+\newcommand{\tabelaBabilonica}{%
+\begin{tikzpicture}
+  \molduraTabela{6}
+  \draw[laranjafraco] (3,0) -- (3,1.75);
+  \draw[white] (3,1.75) -- (3,2.45);
+  \foreach \x/\nome/\simb/\valor in {1.5/Cravo/\babUm/1, 4.5/Asna/\babDez/10} {
+    \node[font=\bfseries\small] at (\x,2.1) {\nome};
+    \node[inner sep=0pt] at (\x,1.175) {\simb};
+    \node[font=\small] at (\x,0.3) {\valor};
+  }
+\end{tikzpicture}}

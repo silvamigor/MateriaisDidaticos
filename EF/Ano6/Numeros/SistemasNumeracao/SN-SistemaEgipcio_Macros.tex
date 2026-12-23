@@ -1,0 +1,81 @@
+% --- Hieróglifos em TikZ ---
+% Cada comando aceita uma escala opcional: \egPeixe ou \egPeixe[2]
+\newcommand{\egSimbolo}[2]{\scalebox{#1}{\begin{tikzpicture}[line cap=round, line join=round, line width=0.9pt]#2\end{tikzpicture}}}
+% coordenadas em "pixels" do desenho de referência (y para baixo)
+\tikzset{traco/.style={x=0.0019cm, y=-0.0019cm}}
+ 
+\newcommand{\egBastao}[1][1]{\egSimbolo{#1}{\draw[line width=2.2pt] (0,0) -- (0,0.66);}}
+ 
+\newcommand{\egCalcanhar}[1][1]{\egSimbolo{#1}{
+  \draw (0,0) -- (0,0.36) .. controls (0,0.76) and (0.56,0.76) .. (0.56,0.36) -- (0.56,0);}}
+ 
+\newcommand{\egCorda}[1][1]{\egSimbolo{#1}{
+  \draw (0.68,0) -- (0.32,0.35) .. controls (0.12,0.60) and (0.38,0.74) .. (0.53,0.68)
+    .. controls (0.72,0.58) and (0.62,0.38) .. (0.47,0.44);}}
+ 
+\newcommand{\egLotus}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  \draw (122,512) .. controls (128,440) and (175,388) .. (267,388)
+    .. controls (355,388) and (402,440) .. (410,512) -- cycle;
+  \draw (267,388) -- (267,200);
+  \draw (327,68) .. controls (270,80) and (225,100) .. (225,142)
+    .. controls (225,185) and (270,205) .. (327,215)
+    .. controls (265,175) and (260,115) .. (327,68) -- cycle;
+\end{scope}}}
+ 
+\newcommand{\egDedo}[1][1]{\egSimbolo{#1}{
+  \draw (0.10,0) -- (0.10,0.54) .. controls (0.08,0.64) and (-0.04,0.62) .. (0,0.70)
+    .. controls (0.08,0.78) and (0.26,0.68) .. (0.26,0.54) -- (0.26,0) -- cycle;}}
+ 
+\newcommand{\egPeixe}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  \draw (685,105) .. controls (660,108) and (660,82) .. (700,76)
+    .. controls (790,62) and (920,125) .. (975,195)
+    .. controls (1010,245) and (1030,285) .. (1145,348)
+    .. controls (1090,365) and (1020,380) .. (975,372)
+    .. controls (940,365) and (915,335) .. (880,332)
+    .. controls (850,330) and (825,340) .. (790,328)
+    .. controls (715,300) and (695,200) .. (695,100);
+\end{scope}}}
+ 
+\newcommand{\egPessoa}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  % braços erguidos e ombros
+  \draw (1280,140) .. controls (1300,160) and (1292,230) .. (1298,278) -- (1358,278);
+  \draw (1520,140) .. controls (1492,160) and (1505,230) .. (1496,278) -- (1442,278);
+  % enfeite e cabeça
+  \draw (1430,160) -- (1402,160) -- (1402,230) -- (1408,278);
+  \draw (1400,252) ellipse [x radius=42, y radius=33];
+  % tronco
+  \draw (1355,285) .. controls (1390,335) and (1392,385) .. (1368,420);
+  \draw (1462,285) .. controls (1420,340) and (1420,400) .. (1456,430)
+    .. controls (1475,455) and (1490,465) .. (1505,473);
+  % pernas
+  \draw (1368,420) -- (1280,343) -- (1256,460) -- (1440,412);
+  \draw (1256,460) .. controls (1215,465) and (1228,492) .. (1270,462)
+    .. controls (1330,500) and (1430,510) .. (1456,430);
+\end{scope}}}
+ 
+\newcommand{\tabelaEgipcia}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+  % fundo do cabeçalho e moldura
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (15.3,2.45);
+    \fill[fundoCelula] (0,0) rectangle (15.3,1.55);
+    \fill[laranjafraco] (0,1.55) rectangle (15.3,2.45);
+  \end{scope}
+  \foreach \x in {2.2,4.36,6.56,8.74,11.04,13.26} {
+    \draw[laranjafraco, line width=0.6pt] (\x,0) -- (\x,1.55);
+    \draw[white, line width=0.8pt] (\x,1.55) -- (\x,2.45);
+  }
+  \draw[laranjafraco, line width=0.6pt] (0,0.56) -- (15.3,0.56);
+  \draw[laranjafraco, line width=1pt, rounded corners=6pt] (0,0) rectangle (15.3,2.45);
+  % textos
+  \foreach \x/\nome/\valor in {1.1/Bastão/1, 3.28/Calcanhar/10, 5.46/Corda enrolada/100,
+      7.65/Flor de lótus/1\,000, 9.89/Dedo indicador/10\,000,
+      12.15/Peixe ou ave/100\,000, 14.28/Pessoa/1\,000\,000} {
+    \node[font=\bfseries\footnotesize, text width=1.8cm, align=center] at (\x,2.0) {\nome};
+    \node[font=\small] at (\x,0.28) {\valor};
+  }
+  % símbolos
+  \foreach \x/\simb in {1.1/\egBastao, 3.28/\egCalcanhar, 5.46/\egCorda, 7.65/\egLotus,
+      9.89/\egDedo, 12.15/\egPeixe, 14.28/\egPessoa}
+    \node[inner sep=0pt] at (\x,1.055) {\simb};
+\end{tikzpicture}}
