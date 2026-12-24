@@ -248,10 +248,12 @@
 %\setbeamertemplate{enumerate items}{\color{begeforte}}
 
 \newcommand{\pontocirc}{%
+    \begingroup
     \ooalign{%
         .\cr
-        \hidewidth\kern 0.20em\raisebox{0.7ex}{\scriptsize\(\circ\)}\hidewidth\cr
+        \hidewidth\kern 0.3em\raisebox{0.1ex}{\textordmasculine}\hidewidth\cr
     }%
+    \endgroup
     \kern 0.2em
 }
 \newcommand{\ordinal}[1]{#1\pontocirc}
