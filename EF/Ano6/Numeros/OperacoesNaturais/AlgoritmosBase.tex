@@ -1,0 +1,36 @@
+% Marcas de "vai um" e de empréstimo (importar antes dos arquivos de
+% multiplicação e divisão). Requer tikz.
+\providecommand{\algDig}[2]{\fpeval{trunc((#1)/10^(#2)) - 10*trunc((#1)/10^((#2)+1))}}
+% Trocas nas subtrações da divisão: \algTrocastrue / \algTrocasfalse
+\newif\ifalgTrocas
+
+% "Vai um" da soma. #1 = parcelas (lista), #2 = coluna das unidades,
+% #3 = altura, #4 = nº de ordens a testar
+\newcommand{\algVaiSoma}[4]{%
+  \foreach \p in {1,...,#4} {
+    \gdef\algS{0}%
+    \foreach \v in #1 {
+      \xdef\algS{\fpeval{\algS + \v - 10^\p*trunc(\v/10^\p)}}
+    }
+    \edef\vai{\fpeval{trunc(\algS/10^\p)}}
+    \ifnum\vai>0 \node at (\fpeval{#2-\p},#3) {\scriptsize \vai}; \fi
+  }%
+}
+
+% Empréstimos de #1 - #2. #3 = coluna das unidades, #4 = linha do minuendo
+\newcommand{\algEmprestimo}[4]{%
+  \gdef\algE{0}%
+  \foreach \k in {0,1,2,3} {
+    \edef\a{\algDig{#1}{\k}}
+    \edef\pede{\fpeval{(\a - \algE < \algDig{#2}{\k} && #1 >= 10^\k) ? 1 : 0}}
+    \edef\x{\fpeval{#3-\k}}
+    \ifnum\pede=1
+      \node[inner sep=0pt] at (\fpeval{\x-0.31},\fpeval{#4+0.2}) {\scriptsize 1};
+    \fi
+    \ifnum\algE=1
+      \draw[thick] (\fpeval{\x-0.2},\fpeval{#4+0.25}) -- (\fpeval{\x+0.2},\fpeval{#4-0.25});
+      \node at (\x,\fpeval{#4+0.55}) {\scriptsize \fpeval{\a - 1 + 10*\pede}};
+    \fi
+    \xdef\algE{\pede}
+  }%
+}

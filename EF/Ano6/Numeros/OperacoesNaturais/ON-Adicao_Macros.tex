@@ -1,0 +1,93 @@
+% Requer \usepackage{tikz} no preâmbulo
+% Uso: \algDecomposicao{358}{536}
+%      \algUsual{358}{536}    com o cabeçalho (M) C D U
+%      \algUsual*{358}{536}   sem cabeçalho, setas e nomes
+% Parcelas: números naturais de 0 a 9999
+\definecolor{corC}{HTML}{0095DA}
+\definecolor{corD}{HTML}{7AB929}
+\definecolor{corU}{HTML}{E0A800}
+
+\definecolor{corM}{HTML}{C0392B}
+
+% Quantidade de algarismos de um número
+\providecommand{\algNumAlg}[1]{\fpeval{#1>9999 ? 5 : (#1>999 ? 4 : (#1>99 ? 3 : (#1>9 ? 2 : 1)))}}
+% Algarismo de #1 na ordem #2 (0 = unidades)
+\providecommand{\algDig}[2]{\fpeval{trunc((#1)/10^(#2)) - 10*trunc((#1)/10^((#2)+1))}}
+% "Vai um" que chega à ordem #3 na soma #1 + #2
+\newcommand{\algVai}[3]{\fpeval{trunc((#1 - 10^(#3)*trunc(#1/10^(#3))
+  + #2 - 10^(#3)*trunc(#2/10^(#3)))/10^(#3))}}
+\providecommand{\algCor}[1]{\ifcase#1 corU\or corD\or corC\else corM\fi}
+
+\newcommand{\algSomaDecomposicao}[2]{%
+\begin{tikzpicture}[x=1cm, y=0.65cm]
+  \edef\Total{\fpeval{#1+#2}}%
+  \edef\N{\algNumAlg{max(#1,#2)}}%
+  \edef\Kmax{\fpeval{\N-1}}%
+  % Há reagrupamento?
+  \def\Reag{0}%
+  \foreach \k in {0,...,\Kmax} {
+    \ifnum\k>0
+      \ifnum\algVai{#1}{#2}{\k}>0 \gdef\Reag{1}\fi
+    \fi
+  }
+  \ifnum\Reag=1 \def\yfim{-3}\else\def\yfim{-2}\fi
+  \foreach \y/\n in {0/#1, -1/#2} {
+    \node at (0,\y) {\n};
+    \draw[-latex, thick] (0.5,\y) -- (1.25,\y);
+  }
+  \foreach \k in {0,...,\Kmax} {
+    \edef\x{\fpeval{1.8 + 1.05*(\Kmax-\k)}}
+    \edef\cor{\algCor{\k}}
+    \node[text=\cor] at (\x,0)  {\fpeval{10^\k * \algDig{#1}{\k}}};
+    \node[text=\cor] at (\x,-1) {\fpeval{10^\k * \algDig{#2}{\k}}};
+    \node[text=\cor] at (\x,-2) {\fpeval{10^\k * (\algDig{#1}{\k} + \algDig{#2}{\k})}};
+    \ifnum\Reag=1
+      % a primeira ordem fica com tudo o que sobrar do total
+      \ifnum\k=\Kmax
+        \node[text=\cor] at (\x,-3) {\fpeval{10^\k * trunc(\Total/10^\k)}};
+      \else
+        \node[text=\cor] at (\x,-3) {\fpeval{10^\k * \algDig{\Total}{\k}}};
+      \fi
+    \fi
+    \ifnum\k>0
+      \foreach \y in {0,-1,...,\yfim} \node at (\fpeval{\x+0.55},\y) {$+$};
+    \fi
+  }
+  \edef\xu{\fpeval{1.8 + 1.05*\Kmax}}%
+  \draw[thick] (1.4,-1.5) -- (\fpeval{\xu+0.3},-1.5);
+  \node at (\fpeval{\xu+0.6},\yfim) {$=$};
+  \node at (\fpeval{\xu+1.3},\yfim) {\Total};
+\end{tikzpicture}}
+
+% A versão com estrela esconde o cabeçalho, as setas e os nomes
+\NewDocumentCommand{\algSomaUsual}{s m m}{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\Total{\fpeval{#2+#3}}%
+  \edef\Kmax{\fpeval{\algNumAlg{\Total}-1}}%
+  \foreach \k in {0,...,\Kmax} {
+    \edef\x{\fpeval{2-\k}}
+    \IfBooleanF{#1}{
+      \node[text=\algCor{\k}] at (\x,0)
+        {\bfseries \ifcase\k U\or D\or C\or M\else DM\fi};
+    }
+    \ifnum\k>0
+      \ifnum\algVai{#2}{#3}{\k}>0
+        % sem "vai um" sobre coluna em que só existe o total
+        \ifnum\k<\algNumAlg{max(#2,#3)} \node at (\x,-0.65) {\scriptsize 1}; \fi
+      \fi
+    \fi
+    \foreach \y/\n in {-1.2/#2, -2.2/#3} {
+      \ifnum\k<\algNumAlg{\n} \node at (\x,\y) {\algDig{\n}{\k}}; \fi
+    }
+    \node at (\x,-3.2) {\algDig{\Total}{\k}};
+  }
+  \edef\xs{\fpeval{1-\Kmax}}%
+  \node at (\xs,-2.2) {$+$};
+  \draw[thick] (\fpeval{\xs-0.3},-2.7) -- (2.4,-2.7);
+  \IfBooleanF{#1}{
+    \foreach \y/\t in {-1.2/parcela, -2.2/parcela, -3.2/soma ou total} {
+      \draw[latex-, thick] (2.5,\y) -- (3.7,\y);
+      \node[anchor=base west] at (3.8,\y-0.15) {\t};
+    }
+  }
+\end{tikzpicture}}

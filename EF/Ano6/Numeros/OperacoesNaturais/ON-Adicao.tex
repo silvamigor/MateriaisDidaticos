@@ -4,13 +4,106 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\input{ON-Adicao_Macros}
+
 \section{Adição}
 \label{adicao}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Ideias associadas}
     \only<1>{
+        \textbullet\ Juntar quantidades
+        \bigskip
         
+        \textbf{Exemplo}. Em uma escola há 358 estudantes no período da tarde e 536 no período da manhã. Qual o total de estudantes na escola?
+    }
+    \only<2>{
+        \textbullet\ Acrescentar uma quantidade a outra já existente
+        \bigskip
+        
+        \textbf{Exemplo}. Se forem matriculados 87 novos estudantes, qual será o total de estudantes que a escola passará a ter?
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Algoritmos da adição}
+    \only<1>{
+        Algoritmos são esquemas que facilitam a obtenção do resultado de uma operação
+        \medskip
+        
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.52\textwidth}
+                \centering
+                \textbf{Decomposição}\par\medskip
+                \algSomaDecomposicao{358}{536}
+            \end{column}
+            \begin{column}{0.46\textwidth}
+                \centering
+                \textbf{Algoritmo usual}\par\medskip
+                \algSomaUsual{358}{536}
+            \end{column}
+        \end{columns}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}[t]{Propriedades}
+    \only<1>{
+        \textbullet\ \textbf{Comutatividade}. Trocando a ordem das parcelas, o resultado permanece o mesmo
+        \medskip
+        
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.52\textwidth}
+                \centering
+                \algSomaUsual*{926}{645}
+            \end{column}
+            \begin{column}{0.46\textwidth}
+                \centering
+                \algSomaUsual*{645}{926}
+            \end{column}
+        \end{columns}
+    }
+    \only<2>{
+        \textbullet\ \textbf{Associatividade}. Em uma adição de 3 ou mais parcelas, associando as parcelas de diferentes maneiras, o resultado permanece o mesmo
+        \bigskip
+        
+        \centering
+        \(\textcolor{red}{\mathbf{10}} + \textcolor{red}{\mathbf{5}} + 2 = \textcolor{red}{\mathbf{15}} + 2 = 17\)
+        \medskip
+        
+        \(10 + \textcolor{red}{\mathbf{5}} + \textcolor{red}{\mathbf{2}} = 10 + \textcolor{red}{\mathbf{7}} = 17\)
+    }
+    \only<3>{
+        \textbullet\ \textbf{Elemento neutro}. Em uma adição de duas parcelas em que uma delas é igual a zero, o resultado é igual à outra parcela. Dizemos, então, que o zero é o elemento neutro da adição
+        \bigskip
+        
+        \centering
+        \(158 + 0 = 158\) \qquad \(0 + 158 = 158\)
+    }
+    \only<4-5>{%
+        \textbf{Exercício.} Calcule mentalmente
+        \bigskip
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.50\textwidth}
+                (a) \(7 + 15 + 3 + 5 \only<5>{= 30}\) \\[12pt]
+                (b) \(18 + 37 + 23 \only<5>{= 78}\)
+            \end{column}
+            \begin{column}{0.50\textwidth}
+                (c) \(375 + 34 \only<5>{= 409}\) \\[12pt]
+                (d) \(10 + 137 + 90 \only<5>{= 237}\)
+            \end{column}
+        \end{columns}%
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------

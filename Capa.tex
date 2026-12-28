@@ -4,15 +4,27 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\begingroup
+\edef\pathCapa{\currfiledir}
+
 \section*{Capa}
 \label{capa}
 \begin{frame}
     %
-    \begin{center}
-        \footnotesize{\disciplina}
-    \end{center}
-    %
-    \vspace{10pt}
+    
+    \vspace*{6pt} % espaço acima dos logos
+    
+    \noindent
+    \begin{minipage}[c]{0.15\textwidth}
+        \includegraphics[height=1cm]{\pathCapa Logos/Logo_Cefet.png}
+    \end{minipage}%
+    \begin{minipage}[c]{0.70\textwidth}
+        \centering\footnotesize\disciplina
+    \end{minipage}%
+    \begin{minipage}[c]{0.15\textwidth}
+        \raggedleft
+        \includegraphics[height=1cm]{\pathCapa Logos/Brasao_Brasil.png}
+    \end{minipage}
     %
     \begin{center}
         \begin{beamercolorbox}[wd=\textwidth, sep=5pt, center, rounded=true, shadow=true]{frametitle}
@@ -40,3 +52,5 @@
         \footnotesize{\color{title-color}\instituicao\ \kern 0.5em \textbullet\ \kern 0.5em \periodo\ de \ano}
     \end{center}
 \end{frame}
+
+\endgroup

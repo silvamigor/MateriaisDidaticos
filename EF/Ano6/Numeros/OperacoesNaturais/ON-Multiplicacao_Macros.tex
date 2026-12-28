@@ -1,0 +1,226 @@
+% Requer: \usepackage{tikz,graphicx}
+%         \usetikzlibrary{decorations.pathreplacing}
+% Uso: \salaAula{5}{8}        (linhas e colunas, tamanho original)
+%      \salaAula[0.6]{5}{8}   (escalonada: desenho, traços e texto juntos)
+\newcommand{\salaAula}[3][1]{%
+\scalebox{#1}{%
+\begin{tikzpicture}[
+    parede/.style={draw=black!80, line width=2.4pt},
+    carteira/.style={draw=brown!70!black, line width=0.6pt, fill=orange!30!brown!25, rounded corners=2pt},
+    cadeira/.style={draw=blue!40!black, line width=0.5pt, fill=blue!35!gray!45, rounded corners=2pt},
+    sombra/.style={fill=black!12, rounded corners=2pt},
+    chave/.style={decorate, thick}
+  ]
+  \def\ix{3.35}\def\iy{0.85}\def\px{1.06}\def\py{1.04}
+  \edef\W{\fpeval{\ix + (#3-1)*\px + 1.45}}
+  \edef\H{\fpeval{max(\iy + (#2-1)*\py + 1.45, 4.6)}}
+  \edef\Ym{\fpeval{\H/2}}
+
+  % Piso quadriculado e paredes
+  \fill[yellow!8!white] (0,0) rectangle (\W,\H);
+  \draw[black!8, line width=0.4pt, step=0.8] (0,0) grid (\W,\H);
+  \draw[parede] (0,0) rectangle (\W,\H);
+
+  % Porta (vão, folha e giro)
+  \draw[white, line width=3pt] (0.5,\H) -- (1.6,\H);
+  \draw[black!75, line width=1.4pt] (0.5,\H) -- ++(0,-1.1);
+  \draw[black!45, dashed] (0.5,\fpeval{\H-1.1}) arc[start angle=-90, end angle=0, radius=1.1];
+
+  % Quadro
+  \fill[teal!45!black, rounded corners=1pt] (0.1,\fpeval{\Ym-1.7}) rectangle (0.3,\fpeval{\Ym+1.7});
+  \node[rotate=90, font=\scriptsize\bfseries, text=black!70] at (0.55,\Ym) {QUADRO};
+
+  % Mesa do professor, computador e cadeira
+  \fill[sombra] (1.22,0.83) rectangle (2.37,2.38);
+  \draw[carteira] (1.15,0.9) rectangle (2.3,2.45);
+  \draw[fill=black!70, rounded corners=1pt] (1.55,1.6) rectangle (1.72,2.2);
+  \draw[fill=black!15] (1.82,1.65) rectangle (2.05,2.15);
+  \draw[fill=white, draw=black!50] (1.4,1.05) rectangle (1.95,1.4);
+  \draw[cadeira] (0.72,1.45) rectangle (1.08,1.95);
+
+  % Carteiras dos alunos
+  \foreach \r in {1,...,#2} {
+    \foreach \c in {1,...,#3} {
+      \begin{scope}[shift={({\ix+(\c-1)*\px},{\iy+(\r-1)*\py})}]
+        \fill[sombra] (0.06,-0.06) rectangle (0.78,0.56);
+        \draw[cadeira] (0.74,0.12) rectangle (0.96,0.50);
+        \draw[cadeira, fill=blue!40!black!55] (0.94,0.10) rectangle (1.02,0.52);
+        \draw[carteira] (0,0) rectangle (0.72,0.62);
+        \draw[fill=white, draw=black!45, line width=0.3pt] (0.14,0.15) rectangle (0.46,0.47);
+        \draw[black!35, line width=0.3pt] (0.30,0.15) -- (0.30,0.47);
+      \end{scope}
+    }
+  }
+
+  % Chaves com as quantidades
+  \edef\xf{\fpeval{\ix + (#3-1)*\px + 1.02}}
+  \edef\yf{\fpeval{\iy + (#2-1)*\py + 0.62}}
+  \draw[chave, decoration={brace, amplitude=6pt, mirror}]
+    (\ix,-0.2) -- (\xf,-0.2) node[midway, below=8pt] {\large $#3$ colunas};
+  \draw[chave, decoration={brace, amplitude=6pt, mirror}]
+    (\fpeval{\W+0.2},\iy) -- (\fpeval{\W+0.2},\yf) node[midway, right=8pt] {\large $#2$ linhas};
+\end{tikzpicture}}}
+
+% Requer \usepackage{tikz} e AlgoritmosBase (importar antes)
+% Uso: \algMultDecomposicao{26}{12}
+%      \algMultUsual{26}{12}    com cabeçalho, setas e nomes
+%      \algMultUsual*{26}{12}   só a conta, em preto
+% Fatores: números naturais de 0 a 999
+\definecolor{corM}{HTML}{C0392B}
+\definecolor{corC}{HTML}{0095DA}
+\definecolor{corD}{HTML}{7AB929}
+\definecolor{corU}{HTML}{E0A800}
+\definecolor{multA}{HTML}{4DA6E0} % unidades do multiplicador
+\definecolor{multB}{HTML}{9B5FA8} % dezenas
+\definecolor{multC}{HTML}{4E9A52} % centenas
+
+\providecommand{\algDig}[2]{\fpeval{trunc((#1)/10^(#2)) - 10*trunc((#1)/10^((#2)+1))}}
+\newcommand{\algMNum}[1]{\fpeval{#1>99999 ? 6 : (#1>9999 ? 5 : (#1>999 ? 4 : (#1>99 ? 3 : (#1>9 ? 2 : 1))))}}
+\newcommand{\algMCor}[1]{\ifcase#1 corU\or corD\or corC\else corM\fi}
+\newcommand{\algMMult}[1]{\ifcase#1 multA\or multB\else multC\fi}
+
+% Guarda em \algPartes a lista "parte/ordem/posição" (ordens não nulas)
+\newcommand{\algSeparar}[1]{%
+  \gdef\algPartes{}%
+  \gdef\algQtd{0}%
+  \foreach \k in {0,1,2} {
+    \edef\v{\fpeval{10^\k * \algDig{#1}{\k}}}
+    \ifnum\fpeval{(\v>0 || (#1==0 && \k==0)) ? 1 : 0}=1
+      \edef\item{\v/\k/\algQtd}
+      \ifnum\algQtd=0 \xdef\algPartes{\item}\else\xdef\algPartes{\algPartes,\item}\fi
+      \xdef\algQtd{\fpeval{\algQtd+1}}
+    \fi
+  }%
+}
+
+\newcommand{\algMultDecomposicao}[2]{%
+\begin{tikzpicture}[x=1cm, y=0.6cm]
+  \algSeparar{#1}\let\Cima\algPartes \edef\Nc{\algQtd}%
+  \algSeparar{#2}\let\Baixo\algPartes \edef\Nb{\algQtd}%
+  % Fatores decompostos
+  \foreach \v/\k/\i in \Cima {
+    \node at (-1.4*\i,0) {\v};
+    \ifnum\i>0 \node at (-1.4*\i+0.7,0) {$+$}; \fi
+  }
+  \foreach \v/\k/\i in \Baixo {
+    \node at (-1.4*\i,-2.2) {\v};
+    \ifnum\i>0 \node at (-1.4*\i+0.7,-2.2) {$+$}; \fi
+  }
+  \edef\esq{\fpeval{-1.4*(max(\Nc,\Nb)-1) - 0.5}}%
+  \node at (\fpeval{\esq-0.3},-2.2) {$\times$};
+  \draw[thick] (\fpeval{\esq-0.6},-2.7) -- (0.5,-2.7);
+  % Setas: cada parte de baixo multiplica cada parte de cima
+  \foreach \v/\k/\i in \Baixo {
+    \foreach \w/\m/\j in \Cima {
+      \draw[-latex, thick, draw=\algMMult{\k}]
+        (\fpeval{-1.4*\i + 0.12*\k - 0.06},-1.75) -- (\fpeval{-1.4*\j + 0.12*\k - 0.06},-0.45);
+    }
+  }
+  % Produtos parciais
+  \gdef\algLin{0}%
+  \foreach \v/\k/\i in \Baixo {
+    \foreach \w/\m/\j in \Cima {
+      \node[anchor=base east, fill=\algMMult{\k}!20, inner sep=2pt]
+        at (0.4,\fpeval{-3.4-\algLin}) {\fpeval{\v*\w}};
+      \xdef\algLin{\fpeval{\algLin+1}}
+    }
+  }
+  \edef\yl{\fpeval{-2.8-\algLin}}%
+  \draw[thick] (-1,\yl) -- (0.5,\yl);
+  \node[anchor=base east] at (0.4,\fpeval{\yl-0.65}) {\fpeval{#1*#2}};
+\end{tikzpicture}}
+
+\NewDocumentCommand{\algMultUsual}{s m m}{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\Prod{\fpeval{#2*#3}}%
+  \edef\Na{\algMNum{#2}}%
+  \edef\Nb{\algMNum{#3}}%
+  \edef\Kmax{\fpeval{max(\algMNum{\Prod},\Na,\Nb)-1}}%
+  % "Vai um" (uma linha para cada algarismo do multiplicador que precisar)
+  \gdef\algAlt{0}%
+  \foreach \k in {1,...,\Nb} {
+    \edef\d{\algDig{#3}{\k-1}}
+    \gdef\algTem{0}%
+    \ifnum\Na>1
+      \foreach \p in {1,...,\fpeval{max(\Na-1,1)}} {
+        \edef\vai{\fpeval{trunc((#2 - 10^\p*trunc(#2/10^\p))*\d/10^\p)}}
+        \ifnum\vai>0
+          \IfBooleanTF{#1}{\def\cor{black}}{\edef\cor{\algMMult{\fpeval{\k-1}}}}
+          \node[text=\cor] at (\fpeval{2-\p},\fpeval{-0.65+0.4*\algAlt}) {\scriptsize \vai};
+          \gdef\algTem{1}
+        \fi
+      }
+    \fi
+    \ifnum\algTem=1 \xdef\algAlt{\fpeval{\algAlt+1}}\fi
+  }
+  % Fatores
+  \foreach \k in {0,...,\Kmax} {
+    \edef\x{\fpeval{2-\k}}
+    \IfBooleanF{#1}{
+      \node[text=\algMCor{\k}] at (\x,\fpeval{max(0,0.4*(\algAlt-1))})
+        {\bfseries \ifcase\k U\or D\or C\or M\or \scriptsize DM\else \scriptsize CM\fi};
+    }
+    \ifnum\k<\Na \node at (\x,-1.2) {\algDig{#2}{\k}}; \fi
+    \ifnum\k<\Nb \node at (\x,-2.2) {\algDig{#3}{\k}}; \fi
+  }
+  \edef\xs{\fpeval{1-\Kmax}}%
+  \node at (\xs,-2.2) {$\times$};
+  \draw[thick] (\fpeval{\xs-0.3},-2.7) -- (2.4,-2.7);
+  % Produtos parciais (só se o multiplicador tiver 2 ou mais algarismos)
+  \def\yfim{-3.2}%
+  \ifnum\Nb>1
+    % "Vai um" da soma dos produtos parciais
+    \gdef\algLista{}\gdef\algMax{0}%
+    \foreach \k in {1,...,\Nb} {
+      \edef\parc{\fpeval{#2 * \algDig{#3}{\k-1} * 10^(\k-1)}}
+      \ifnum\k=1 \xdef\algLista{\parc}\else \xdef\algLista{\algLista,\parc}\fi
+    }
+    \algVaiSoma{\algLista}{2}{-2.98}{\Kmax}
+    \foreach \k in {1,...,\Nb} {
+      \edef\parc{\fpeval{#2 * \algDig{#3}{\k-1} * 10^(\k-1)}}
+      \edef\y{\fpeval{-2.5-\k}}
+      % uma linha de zeros mantém os zeros da posição
+      \edef\Np{\fpeval{\parc==0 ? \k : \algMNum{\parc}}}
+      \foreach \q in {1,...,\Np} {
+        \node at (\fpeval{3-\q},\y) {\algDig{\parc}{\q-1}};
+      }
+    }
+    \node at (\xs,\fpeval{-2.5-\Nb}) {$+$};
+    \draw[thick] (\fpeval{\xs-0.3},\fpeval{-3-\Nb}) -- (2.4,\fpeval{-3-\Nb});
+    \xdef\yfim{\fpeval{-3.5-\Nb}}
+  \fi
+  \foreach \q in {1,...,\algMNum{\Prod}} {
+    \node at (\fpeval{3-\q},\yfim) {\algDig{\Prod}{\q-1}};
+  }
+  \IfBooleanF{#1}{
+    \foreach \y/\t in {-1.2/fator, -2.2/fator, \yfim/produto} {
+      \draw[latex-, thick] (2.5,\y) -- (3.7,\y);
+      \node[anchor=base west] at (3.8,\y-0.15) {\t};
+    }
+  }
+\end{tikzpicture}}
+
+% Requer \usepackage{tikz} no preâmbulo
+\newcommand{\DistrMultSoma}{%
+\begin{tikzpicture}[
+    >=stealth,
+    termo/.style={anchor=base west, inner xsep=0.5pt, inner ysep=1pt},
+    chuva/.style={draw=blue!45!gray, line width=1.1pt, ->,
+                  shorten >=1pt, shorten <=1pt}
+  ]
+  % Cada pedaço da expressão começa onde o anterior termina
+  \node[termo] (n6)  at (0,0)          {$6$};
+  \node[termo] (p1)  at (n6.base east) {${}\cdot($};
+  \node[termo] (n10) at (p1.base east) {$10$};
+  \node[termo] (m1)  at (n10.base east){${}+{}$};
+  \node[termo] (n5)  at (m1.base east) {$5$};
+  \node[termo] (m2)  at (n5.base east) {${}+{}$};
+  \node[termo] (n3)  at (m2.base east) {$3$};
+  \node[termo] (fim) at (n3.base east)
+    {$) = 6\cdot 10 + 6\cdot 5 + 6\cdot 3 = 60 + 30 + 18 = 108$};
+
+  % Chuveirinho
+  \draw[chuva] (n6.north) to[out=60, in=120] (n10.north);
+  \draw[chuva] (n6.north) to[out=65, in=115] (n5.north);
+  \draw[chuva] (n6.north) to[out=70, in=110] (n3.north);
+\end{tikzpicture}}

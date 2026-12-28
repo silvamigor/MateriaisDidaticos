@@ -1,0 +1,77 @@
+% Requer \usepackage{tikz} no preâmbulo
+% Uso: \algSubDecomposicao{900}{359}
+%      \algSubUsual{900}{359}    com o cabeçalho (M) C D U
+%      \algSubUsual*{900}{359}   sem cabeçalho, setas e nomes
+% Números naturais de 0 a 9999, com o 1.º maior ou igual ao 2.º
+\definecolor{corM}{HTML}{C0392B}
+\definecolor{corC}{HTML}{0095DA}
+\definecolor{corD}{HTML}{7AB929}
+\definecolor{corU}{HTML}{E0A800}
+
+\providecommand{\algNumAlg}[1]{\fpeval{#1>9999 ? 5 : (#1>999 ? 4 : (#1>99 ? 3 : (#1>9 ? 2 : 1)))}}
+\providecommand{\algDig}[2]{\fpeval{trunc((#1)/10^(#2)) - 10*trunc((#1)/10^((#2)+1))}}
+\providecommand{\algCor}[1]{\ifcase#1 corU\or corD\or corC\else corM\fi}
+
+% Decomposição do subtraendo
+\newcommand{\algSubDecomposicao}[2]{%
+\begin{tikzpicture}[x=1cm, y=0.55cm]
+  \edef\Kmax{\fpeval{\algNumAlg{#2}-1}}%
+  \xdef\algResto{#1}%
+  \gdef\algLin{0}%
+  \foreach \k in {\Kmax,...,0} {
+    \edef\parte{\fpeval{10^\k * \algDig{#2}{\k}}}
+    % ordens iguais a zero são puladas (exceto se o subtraendo for 0)
+    \ifnum\fpeval{(\parte>0 || #2==0) ? 1 : 0}=1
+      \edef\novo{\fpeval{\algResto - \parte}}
+      \node[anchor=base east] at (0,-\algLin) {\algResto};
+      \node[anchor=base] at (0.3,-\algLin) {$-$};
+      \node[anchor=base, text=\algCor{\k}] at (1,-\algLin) {\parte};
+      \node[anchor=base] at (1.7,-\algLin) {$=$};
+      \node[anchor=base west] at (2,-\algLin) {\novo};
+      \xdef\algResto{\novo}
+      \xdef\algLin{\fpeval{\algLin+1}}
+    \fi
+  }
+\end{tikzpicture}}
+
+% Algoritmo usual, com as trocas; a versão com estrela esconde o cabeçalho, as setas e os nomes
+\NewDocumentCommand{\algSubUsual}{s m m}{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\Kmax{\fpeval{\algNumAlg{#2}-1}}%
+  \edef\Dif{\fpeval{#2-#3}}%
+  \gdef\algEmp{0}% 1 se a ordem anterior pegou emprestado desta
+  \foreach \k in {0,...,\Kmax} {
+    \edef\x{\fpeval{2-\k}}
+    \edef\a{\algDig{#2}{\k}}
+    \edef\b{\algDig{#3}{\k}}
+    % cor das marcas: preto na versão com estrela
+    \IfBooleanTF{#1}{\def\cor{black}}{\edef\cor{\algCor{\k}}}
+    \edef\pede{\fpeval{(\a - \algEmp < \b) ? 1 : 0}}
+    \IfBooleanF{#1}{
+      \node[text=\algCor{\k}] at (\x,0)
+        {\bfseries \ifcase\k U\or D\or C\else M\fi};
+    }
+    \node (n) at (\x,-1.2) {\a};
+    % "1" que a ordem recebe
+    \ifnum\pede=1
+      \node[text=\cor, inner sep=0pt] at (\fpeval{\x-0.31},-1.0) {\scriptsize 1};
+    \fi
+    % risco e novo valor da ordem que emprestou
+    \ifnum\algEmp=1
+      \draw[\cor, thick] (n.north west) -- (n.south east);
+      \node[text=\cor] at (\x,-0.6) {\scriptsize \fpeval{\a - 1 + 10*\pede}};
+    \fi
+    \ifnum\k<\algNumAlg{#3} \node at (\x,-2.2) {\b}; \fi
+    \ifnum\k<\algNumAlg{\Dif} \node at (\x,-3.2) {\algDig{\Dif}{\k}}; \fi
+    \xdef\algEmp{\pede}
+  }
+  \edef\xs{\fpeval{1-\Kmax}}%
+  \node at (\xs,-2.2) {$-$};
+  \draw[thick] (\fpeval{\xs-0.3},-2.7) -- (2.4,-2.7);
+  \IfBooleanF{#1}{
+    \foreach \y/\t in {-1.2/minuendo, -2.2/subtraendo, -3.2/diferença ou resto} {
+      \draw[latex-, thick] (2.5,\y) -- (3.7,\y);
+      \node[anchor=base west] at (3.8,\y-0.15) {\t};
+    }
+  }
+\end{tikzpicture}}

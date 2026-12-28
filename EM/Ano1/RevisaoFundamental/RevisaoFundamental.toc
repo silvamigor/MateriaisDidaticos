@@ -1,4 +1,4 @@
 \babel@toc {portuguese}{}\relax 
 \beamer@sectionintoc {3}{Aritmética}{4}{0}{1}
-\beamer@sectionintoc {4}{Álgebra}{13}{0}{2}
-\beamer@sectionintoc {5}{Geometria}{17}{0}{3}
+\beamer@sectionintoc {4}{Álgebra}{36}{0}{2}
+\beamer@sectionintoc {5}{Geometria}{40}{0}{3}

@@ -1,0 +1,80 @@
+% Cores
+\definecolor{balBase}{RGB}{32,62,110}
+\definecolor{balVermelho}{RGB}{190,35,45}
+\definecolor{balCiano}{RGB}{22,150,165}
+\definecolor{balPeso}{RGB}{225,115,10}
+\definecolor{balPrato}{RGB}{150,154,160}
+
+% Corpo da balança (equilibrada) e área fixa: nada "pula" entre os cliques
+\newcommand{\balancaBase}{%
+  \useasboundingbox (-5.4,-2.3) rectangle (5.4,2.75);
+  \fill[balBase, rounded corners=3pt] (-1.3,-2.2) rectangle (1.3,-1.85);
+  \fill[balBase] (-0.18,-1.85) rectangle (0.18,-0.55);
+  \fill[balBase, rounded corners=2pt] (-3.1,-0.75) rectangle (3.1,-0.55);
+  \foreach \x in {-3,3} {
+    \fill[balBase] (\x-0.1,-0.65) rectangle (\x+0.1,-0.2);
+    \fill[balPrato, rounded corners=3pt] (\x-2.1,-0.2) rectangle (\x+2.1,0);
+  }
+  \fill[balVermelho] (0,-0.65) circle (0.28);
+  \draw[white, line width=2pt, line cap=round] (0,-0.65) -- (0,-0.42);
+}
+% \bloco{x}{y}{cor}  e  \peso{x}{y}{massa}  (x = centro, y = base)
+\newcommand{\bloco}[3]{%
+  \fill[#3, rounded corners=3pt] (#1-0.55,#2) rectangle (#1+0.55,#2+1.1);
+  \node[white, font=\bfseries\Large] at (#1,#2+0.55) {?};
+}
+\newcommand{\peso}[3]{%
+  \draw[balPeso, line width=2pt, rounded corners=2pt]
+    (#1-0.15,#2+0.75) |- (#1+0.15,#2+1.05) -- (#1+0.15,#2+0.75);
+  \fill[balPeso, rounded corners=3pt] (#1-0.4,#2) rectangle (#1+0.4,#2+0.9);
+  \node[white, font=\bfseries\footnotesize] at (#1,#2+0.45) {#3 kg};
+}
+% \retirada{x}{texto}: seta e legenda do que sai do prato
+\newcommand{\retirada}[2]{%
+  \draw[-latex, very thick, balVermelho] (#1,1.15) -- (#1,1.6);
+  \node[balVermelho, font=\bfseries\small] at (#1+0.85,1.38) {#2};
+}
+% Os itens retirados ficam esmaecidos, acima do prato
+\newenvironment{saindo}{\begin{scope}[opacity=0.35, transparency group]}{\end{scope}}
+
+\newenvironment{desenhobalanca}
+  {\begin{tikzpicture}[scale=0.75, transform shape]\balancaBase}
+  {\end{tikzpicture}}
+
+\newcommand{\balancaASInicial}{%
+  \begin{desenhobalanca}
+    \bloco{-3.7}{0}{balVermelho}
+    \peso{-2.4}{0}{3}
+    \peso{2.0}{0}{5}\peso{3.0}{0}{2}\peso{4.0}{0}{1}
+  \end{desenhobalanca}%
+}
+\newcommand{\balancaASFinal}{%
+  \begin{desenhobalanca}
+    \bloco{-3.7}{0}{balVermelho}
+    \peso{2.0}{0}{5}
+    \begin{saindo}
+      \peso{-2.4}{1.65}{3}
+      \peso{3.0}{1.65}{2}\peso{4.0}{1.65}{1}
+    \end{saindo}
+    \retirada{-2.4}{$-3$ kg}
+    \retirada{3.5}{$-3$ kg}
+  \end{desenhobalanca}%
+}
+\newcommand{\balancaMDInicial}{%
+  \begin{desenhobalanca}
+    \bloco{-3.7}{0}{balCiano}\bloco{-2.3}{0}{balCiano}
+    \foreach \x in {1.65,2.55,3.45,4.35} {\peso{\x}{0}{3}}
+  \end{desenhobalanca}%
+}
+\newcommand{\balancaMDFinal}{%
+  \begin{desenhobalanca}
+    \bloco{-3.7}{0}{balCiano}
+    \foreach \x in {1.65,2.55} {\peso{\x}{0}{3}}
+    \begin{saindo}
+      \bloco{-2.3}{1.65}{balCiano}
+      \foreach \x in {3.45,4.35} {\peso{\x}{1.65}{3}}
+    \end{saindo}
+    \retirada{-2.3}{metade}
+    \retirada{3.9}{metade}
+  \end{desenhobalanca}%
+}

@@ -86,7 +86,7 @@
 %fazer desenhos
 \usetikzlibrary{matrix,arrows,patterns,snakes, decorations.pathreplacing,3d, calc, shapes.misc}
 \usetikzlibrary{arrows.meta}
-\usetikzlibrary{shadows.blur, decorations.markings}
+\usetikzlibrary{shadows.blur, decorations.markings, fit}
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 
@@ -109,6 +109,8 @@
 \newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\usepackage{currfile}
 
 \usepackage[most]{tcolorbox}
 
@@ -257,6 +259,16 @@
     \kern 0.2em
 }
 \newcommand{\ordinal}[1]{#1\pontocirc}
+\newcommand{\pontocircFem}{%
+    \begingroup
+    \ooalign{%
+        .\cr
+        \hidewidth\kern 0.3em\raisebox{0.1ex}{\textordfeminine}\hidewidth\cr
+    }%
+    \endgroup
+    \kern 0.2em
+}
+\newcommand{\ordinalFem}[1]{#1\pontocircFem}
 
 \newcommand{\disciplina}{MATEMÁTICA}
 \newcommand{\professor}{Igor Martins Silva}
@@ -266,8 +278,8 @@
 % Substitui \pontocirc por "º" nos metadados/título do PDF
 \makeatletter
 \@ifpackageloaded{hyperref}{%
-    \pdfstringdefDisableCommands{\def\pontocirc{º}}%
+    \pdfstringdefDisableCommands{\def\pontocirc{.º}}%
 }{%
-    \AtBeginDocument{\@ifpackageloaded{hyperref}{\pdfstringdefDisableCommands{\def\pontocirc{º}}}{}}%
+    \AtBeginDocument{\@ifpackageloaded{hyperref}{\pdfstringdefDisableCommands{\def\pontocirc{.º}}}{}}%
 }
 \makeatother

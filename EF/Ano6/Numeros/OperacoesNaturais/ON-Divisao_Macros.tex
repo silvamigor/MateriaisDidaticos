@@ -1,0 +1,153 @@
+% Requer \usepackage{tikz} e AlgoritmosBase (importar antes)
+% \algTrocastrue mostra os empréstimos nas subtrações
+% Uso: \algDivUsual{84}{6}    com cabeçalho, setas e nomes
+%      \algDivUsual*{84}{6}   só a conta, em preto
+% Dividendo: 0 a 9999. Divisor: 1 a 999.
+\definecolor{corM}{HTML}{C0392B}
+\definecolor{corC}{HTML}{0095DA}
+\definecolor{corD}{HTML}{7AB929}
+\definecolor{corU}{HTML}{E0A800}
+
+\providecommand{\algDig}[2]{\fpeval{trunc((#1)/10^(#2)) - 10*trunc((#1)/10^((#2)+1))}}
+\newcommand{\algDNum}[1]{\fpeval{#1>999 ? 4 : (#1>99 ? 3 : (#1>9 ? 2 : 1))}}
+\newcommand{\algDCor}[1]{\ifcase#1 corU\or corD\or corC\else corM\fi}
+\newcommand{\algDLetra}[1]{\ifcase#1 U\or D\or C\else M\fi}
+
+% Escreve #1 com #2 algarismos, terminando na coluna #3, na linha #4
+\newcommand{\algDEscreve}[4]{%
+  \foreach \j in {1,...,#2} {
+    \node at (\fpeval{#3+1-\j},#4) {\algDig{#1}{\j-1}};
+  }%
+}
+
+\NewDocumentCommand{\algDivUsual}{s m m}{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\N{\algDNum{#2}}%
+  \edef\Nd{\algDNum{#3}}%
+  % Coluna em que começa a divisão
+  \xdef\s{\fpeval{\N-1}}%
+  \gdef\achou{0}%
+  \foreach \i in {1,...,\N} {
+    \ifnum\achou=0
+      \ifnum\fpeval{trunc(#2/10^(\N-\i)) >= #3 ? 1 : 0}=1
+        \xdef\s{\fpeval{\i-1}}\gdef\achou{1}
+      \fi
+    \fi
+  }
+  \edef\Nq{\fpeval{\N-\s}}% algarismos do quociente
+  % O quociente tem as mesmas ordens do dividendo (com zeros à esquerda)
+  \def\Ncol{\N}\edef\desl{\s}%
+  \ifnum\s>0
+    \foreach \z in {1,...,\s} {
+      \node at (\fpeval{\N+\z-1},-1.1) {0};
+    }
+  \fi
+  % Dividendo e divisor
+  \foreach \i in {1,...,\N} {
+    \node at (\i-1,0) {\algDig{#2}{\N-\i}};
+  }
+  \foreach \i in {1,...,\Nd} {
+    \node at (\fpeval{\N+\i-1},0) {\algDig{#3}{\Nd-\i}};
+  }
+  % Passos da divisão
+  \xdef\atual{\fpeval{trunc(#2/10^(\N-1-\s))}}%
+  \gdef\linha{0}%
+  \foreach \i in {\s,...,\fpeval{\N-1}} {
+    \ifnum\i>\s
+      \edef\b{\algDig{#2}{\N-1-\i}}
+      \node at (\i,\linha) {\b}; % "abaixa" o próximo algarismo
+      \xdef\atual{\fpeval{10*\atual+\b}}
+    \fi
+    \edef\q{\fpeval{trunc(\atual/#3)}}
+    \node at (\fpeval{\N+\i-\s+\desl},-1.1) {\q};
+    \ifnum\fpeval{(\q>0 || \i==\s) ? 1 : 0}=1
+      \edef\prod{\fpeval{\q*#3}}
+      \edef\w{\algDNum{\prod}}
+      \edef\ys{\fpeval{\linha-1.1}}
+      \ifalgTrocas \algEmprestimo{\atual}{\prod}{\i}{\linha} \fi
+      \algDEscreve{\prod}{\w}{\i}{\ys}
+      \node at (\fpeval{\i-\w},\ys) {$-$};
+      \draw[thick] (\fpeval{\i-\w-0.35},\fpeval{\ys-0.5}) -- (\fpeval{\i+0.35},\fpeval{\ys-0.5});
+      \xdef\atual{\fpeval{\atual-\prod}}
+      \xdef\linha{\fpeval{\linha-(\ifalgTrocas 2.5\else 2.1\fi)}}
+      \algDEscreve{\atual}{\w}{\i}{\linha}
+      \xdef\larg{\w}
+    \fi
+  }
+  % Traços da chave
+  \edef\xv{\fpeval{\N-0.5}}%
+  \draw[thick] (\xv,0.45) -- (\xv,\fpeval{\linha-0.45});
+  \draw[thick] (\xv,-0.55) -- (\fpeval{\N+max(\Nd,\Ncol)-0.5},-0.55);
+  \IfBooleanF{#1}{
+    % Ordens do dividendo e do quociente
+    \foreach \i in {1,...,\N} {
+      \edef\k{\fpeval{\N-\i}}
+      \node[text=\algDCor{\k}] at (\i-1,\ifalgTrocas 1.3\else 1\fi) {\bfseries \algDLetra{\k}};
+    }
+    \foreach \i in {1,...,\N} {
+      \edef\k{\fpeval{\N-\i}}
+      \node[text=\algDCor{\k}] at (\fpeval{\N+\i-1},-2.1) {\bfseries \algDLetra{\k}};
+    }
+    % Setas e nomes
+    \draw[latex-, thick] (-0.45,0) -- (-1.9,0);
+    \node[anchor=base east] at (-2,-0.15) {dividendo};
+    \edef\xr{\fpeval{\N+\Nd-0.5}}
+    \draw[latex-, thick] (\xr,0) -- (\fpeval{\xr+1.4},0);
+    \node[anchor=base west] at (\fpeval{\xr+1.5},-0.15) {divisor};
+    \edef\xq{\fpeval{\N+\N-0.5}}
+    \draw[latex-, thick] (\xq,-1.1) -- (\fpeval{\xq+1.4},-1.1);
+    \node[anchor=base west] at (\fpeval{\xq+1.5},-1.25) {quociente};
+    \edef\xe{\fpeval{\N-1-\larg+0.5}}
+    \draw[latex-, thick] (\xe,\linha) -- (-1.9,\linha);
+    \node[anchor=base east] at (-2,\fpeval{\linha-0.15}) {resto};
+  }
+\end{tikzpicture}}
+
+% Divisão por estimativas. Importar AlgoritmosBase antes.
+% Uso: \algDivEstimativa{532}{14}{20,10,5,3}
+%      (o último argumento são as estimativas, na ordem desejada)
+\newcommand{\algDNumE}[1]{\fpeval{#1>999 ? 4 : (#1>99 ? 3 : (#1>9 ? 2 : 1))}}
+% Escreve #1 com #2 algarismos, terminando na coluna #3, na linha #4
+\newcommand{\algEEscreve}[4]{%
+  \foreach \j in {1,...,#2} {
+    \node at (\fpeval{#3+1-\j},#4) {\algDig{#1}{\j-1}};
+  }%
+}
+
+\newcommand{\algDivEstimativa}[3]{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\N{\algDNumE{#1}}%
+  \edef\u{\fpeval{\N-1}}% coluna das unidades do dividendo
+  % coluna das unidades à direita da chave
+  \edef\ud{\fpeval{\N + max(\algDNumE{#2}, \algDNumE{#1}-1)}}%
+  \algEEscreve{#1}{\N}{\u}{0}
+  \algEEscreve{#2}{\algDNumE{#2}}{\ud}{0}
+  \xdef\resto{#1}\gdef\linha{0}\gdef\soma{0}%
+  \foreach \e in {#3} {
+    \edef\prod{\fpeval{\e*#2}}
+    \ifnum\prod>\resto
+      \node[red, anchor=west] at (\fpeval{\ud+1},\linha) {estimativa \e\ grande demais};
+    \else
+      \edef\ys{\fpeval{\linha-1.1}}
+      \edef\w{\algDNumE{\prod}}
+      \ifalgTrocas \algEmprestimo{\resto}{\prod}{\u}{\linha} \fi
+      \algEEscreve{\prod}{\w}{\u}{\ys}
+      \algEEscreve{\e}{\algDNumE{\e}}{\ud}{\ys}
+      \node at (\fpeval{\u-\w},\ys) {$-$};
+      \draw[thick] (-1.4,\fpeval{\ys-0.5}) -- (\fpeval{\N-0.5},\fpeval{\ys-0.5});
+      \xdef\resto{\fpeval{\resto-\prod}}
+      \xdef\soma{\fpeval{\soma+\e}}
+      \xdef\linha{\fpeval{\linha-2.4}}
+      \algEEscreve{\resto}{\fpeval{max(\w,\algDNumE{\resto})}}{\u}{\linha}
+      \xdef\ult{\ys}
+      \xdef\ultE{\e}
+    \fi
+  }
+  % Soma das estimativas
+  \node at (\fpeval{\ud-\algDNumE{\soma}},\ult) {$+$};
+  \draw[thick] (\fpeval{\N-0.5},\fpeval{\ult-0.5}) -- (\fpeval{\ud+0.5},\fpeval{\ult-0.5});
+  \algEEscreve{\soma}{\algDNumE{\soma}}{\ud}{\fpeval{\ult-1.1}}
+  % Chave
+  \draw[thick] (\fpeval{\N-0.5},0.5) -- (\fpeval{\N-0.5},\fpeval{\linha-0.5});
+  \draw[thick] (\fpeval{\N-0.5},-0.55) -- (\fpeval{\ud+0.5},-0.55);
+\end{tikzpicture}}

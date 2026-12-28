@@ -1,0 +1,271 @@
+\definecolor{contorno}{RGB}{48,42,38}
+\definecolor{macaVermelha}{RGB}{204,58,52}
+\definecolor{macaEscura}{RGB}{158,36,40}
+\definecolor{macaBrilho}{RGB}{245,160,140}
+\definecolor{cauleMarrom}{RGB}{126,76,42}
+\definecolor{folhaVerde}{RGB}{92,152,72}
+\definecolor{folhaClara}{RGB}{152,198,118}
+\definecolor{madeiraCadeira}{RGB}{178,118,64}
+\definecolor{madeiraClara}{RGB}{212,160,104}
+\definecolor{madeiraEscura}{RGB}{122,76,40}
+\definecolor{pele}{RGB}{240,192,156}
+\definecolor{peleSombra}{RGB}{214,158,124}
+\definecolor{manga}{RGB}{66,108,150}
+
+% 1. Maçã
+\newcommand{\figMaca}[1][1]{%
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+  \fill[black!12] (0,-0.96) ellipse (0.62 and 0.10);
+  \def\corpo{(0,0.52) .. controls (0.48,0.88) and (1.02,0.56) .. (0.94,-0.06)
+    .. controls (0.86,-0.66) and (0.40,-1.02) .. (0,-0.84)
+    .. controls (-0.40,-1.02) and (-0.86,-0.66) .. (-0.94,-0.06)
+    .. controls (-1.02,0.56) and (-0.48,0.88) .. cycle}
+  \begin{scope}
+    \clip \corpo;
+    \fill[macaEscura] (-1.1,-1.1) rectangle (1.1,1);
+    \fill[macaVermelha] (-0.14,0.08) ellipse (0.95 and 0.90);
+    \fill[macaBrilho, opacity=0.8, rotate around={35:(-0.55,0.22)}]
+      (-0.55,0.22) ellipse (0.13 and 0.27);
+    \fill[macaBrilho, opacity=0.8] (-0.60,-0.18) circle (0.055);
+  \end{scope}
+  \draw[line width=1.5pt, contorno] \corpo;
+  \draw[line width=0.9pt, contorno] (-0.2,0.56) .. controls (-0.05,0.46) and (0.1,0.46) .. (0.22,0.57);
+  \draw[line width=4.6pt, contorno] (0.01,0.50) .. controls (0.02,0.76) and (0.10,0.94) .. (0.26,1.06);
+  \draw[line width=2.4pt, cauleMarrom] (0.01,0.50) .. controls (0.02,0.76) and (0.10,0.94) .. (0.26,1.06);
+  \draw[line width=1.2pt, draw=contorno, fill=folhaVerde]
+    (0.08,0.74) .. controls (0.30,1.14) and (0.72,1.12) .. (1.02,0.90)
+    .. controls (0.74,0.56) and (0.34,0.56) .. cycle;
+  \draw[line width=0.8pt, folhaClara] (0.14,0.75) .. controls (0.42,0.86) and (0.66,0.90) .. (0.88,0.90);
+\end{tikzpicture}}
+ 
+% 2. Folha
+\newcommand{\figFolha}[1][1]{%
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+  \def\limbo{(-0.60,-0.40) .. controls (-0.95,0.35) and (-0.10,1.00) .. (1.10,0.90)
+    .. controls (1.00,-0.20) and (0.25,-0.90) .. cycle}
+  \draw[line width=4.4pt, contorno] (-1.05,-0.88) .. controls (-0.85,-0.62) .. (-0.56,-0.37);
+  \draw[line width=2.2pt, folhaVerde] (-1.05,-0.88) .. controls (-0.85,-0.62) .. (-0.56,-0.37);
+  \begin{scope}
+    \clip \limbo;
+    \fill[folhaVerde] (-1.2,-1.1) rectangle (1.2,1.1);
+    \fill[folhaClara] (-0.60,-0.40) .. controls (-0.05,0.14) and (0.45,0.42) .. (1.10,0.90)
+      -- (-1.2,1.1) -- cycle;
+  \end{scope}
+  \draw[line width=1.5pt, contorno] \limbo;
+  \draw[line width=1.2pt, contorno] (-0.60,-0.40) .. controls (-0.05,0.14) and (0.45,0.42) .. (0.95,0.79);
+  \foreach \a/\b/\c/\d/\e/\f in {
+      -0.30/-0.12/-0.34/0.12/-0.36/0.34, 0.08/0.18/0.08/0.40/0.12/0.62, 0.48/0.46/0.52/0.60/0.60/0.72,
+      -0.20/-0.04/0.06/-0.08/0.28/-0.20, 0.18/0.25/0.44/0.20/0.62/0.08, 0.55/0.51/0.72/0.48/0.86/0.42}
+    \draw[line width=0.8pt, contorno!80] (\a,\b) .. controls (\c,\d) .. (\e,\f);
+\end{tikzpicture}}
+ 
+% 3. Cadeira (vista em três quartos)
+\newcommand{\figCadeira}[1][1]{%
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round,
+    peca/.style={line width=1.2pt, draw=contorno, fill=##1}]
+  \fill[black!12] (0.08,-0.95) ellipse (0.85 and 0.17);
+  % pernas traseiras, que formam o encosto
+  \foreach \x in {-0.26,0.60}
+    \draw[peca=madeiraEscura, rounded corners=1.5pt] (\x,-0.78) rectangle (\x+0.14,1.14);
+  % travessas do encosto
+  \draw[peca=madeiraCadeira, rounded corners=1.5pt] (-0.12,0.84) rectangle (0.60,1.06);
+  \draw[peca=madeiraCadeira] (-0.12,0.52) rectangle (0.60,0.66);
+  % travessas entre as pernas
+  \draw[peca=madeiraEscura] (-0.52,-0.77) -- (-0.14,-0.49) -- (-0.14,-0.40) -- (-0.52,-0.68) -- cycle;
+  \draw[peca=madeiraEscura] (0.34,-0.77) -- (0.72,-0.49) -- (0.72,-0.40) -- (0.34,-0.68) -- cycle;
+  % assento: tampo, frente e lateral
+  \draw[peca=madeiraClara] (-0.66,-0.08) -- (0.36,-0.08) -- (0.76,0.22) -- (-0.26,0.22) -- cycle;
+  \draw[peca=madeiraCadeira] (-0.66,-0.08) rectangle (0.36,-0.22);
+  \draw[peca=madeiraEscura] (0.36,-0.08) -- (0.76,0.22) -- (0.76,0.08) -- (0.36,-0.22) -- cycle;
+  % pernas dianteiras
+  \foreach \x in {-0.66,0.22}
+    \draw[peca=madeiraCadeira, rounded corners=1.5pt] (\x,-0.22) rectangle (\x+0.14,-1.04);
+\end{tikzpicture}}
+ 
+% 4. Mão com o indicador levantado
+\newcommand{\figMaoIndicador}[1][1]{%
+\begin{tikzpicture}[scale=#1, line cap=round, line join=round]
+  % silhueta única: indicador e nós dos dedos dobrados
+  \draw[line width=1.4pt, draw=contorno, fill=pele]
+    (-0.34,-0.88)
+    .. controls (-0.38,-0.70) and (-0.54,-0.52) .. (-0.53,-0.28)
+    .. controls (-0.52,-0.04) and (-0.40,0.00) .. (-0.40,0.18)
+    -- (-0.38,0.94)
+    .. controls (-0.37,1.20) and (-0.05,1.20) .. (-0.04,0.94)
+    -- (-0.02,0.22)
+    .. controls (0.02,0.38) and (0.25,0.38) .. (0.28,0.18)
+    .. controls (0.34,0.31) and (0.51,0.27) .. (0.52,0.08)
+    .. controls (0.62,0.16) and (0.73,0.04) .. (0.70,-0.14)
+    .. controls (0.70,-0.46) and (0.48,-0.58) .. (0.38,-0.88)
+    -- cycle;
+  % dedos dobrados
+  \draw[line width=1pt, contorno] (0.28,0.18) -- (0.26,-0.14);
+  \draw[line width=1pt, contorno] (0.52,0.08) -- (0.49,-0.18);
+  \draw[line width=1pt, contorno] (-0.02,0.22) -- (-0.02,-0.06);
+  % polegar cruzando a frente
+  \fill[pele] (-0.50,-0.42) .. controls (-0.30,-0.04) and (0.10,0.02) .. (0.38,-0.12)
+    .. controls (0.56,-0.22) and (0.46,-0.44) .. (0.28,-0.39)
+    .. controls (0.08,-0.34) and (-0.10,-0.46) .. (-0.14,-0.66) -- (-0.40,-0.62) -- cycle;
+  \draw[line width=1.2pt, contorno] (-0.46,-0.36)
+    .. controls (-0.26,-0.03) and (0.12,0.01) .. (0.38,-0.12)
+    .. controls (0.56,-0.22) and (0.46,-0.44) .. (0.28,-0.39)
+    .. controls (0.08,-0.34) and (-0.10,-0.46) .. (-0.14,-0.68);
+  % dobras do indicador e da palma
+  \draw[line width=0.8pt, peleSombra] (-0.30,0.66) -- (-0.13,0.66);
+  \draw[line width=0.8pt, peleSombra] (-0.31,0.26) -- (-0.11,0.26);
+  \draw[line width=0.8pt, peleSombra] (0.06,-0.56) .. controls (0.20,-0.50) .. (0.44,-0.46);
+  % manga
+  \draw[line width=1.4pt, draw=contorno, fill=manga, rounded corners=2pt]
+    (-0.44,-0.86) rectangle (0.48,-1.14);
+\end{tikzpicture}}
+
+\definecolor{ponto}{RGB}{85,130,205}
+\definecolor{grupoDez}{RGB}{100,180,70}
+\definecolor{grupoCem}{RGB}{200,90,40}
+\newcommand{\bolinha}[2]{\fill[ponto] (#1,#2) circle (0.16);}
+% 15 = 1 dezena e 5 unidades
+\newcommand{\figDezena}{%
+\begin{tikzpicture}[scale=0.5]
+  \foreach \x in {0,...,4} \foreach \y in {0,1} {\bolinha{\x}{\y}}
+  \foreach \x/\y in {5.2/1, 6.2/1, 7.2/1, 5.2/0, 6.2/0} {\bolinha{\x}{\y}}
+  \draw[grupoDez, line width=1.2pt] (-0.45,-0.45) rectangle (4.45,1.45);
+  \node at (2,-1.2) {\small 1 dezena};
+  \node at (6.2,-1.2) {\small 5 unidades};
+\end{tikzpicture}}
+% 124 = 1 centena, 2 dezenas e 4 unidades
+\newcommand{\figCentena}{%
+\begin{tikzpicture}[scale=0.3]
+  % centena: 10 dezenas
+  \foreach \x in {0,...,9} {
+    \foreach \y in {0,...,9} {\bolinha{\x}{\y}}
+    \draw[grupoDez] (\x-0.34,-0.34) rectangle (\x+0.34,9.34);
+  }
+  \draw[grupoCem, line width=1.4pt] (-0.6,-0.6) rectangle (9.6,9.6);
+  % duas dezenas
+  \foreach \x in {11,12.2} {
+    \foreach \y in {0,...,9} {\bolinha{\x}{\y}}
+    \draw[grupoDez, line width=1pt] (\x-0.4,-0.4) rectangle (\x+0.4,9.4);
+  }
+  % quatro unidades
+  \foreach \y in {0,...,3} {\bolinha{14.6}{\y}}
+  \node at (4.5,-1.5) {\small 1 centena};
+  \node at (11.6,-1.5) {\small 2 dezenas};
+  \node[right] at (15.1,1.5) {\small 4 unidades};
+\end{tikzpicture}}
+
+% Macro reutilizável:
+% #1 = dezena, #2 = unidade, #3 = texto unidade, #4 = texto dezena
+\newcommand{\valorPosicionalDois}[4]{%
+  \begin{tikzpicture}[
+    baseline=(d1.base),
+    font=\sffamily,
+    seta/.style={
+      -{Stealth[length=4.2pt,width=3pt]},
+      draw=black,
+      line width=0.9pt,
+      line cap=round,
+      line join=round
+    }
+  ]
+    \node[inner sep=0pt, text=black] (d1) at (0,0) {#1};
+    \node[inner sep=0pt, text=black] (d2) at (0.55,0) {#2};
+
+    % Patamares verticais abaixo dos algarismos
+    \coordinate (c2) at ([yshift=-0.68cm]d2.south);
+    \coordinate (c1) at ([yshift=-1.15cm]d1.south);
+
+    % Coluna comum mais curta para os textos
+    \coordinate (txtX) at ([xshift=0.72cm]d2.east);
+
+    % Unidade
+    \draw[seta] (c2 -| txtX) -- (c2) -- (d2.south);
+    \node[anchor=west, inner sep=0pt, font=\small, text=black]
+      at ([xshift=0.10cm]c2 -| txtX) {#3};
+
+    % Dezena
+    \draw[seta] (c1 -| txtX) -- (c1) -- (d1.south);
+    \node[anchor=west, inner sep=0pt, font=\small, text=black]
+      at ([xshift=0.10cm]c1 -| txtX) {#4};
+  \end{tikzpicture}%
+}
+
+% Cada comando aceita uma escala opcional: \egPeixe ou \egPeixe[2]
+\newcommand{\egSimbolo}[2]{\scalebox{#1}{\begin{tikzpicture}[line cap=round, line join=round, line width=0.9pt]#2\end{tikzpicture}}}
+% coordenadas em "pixels" do desenho de referência (y para baixo)
+\tikzset{traco/.style={x=0.0019cm, y=-0.0019cm}}
+ 
+\newcommand{\egBastao}[1][1]{\egSimbolo{#1}{\draw[line width=2.2pt] (0,0) -- (0,0.66);}}
+ 
+\newcommand{\egCalcanhar}[1][1]{\egSimbolo{#1}{
+  \draw (0,0) -- (0,0.36) .. controls (0,0.76) and (0.56,0.76) .. (0.56,0.36) -- (0.56,0);}}
+ 
+\newcommand{\egCorda}[1][1]{\egSimbolo{#1}{
+  \draw (0.68,0) -- (0.32,0.35) .. controls (0.12,0.60) and (0.38,0.74) .. (0.53,0.68)
+    .. controls (0.72,0.58) and (0.62,0.38) .. (0.47,0.44);}}
+ 
+\newcommand{\egLotus}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  \draw (122,512) .. controls (128,440) and (175,388) .. (267,388)
+    .. controls (355,388) and (402,440) .. (410,512) -- cycle;
+  \draw (267,388) -- (267,200);
+  \draw (327,68) .. controls (270,80) and (225,100) .. (225,142)
+    .. controls (225,185) and (270,205) .. (327,215)
+    .. controls (265,175) and (260,115) .. (327,68) -- cycle;
+\end{scope}}}
+ 
+\newcommand{\egDedo}[1][1]{\egSimbolo{#1}{
+  \draw (0.10,0) -- (0.10,0.54) .. controls (0.08,0.64) and (-0.04,0.62) .. (0,0.70)
+    .. controls (0.08,0.78) and (0.26,0.68) .. (0.26,0.54) -- (0.26,0) -- cycle;}}
+ 
+\newcommand{\egPeixe}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  \draw (685,105) .. controls (660,108) and (660,82) .. (700,76)
+    .. controls (790,62) and (920,125) .. (975,195)
+    .. controls (1010,245) and (1030,285) .. (1145,348)
+    .. controls (1090,365) and (1020,380) .. (975,372)
+    .. controls (940,365) and (915,335) .. (880,332)
+    .. controls (850,330) and (825,340) .. (790,328)
+    .. controls (715,300) and (695,200) .. (695,100);
+\end{scope}}}
+ 
+\newcommand{\egPessoa}[1][1]{\egSimbolo{#1}{\begin{scope}[traco]
+  % braços erguidos e ombros
+  \draw (1280,140) .. controls (1300,160) and (1292,230) .. (1298,278) -- (1358,278);
+  \draw (1520,140) .. controls (1492,160) and (1505,230) .. (1496,278) -- (1442,278);
+  % enfeite e cabeça
+  \draw (1430,160) -- (1402,160) -- (1402,230) -- (1408,278);
+  \draw (1400,252) ellipse [x radius=42, y radius=33];
+  % tronco
+  \draw (1355,285) .. controls (1390,335) and (1392,385) .. (1368,420);
+  \draw (1462,285) .. controls (1420,340) and (1420,400) .. (1456,430)
+    .. controls (1475,455) and (1490,465) .. (1505,473);
+  % pernas
+  \draw (1368,420) -- (1280,343) -- (1256,460) -- (1440,412);
+  \draw (1256,460) .. controls (1215,465) and (1228,492) .. (1270,462)
+    .. controls (1330,500) and (1430,510) .. (1456,430);
+\end{scope}}}
+ 
+\newcommand{\tabelaEgipcia}{%
+\begin{tikzpicture}[line cap=round, line join=round]
+  % fundo do cabeçalho e moldura
+  \begin{scope}
+    \clip[rounded corners=6pt] (0,0) rectangle (15.3,2.45);
+    \fill[fundoCelula] (0,0) rectangle (15.3,1.55);
+    \fill[laranjafraco] (0,1.55) rectangle (15.3,2.45);
+  \end{scope}
+  \foreach \x in {2.2,4.36,6.56,8.74,11.04,13.26} {
+    \draw[laranjafraco, line width=0.6pt] (\x,0) -- (\x,1.55);
+    \draw[white, line width=0.8pt] (\x,1.55) -- (\x,2.45);
+  }
+  \draw[laranjafraco, line width=0.6pt] (0,0.56) -- (15.3,0.56);
+  \draw[laranjafraco, line width=1pt, rounded corners=6pt] (0,0) rectangle (15.3,2.45);
+  % textos
+  \foreach \x/\nome/\valor in {1.1/Bastão/1, 3.28/Calcanhar/10, 5.46/Corda enrolada/100,
+      7.65/Flor de lótus/1\,000, 9.89/Dedo indicador/10\,000,
+      12.15/Peixe ou ave/100\,000, 14.28/Pessoa/1\,000\,000} {
+    \node[font=\bfseries\footnotesize, text width=1.8cm, align=center] at (\x,2.0) {\nome};
+    \node[font=\small] at (\x,0.28) {\valor};
+  }
+  % símbolos
+  \foreach \x/\simb in {1.1/\egBastao, 3.28/\egCalcanhar, 5.46/\egCorda, 7.65/\egLotus,
+      9.89/\egDedo, 12.15/\egPeixe, 14.28/\egPessoa}
+    \node[inner sep=0pt] at (\x,1.055) {\simb};
+\end{tikzpicture}}

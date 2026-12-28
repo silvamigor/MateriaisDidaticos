@@ -4,13 +4,132 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\input{ON-Potenciacao_Macros}
+
 \section{Potenciação}
 \label{potenciacao}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Definição e exemplos}
     \only<1>{
+        \centering
+        \crescimentoBac
+    }
+    \only<2>{
+        \textbf{Observações}.
+        \bigskip
         
+        \textbullet\ Cada multiplicação que aparece nessa situação tem fatores iguais
+        \medskip
+        
+        \textbullet\ Multiplicações desse tipo caracterizam a operação \textbf{potenciação}
+    }
+    \only<3>{
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.46\textwidth}
+                \centering
+                \textbullet\ Multiplicação \par\bigskip
+                \(3 + 3 + 3 + 3 = 4 \cdot 3 = 12\)
+            \end{column}
+            \begin{column}{0.52\textwidth}
+                \centering
+                \textbullet\ Potenciação \par\bigskip
+                \(3 \cdot 3 \cdot 3 \cdot 3 = 3^4 = 81\)
+            \end{column}
+        \end{columns}
+    }
+    \only<4>{
+        \relax
+        {\centering
+        \PotenNomenclatura
+        \par}
+        \bigskip
+        
+        Quatro elevado à quinta potência
+    }
+    \only<5>{
+        \textbf{Exemplos}.
+        \bigskip
+        
+        (a) \(7^4 = 7 \cdot 7 \cdot 7 \cdot 7 = \n{2401}\)
+        \bigskip
+        
+        (b) \(10^5 = 10 \cdot 10 \cdot 10 \cdot 10 \cdot 10 = \n{100000}\)
+        \bigskip
+        
+        (c) \(9^2 = 9 \cdot 9 = 81\)
+    }
+\end{frame}
+%---------------------------------------
+
+
+
+%---------------------------------------
+\begin{frame}[t]{Expoente \(1\) e expoente \(0\)}
+    \only<1->{
+        \relax
+        {\centering
+        \tabelaPotUmZero
+        \par}
+        \bigskip
+        
+    }
+    \only<7-8>{
+        \textbullet\ Todo número elevado ao expoente 1 é igual a ele próprio
+        \bigskip
+        
+        \textbullet\ Todo número, diferente de 0, elevado ao expoente 0 é igual a 1
+        \bigskip
+        
+    }
+    \only<8>{
+        \centering
+        \(0^{0}\) \textbf{não está definido}
+    }
+\end{frame}
+%---------------------------------------
+
+\definecolor{zeroDestaque}{RGB}{204, 46, 56}
+\definecolor{textoPotDez}{RGB}{65, 65, 68}
+\newcommand{\z}{\textcolor{zeroDestaque}{\mathbf{0}}}
+
+%---------------------------------------
+\begin{frame}{Potência de \(10\)}
+    \only<1>{
+        \[
+            \parbox{0.92\linewidth}{%
+              \sffamily\color{textoPotDez}\setlength{\jot}{6pt}%
+              $\begin{aligned}
+                10^0 &= 1 \\
+                10^1 &= 1\z \\
+                10^2 &= 1\z \times 1\z = 1\z\z \\
+                10^3 &= 1\z \times 1\z \times 1\z = 1\z\z\z \\
+                10^4 &= 1\z \times 1\z \times 1\z \times 1\z = 1\z\,\z\z\z \\
+                10^5 &= 1\z \times 1\z \times 1\z \times 1\z \times 1\z = 1\z\z\,\z\z\z
+              \end{aligned}$%
+            }%
+        \]
+    }
+    \only<2-4>{
+        \textbf{Exemplo}. 
+        \bigskip
+        
+        \centering
+        \(\begin{aligned}
+            \n{2348} &= \n{2000} + 300 + 40 + 8 \\[5pt]
+            \visible<3-4>{&= 2 \cdot \n{1000} + 3 \cdot 100 + 4 \cdot 10 + 8 \cdot 1} \\[5pt]
+            \visible<4>{&= 2 \cdot 10^3 + 3 \cdot 10^2 + 4 \cdot 10^1 + 8 \cdot 10^0}
+        \end{aligned}
+        \)
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------

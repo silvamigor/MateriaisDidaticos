@@ -4,13 +4,152 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\input{ON-Subtracao_Macros}
+
 \section{Subtração}
 \label{subtracao}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
-    \only<1>{
+\begin{frame}[t]{Ideias associadas}
+    \vspace*{1.5cm} % Ajuste esse valor para a altura desejada
+
+    \only<1>{%
+        \textbullet\ Tirar uma quantidade de outra
+        \bigskip
         
+        \textbf{Exemplo}. Maurício tem 227 reais e vai comprar uma calça como esta, que custa 85 reais. Com quantos reais ele vai ficar?
+    }
+    \only<2>{%
+        \textbullet\ Completar quantidades
+        \bigskip
+        
+        \textbf{Exemplo}. Júlia tem 359 reais. Quanto falta para ela poder comprar um monitor que custa 900 reais?
+    }
+    \only<3>{%
+        \textbullet\ Comparar quantidades
+        \bigskip
+        
+        \textbf{Exemplo}. Em um jogo, Felipe tem \(\n{1278}\) pontos e Angélica tem \(\n{1895}\) pontos. Quantos pontos Angélica fez a mais do que Felipe?
+    }
+    \only<4>{%
+        \textbullet\ Separar quantidades
+        \bigskip
+        
+        \textbf{Exemplo}. A professora Juliana tem um pacote com 250 folhas de papel e vai separar 72 folhas para usar em uma aula. Quantas folhas vão sobrar?
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Algoritmos da subtração}
+    \only<1>{
+        \relax
+        {\centering \(\mathbf{900 - 359}\)\par}
+        \bigskip
+        
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.46\textwidth}
+                \centering
+                \textbf{Decomposição}\par\medskip
+                \algSubDecomposicao{900}{359}
+            \end{column}
+            \begin{column}{0.52\textwidth}
+                \centering
+                \textbf{Algoritmo usual}\par\medskip
+                \algSubUsual{900}{359}
+            \end{column}
+        \end{columns}
+    }
+    \only<2-3>{
+        \textbf{Exercício}. Lucas tinha R\$\(\n{385,00}\) depositados na conta bancária. Ele retirou R\$\(\n{145,00}\) e, dessa quantia, separou R\$\(\n{87,00}\) para o pagamento de uma prestação em uma loja de roupas. 
+        \bigskip
+        
+        (a) Quanto restou na conta bancária de Lucas?
+        \vspace{5pt}
+        
+        \visible<3>{\relax{\centering R\$\(\n{240,00}\) (\(385 - 145 = 240\))\par}}
+        \medskip
+        
+        (b) Quanto ainda ficou com Lucas após o pagamento? 
+        \vspace{5pt}
+        
+        \visible<3>{\relax{\centering R\$\(\n{58,00}\) (\(145 - 87 = 58\))\par}}
+    }
+    \only<4-5>{%
+        \textbf{Exercício.} Calcule mentalmente
+        \bigskip
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.50\textwidth}
+                (a) \(700 - 201 \only<5>{= 499}\) \\[12pt]
+                (b) \(857 - 57 \only<5>{= 800}\)
+            \end{column}
+            \begin{column}{0.50\textwidth}
+                (c) \(235 - 99 \only<5>{= 136}\) \\[12pt]
+                (d) \(305 - 9 \only<5>{= 296}\)
+            \end{column}
+        \end{columns}%
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Adição e subtração -- operações inversas}
+    \only<1>{
+        Efetue
+        
+        \[
+            200 + 150 \qquad \text{ e } \qquad 350 - 150
+        \]
+    }
+    \only<2-4>{
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.49\textwidth}
+                \centering
+                \algSomaUsual*{200}{150}
+            \end{column}
+            \begin{column}{0.49\textwidth}
+                \centering
+                \algSubUsual*{350}{150}
+            \end{column}
+        \end{columns}
+        
+    }
+    \visible<3-4>{
+        \relax
+        {\centering
+        \begin{tikzpicture}[
+            >=latex, % estilo da seta (ou use Stealth com \usetikzlibrary{arrows.meta})
+            thick,
+            caixa/.style={draw, minimum width=1.1cm, minimum height=0.6cm, align=center}
+        ]
+            % Caixas
+            \node[caixa] (a) at (0,0) {200};
+            \node[caixa] (b) at (3.5,0) {350};
+
+            % Seta superior (+150)
+            \draw[->] (a.north) -- ++(0,0.6) -| (b.north)
+                node[pos=0.25, fill=background-color, inner sep=3pt] {$+150$};
+
+            % Seta inferior (-150)
+            \draw[->] (b.south) -- ++(0,-0.6) -| (a.south)
+                node[pos=0.25, fill=background-color, inner sep=3pt] {$-150$};
+        \end{tikzpicture}
+        \par}
+    }
+    \visible<4>{
+        \bigskip
+        
+        \centering
+        \textbf{Operações inversas}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------

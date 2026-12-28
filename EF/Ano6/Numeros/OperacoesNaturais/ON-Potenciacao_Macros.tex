@@ -1,0 +1,148 @@
+% No preâmbulo (após \usepackage{tikz})
+\definecolor{placaBorda}{RGB}{168,224,224}
+\definecolor{placaFundo}{RGB}{216,240,247}
+\definecolor{bacteriaCor}{RGB}{242,135,58}
+
+% \bacteria{x}{y}{angulo}
+\newcommand{\bacteria}[3]{%
+    \begin{scope}[shift={(#1,#2)}, rotate=#3]
+        \draw[bacteriaCor, line width=5.5pt, line cap=round] (-0.14,0) -- (0.14,0);
+    \end{scope}%
+}
+
+\newcommand{\crescimentoBac}{%
+    \begin{tikzpicture}[font=\sffamily]
+    \def\raio{1.22}
+    \def\espaco{3.5}
+
+    % 1.ª medição: 2
+    \begin{scope}[shift={(0,0)}]
+        \node[above, font=\sffamily\bfseries\normalsize] at (0,\raio+0.25) {\ordinalFem{1} medição};
+        \fill[placaFundo] (0,0) circle (\raio);
+        \draw[placaBorda, line width=3.5pt] (0,0) circle (\raio);
+        \draw[placaBorda!70, thin] (0,-\raio) -- (0,\raio);
+        \bacteria{-0.55}{0.68}{48}
+        \bacteria{0.48}{-0.68}{-18}
+        \node[below, font=\sffamily\normalsize] at (0,-\raio-0.25) {$2$};
+    \end{scope}
+
+    % 2.ª medição: 4
+    \begin{scope}[shift={(\espaco,0)}]
+        \node[above, font=\sffamily\bfseries\normalsize] at (0,\raio+0.25) {\ordinalFem{2} medição};
+        \fill[placaFundo] (0,0) circle (\raio);
+        \draw[placaBorda, line width=3.5pt] (0,0) circle (\raio);
+        \draw[placaBorda!70, thin] (0,-\raio) -- (0,\raio);
+        \bacteria{-0.62}{0.62}{-25}
+        \bacteria{0.18}{0.82}{15}
+        \bacteria{0.58}{-0.58}{75}
+        \bacteria{-0.18}{-0.72}{-12}
+        \node[below, font=\sffamily\normalsize] at (0,-\raio-0.25) {$2 \cdot 2 = 4$};
+    \end{scope}
+
+    % 3.ª medição: 8
+    \begin{scope}[shift={(2*\espaco,0)}]
+        \node[above, font=\sffamily\bfseries\normalsize] at (0,\raio+0.25) {\ordinalFem{3} medição};
+        \fill[placaFundo] (0,0) circle (\raio);
+        \draw[placaBorda, line width=3.5pt] (0,0) circle (\raio);
+        \draw[placaBorda!70, thin] (0,-\raio) -- (0,\raio);
+        \bacteria{-0.75}{0.52}{55}
+        \bacteria{-0.22}{0.82}{-32}
+        \bacteria{0.58}{0.76}{-18}
+        \bacteria{-0.35}{0.22}{22}
+        \bacteria{0.68}{-0.42}{-35}
+        \bacteria{0.18}{-0.68}{82}
+        \bacteria{-0.42}{-0.72}{-45}
+        \bacteria{-0.05}{-0.58}{90}
+        \node[below, font=\sffamily\normalsize] at (0,-\raio-0.25) {$\underbrace{2 \cdot 4}_{2 \cdot 2 \cdot 2} = 8$};
+    \end{scope}
+
+    % 4.ª medição: 16
+    \begin{scope}[shift={(3*\espaco,0)}]
+        \node[above, font=\sffamily\bfseries\normalsize] at (0,\raio+0.25) {\ordinalFem{4} medição};
+        \fill[placaFundo] (0,0) circle (\raio);
+        \draw[placaBorda, line width=3.5pt] (0,0) circle (\raio);
+        \draw[placaBorda!70, thin] (0,-\raio) -- (0,\raio);
+        % Metade superior (8)
+        \bacteria{-0.78}{0.52}{50}
+        \bacteria{-0.32}{0.84}{35}
+        \bacteria{0.25}{0.92}{-15}
+        \bacteria{0.75}{0.72}{-12}
+        \bacteria{-0.42}{0.44}{-8}
+        \bacteria{0.35}{0.48}{-40}
+        \bacteria{-0.82}{0.14}{-32}
+        \bacteria{-0.25}{0.18}{24}
+        % Metade inferior (8)
+        \bacteria{-0.45}{-0.45}{65}
+        \bacteria{0.18}{-0.35}{-45}
+        \bacteria{0.78}{-0.25}{32}
+        \bacteria{-0.18}{-0.68}{80}
+        \bacteria{0.38}{-0.68}{55}
+        \bacteria{0.68}{-0.72}{-10}
+        \bacteria{-0.65}{-0.78}{-25}
+        \bacteria{0.12}{-0.88}{15}
+        \node[below, font=\sffamily\normalsize] at (0,-\raio-0.25) {$\underbrace{2 \cdot 8}_{2 \cdot 2 \cdot 2 \cdot 2} = 16$};
+    \end{scope}
+\end{tikzpicture}
+}
+
+\newcommand{\PotenNomenclatura}{%
+    \begin{tikzpicture}[
+    >=Stealth,
+    font=\sffamily,
+    setaPot/.style={
+        line width=1.15pt,
+        rounded corners=5pt,
+        ->
+    }
+]
+
+    % Destaque caixa englobando 4^5 (como na imagem)
+    \draw[black, line width=0.8pt] (0.02,-0.6) rectangle (0.96,0.7);
+
+    % Expressão principal
+    \node[anchor=west] (base) at (0.06,-0.04) {\Large $4$};
+    \node[anchor=south west] (exp) at (0.44,0.06) {\small $5$};
+    \node[anchor=west] (eq) at (0.96,-0.04) {\Large $= 1024$};
+    \coordinate (res) at (2.52,-0.04);
+
+    % Rótulos e setas
+    \node[left] (lblPot) at (-1.15,-0.04) {potência};
+    \draw[setaPot] (lblPot.east) -- (0.02,-0.04);
+
+    \node[below] (lblBase) at (-0.45,-1.05) {base};
+    \draw[setaPot] (lblBase.east) -| ([xshift=4pt]0.28,-0.28);
+
+    \node[right] (lblExp) at (1.55,1.15) {expoente};
+    \draw[setaPot] (lblExp.west) -| ([xshift=2pt,yshift=4pt]0.64,0.38);
+
+    \node[right] (lblRes) at (3.65,-0.88) {resultado};
+    \draw[setaPot] ([yshift=-8pt]res) |- (lblRes.west);
+\end{tikzpicture}
+}
+
+\newcommand{\tabelaPotUmZero}{%
+\begin{tikzpicture}[x=1.3cm, y=1cm,
+      cab/.style={fill=laranjafraco, font=\normalsize\bfseries,
+                  minimum width=1.15cm, minimum height=0.65cm, rounded corners=4pt},
+      val/.style={draw=laranjafraco, line width=1pt, fill=laranjafraco!10, font=\normalsize,
+                  minimum width=1.15cm, minimum height=0.7cm, rounded corners=4pt},
+      seta/.style={-latex, line width=1.3pt}
+    ]
+    % Cabeçalho e células vazias (sempre visíveis)
+    \foreach \i/\e in {0/4, 1/3, 2/2, 3/1, 4/0} {
+      \node[cab] at (\i,0.75) {$2^{\e}$};
+      \node[val] (c\i) at (\i,0) {};
+    }
+    % Valores
+    \foreach \i/\v/\s in {0/16/2, 1/8/3, 2/4/4, 3/2/5, 4/1/6} {
+      \onslide<\s->{\node[font=\normalsize] at (c\i) {$\v$};}
+    }
+    % Setas "dividido por 2"
+    \foreach \a/\b/\s in {0/1/3, 1/2/4, 2/3/5, 3/4/6} {
+      \onslide<\s->{
+        \draw[seta] (c\a.south) to[bend right=50]
+          node[midway, below, font=\small\bfseries] {$\div 2$} (c\b.south);
+      }
+    }
+  \end{tikzpicture}
+}

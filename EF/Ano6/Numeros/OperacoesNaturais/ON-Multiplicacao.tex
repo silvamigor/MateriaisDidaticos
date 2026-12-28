@@ -4,13 +4,130 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\input{ON-Multiplicacao_Macros}
+
 \section{Multiplicação}
 \label{multiplicacao}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
-    \only<1>{
+\begin{frame}[t]{Ideias associadas}
+    \only<1>{%
+        \textbullet\ Adicionar parcelas iguais
+        \bigskip
         
+        \textbf{Exemplo}. Um fone de ouvido é anunciado por \(3 \times \text{R\$} 26,00\). Qual é seu preço?
+    }
+    \only<2>{%
+        \textbullet\ Disposição ou representação retangular
+        \bigskip
+        
+        \textbf{Exemplo}. A imagem a seguir corresponde à vista de cima de uma sala de aula. Qual é a quantidade total de carteiras?
+        \medskip
+        
+        \relax
+        {\centering
+        \salaAula[0.5]{5}{8}
+        \par}
+    }
+    \only<3>{%
+        \textbullet\ Contar possibilidades
+        \bigskip
+        
+        \textbf{Exemplo}. Em uma lanchonete há 4 sabores de suco: laranja, abacaxi, melancia e açaí. Eles são servidos em copos de 3 tamanhos: pequeno, médio e grande. Quantas são as possibilidades de escolha ao pedir um suco?
+    }
+    \only<4>{%
+        \textbullet\ Proporcionalidade
+        \bigskip
+        
+        \textbf{Exemplo}. Na banca de frutas de André, 3 maçãs custam R\$ 7,00. Matheus vai precisar de 6 maçãs para fazer uma torta. Quanto ele vai gastar na compra das 6 maçãs?
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Algoritmos da multiplicação}
+    \only<1>{
+        \relax
+        {\centering \(\mathbf{26 \times 12}\)\par}
+        \bigskip
+        
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.46\textwidth}
+                \centering
+                \textbf{Decomposição}\par\medskip
+                \algMultDecomposicao{26}{12}
+            \end{column}
+            \begin{column}{0.52\textwidth}
+                \centering
+                \textbf{Algoritmo usual}\par\medskip
+                \algMultUsual{26}{12}
+            \end{column}
+        \end{columns}
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}[t]{Propriedades}
+    \only<1>{
+        \textbullet\ \textbf{Comutatividade}. Em uma multiplicação, podemos trocar a ordem dos fatores, pois o resultado não se altera
+        \medskip
+        
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.52\textwidth}
+                \centering
+                \algMultUsual*{12}{34}
+            \end{column}
+            \begin{column}{0.46\textwidth}
+                \centering
+                \algMultUsual*{34}{12}
+            \end{column}
+        \end{columns}
+    }
+    \only<2>{
+        \textbullet\ \textbf{Associatividade}. Em uma multiplicação de três ou mais fatores, podemos associar esses fatores de maneiras diferentes, pois o resultado não se altera
+        \bigskip
+        
+        \centering
+        \(\textcolor{red}{\mathbf{9}} \cdot \textcolor{red}{\mathbf{14}} \cdot 5 = \textcolor{red}{\mathbf{126}} \cdot 5 = 630\)
+        \medskip
+        
+        \(9 \cdot \textcolor{red}{\mathbf{14}} \cdot \textcolor{red}{\mathbf{5}} = 9 \cdot \textcolor{red}{\mathbf{70}} = 630\)
+    }
+    \only<3>{
+        \textbullet\ \textbf{Elemento neutro}. Em uma multiplicação de dois fatores em que um deles seja igual a 1, o resultado será igual ao outro fator
+        \bigskip
+        
+        \centering
+        \(78 \cdot 1 = 78\) \qquad \(1 \cdot 78 = 78\)
+    }
+    \only<4>{
+        \textbullet\ \textbf{Distributividade da multiplicação em relação à adição}. Multiplicar um número pela soma de outros é o mesmo que multiplicar esse número pelas parcelas da adição e, em seguida, adicionar os resultados
+        
+        \DistrMultSoma
+    }
+    \only<5-6>{%
+        \textbf{Exercício.} Calcule mentalmente
+        \bigskip
+        \begin{columns}[T,onlytextwidth]
+            \begin{column}{0.50\textwidth}
+                (a) \(5 \cdot 69 \only<6>{= 345}\) \\[12pt]
+                (b) \(105 \cdot 100 \only<6>{= \n{10500}}\)
+            \end{column}
+            \begin{column}{0.50\textwidth}
+                (c) \(15 \cdot 50 \cdot 0 \only<6>{= 0}\) \\[12pt]
+                (d) \(4 \cdot 89 \only<6>{= 356}\)
+            \end{column}
+        \end{columns}%
+    }
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------

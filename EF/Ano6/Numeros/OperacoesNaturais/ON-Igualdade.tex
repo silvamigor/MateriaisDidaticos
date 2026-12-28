@@ -4,13 +4,59 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\input{ON-Igualdade_Macros}
+
 \section{Igualdade}
 \label{igualdade}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
-    \only<1>{
-        
-    }
+\begin{frame}[t]{Adição e subtração}
+  \centering
+  \only<1>{\balancaASInicial}%
+  \only<2>{\balancaASFinal}
+
+  \begin{block}{}
+    % altura fixa: a faixa não muda de tamanho entre os cliques
+    \begin{minipage}[c][1.8cm][c]{\linewidth}
+    \centering\large
+    \only<1>{%
+      $\underbrace{\textcolor{balVermelho}{\blacksquare} + 3}_{\text{1.º membro}}
+       = \underbrace{5 + 2 + 1}_{\text{2.º membro}}$\par}
+    \only<2>{%
+      $\textcolor{balVermelho}{\blacksquare} + 3 \textcolor{balVermelho}{{} - 3}
+       = 8 \textcolor{balVermelho}{{} - 3}$\par\medskip
+      $\textcolor{balVermelho}{\blacksquare} = 5$\par}
+    \end{minipage}
+  \end{block}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}[t]{Multiplicação e divisão}
+  \centering
+  \only<1>{\balancaMDInicial}%
+  \only<2>{\balancaMDFinal}
+
+  \begin{block}{}
+    % altura fixa: a faixa não muda de tamanho entre os cliques
+    \begin{minipage}[c][1.8cm][c]{\linewidth}
+    \centering\large
+    \only<1>{%
+      $\textcolor{balCiano}{\blacksquare} + \textcolor{balCiano}{\blacksquare}
+       = 3 + 3 + 3 + 3$\par\medskip
+      $2 \cdot \textcolor{balCiano}{\blacksquare} = 12$\par}
+    \only<2>{%
+      $(2 \cdot \textcolor{balCiano}{\blacksquare}) \textcolor{balVermelho}{{} \div 2}
+       = 12 \textcolor{balVermelho}{{} \div 2}$\par\medskip
+      $\textcolor{balCiano}{\blacksquare} = 6$\par}
+    \end{minipage}
+  \end{block}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+  \centering
+  EXERCÍCIOS
 \end{frame}
 %---------------------------------------

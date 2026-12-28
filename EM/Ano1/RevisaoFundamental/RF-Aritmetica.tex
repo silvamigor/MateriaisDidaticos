@@ -4,13 +4,234 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\input{../../../EF/Ano6/Numeros/SistemasNumeracao/SN-Introducao_Macros}
+\input{../../../EF/Ano6/Numeros/SistemasNumeracao/SN-SistemaEgipcio_Macros}
+\input{../../../EF/Ano6/Numeros/SistemasNumeracao/SN-SistemaRomano_Macros}
+\input{../../../EF/Ano6/Numeros/SistemasNumeracao/SN-SistemaBabilonico_Macros}
+\input{../../../EF/Ano6/Numeros/SistemasNumeracao/SN-SistemaIndoArabico_Macros}
+
+
+\newcommand{\mapaHistorico}[4]{%
+  \centering
+  {\bfseries Sistema em uso desde #2}\par\smallskip
+  \includegraphics[width=\textwidth, height=0.68\textheight,
+                   keepaspectratio]{#1}\par
+  \smallskip
+  {\tiny Mapa: território em #3. Fontes: #4\par}}
+  
+\newcommand{\fontesMapa}{fronteiras históricas: A. Ourednik, \textit{historical-basemaps};
+  fronteiras atuais: Natural Earth. Projeção Equal Earth.}
+
+\newcommand{\centralExemplo}[2]{%
+  \centering\(\vcenter{\hbox{#1}} \quad\rightarrow\quad #2\)\par}
+
 \section{Aritmética}
 \label{aritmetica}
 
 %---------------------------------------
-\begin{frame}{Sistemas de numeração}
-    \only<1>{
+\begin{frame}[t]{Sistemas de numeração}
+    \only<1-8>{
+        \textbf{Sistema de numeração} é um conjunto de símbolos e regras que permitem representar números
+        \vspace{13pt}
+    }
         
+    \only<2-3>{
+        \hspace{20pt} - \textbf{Número}: ideia abstrata usada para contar e ordenar
+        \vspace{13pt}
+            
+        \centering
+        \begin{tabular}{cccc}
+            \figMaca[0.75] & \figFolha[0.75] & \figCadeira[0.75] & \figMaoIndicador[0.75] \\
+            \small Maçã & \small Folha & \small Cadeira & \small Dedo indicador
+        \end{tabular}
+        \vspace{13pt}
+            
+        \only<3>{Objetos em uma mesma quantidade (número)}
+    }
+    \only<4>{
+        \hspace{20pt} - \textbf{Numeral}: palavra ou símbolo para representar um número
+        \vspace{13pt}
+            
+        \centering
+        \begin{tabular}{cccc}
+            \figMaca[0.75] & \figFolha[0.75] & \figCadeira[0.75] & \figMaoIndicador[0.75] \\
+            \small Maçã & \small Folha & \small Cadeira & \small Dedo indicador
+        \end{tabular}
+        \vspace{13pt}
+            
+        Essa quantidade é representada pela palavra \emph{um} ou o símbolo \(1\)
+    }
+    \only<5>{
+        \hspace{20pt} - \textbf{Algarismo} (ou dígito): símbolo gráfico para montar o numeral
+        \vspace{13pt}
+        
+        \centering
+        O símbolo \(1\) ou as letras de \emph{um} são os algarismos (ou dígitos)
+    }
+    \only<6-7>{
+        \begin{columns}[T, onlytextwidth]
+            \begin{column}[T]{0.45\textwidth}
+              \hspace{20pt}--\ \textbf{Base}: quantidade usada para agrupar. Em um sistema \emph{decimal}, agrupamos de dez em dez
+            \end{column}
+            \begin{column}[T]{0.55\textwidth}
+              \centering
+              % Reserva a altura máxima entre \figDezena e \figCentena para não "dançar"
+              \phantom{\figCentena}%
+              \llap{\only<6>{\figDezena}}%
+              \llap{\only<7>{\figCentena}}%
+            \end{column}
+          \end{columns}%
+    }
+    \only<8>{
+        \hspace{20pt} - \textbf{Sistema posicional}: o valor de um símbolo depende do lugar que ele ocupa
+        \vspace{13pt}
+        
+        \centering
+        \begin{tabular}{ccc}
+            \valorPosicionalDois{2}{5}{5 unidades}{2 dezenas ou 20 unidades}
+            & \hspace{15pt} &
+            \valorPosicionalDois{5}{2}{2 unidades}{5 dezenas ou 50 unidades}
+        \end{tabular}
+    }
+    \only<9-14>{
+    \relax
+    {\centering
+    \textbf{Sistema de numeração egípcio}
+    \par
+    \medskip
+    \resizebox{\textwidth}{!}{\tabelaEgipcia}
+    \par}
+    \vspace{5pt}
+    }
+    \only<9>{
+        \textbullet\ Sistema \textbf{decimal}, com um símbolo para cada agrupamento de 10
+        \medskip
+
+        \textbullet\ Sistema \textbf{não posicional}, em que os valores dos símbolos são somados em qualquer ordem
+    }
+    \only<10-12>{%
+        \textbf{Exemplos.}
+
+        \medskip
+        \only<10>{
+            \centralExemplo{\egBastao\ \egBastao\ \egBastao}{1 + 1 + 1 = 3}
+        }
+        \only<11>{
+            \centralExemplo{\egCorda\ \egBastao\ \egBastao\ \egBastao\ \egBastao\ \egBastao}{100 + 1 + 1 + 1 + 1 + 1 = 105}
+        }
+        
+        \only<12>{
+            \centralExemplo{\egBastao\ \egCorda\ \egCalcanhar\ \egBastao\ \egCalcanhar\ \egBastao}{1 + 100 + 10 + 1 + 10 + 1 = 123}
+            \medskip
+            \centralExemplo{ \egCorda\ \egCalcanhar\ \egCalcanhar\ \egBastao\ \egBastao\ \egBastao}{100 + 10 + 10 + 1 + 1 + 1 = 123}
+        }
+    }
+    \only<13-14>{%
+        \textbf{Exercício.}
+
+        \medskip
+        \only<13>{
+            O rio Nilo, um dos mais extensos do mundo, tem \n{6741} km de medida de extensão. Como os egípcios representavam esse número?
+        }
+        \only<14>{
+            \medskip
+            \centering
+            \egLotus\ \egLotus\ \egLotus\ \egLotus\ \egLotus\ \egLotus\
+\egCorda\ \egCorda\ \egCorda\ \egCorda\ \egCorda\ \egCorda\ \egCorda\
+\egCalcanhar\ \egCalcanhar\ \egCalcanhar\ \egCalcanhar\
+\egBastao
+        }
+    }
+    \only<15-20>{
+        \relax
+        {\centering
+        \textbf{Sistema de numeração babilônico}
+        \par
+        \medskip
+        {%
+          \tikzset{every picture/.append style={yscale=0.75, every picture/.style={}}}%
+          \tabelaBabilonica
+        }
+        \par}
+        \vspace{5pt}
+    }
+    \only<15>{
+        \textbullet\ Sistema \textbf{sexagesimal}, com agrupamentos de 60 em 60
+        \bigskip
+
+        \textbullet\ Sistema \textbf{posicional}, em que o mesmo símbolo vale 1, 60 ou 3600, conforme o lugar
+    }
+ 
+    \only<16-18>{
+        \textbf{Exemplos.}
+ 
+        \medskip
+        \only<16>{
+            \centralExemplo{\babUm\ \babUm\ \babUm}
+                {1 + 1 + 1 = 3}
+        }
+        \only<17>{
+            \centralExemplo{\babDez\ \babDez\ \babUm\ \babUm\ \babUm}
+                {10 + 10 + 1 + 1 + 1 = 23}
+        }
+        \only<18>{
+            \centralExemplo{\babUm\qquad \babUm\ \babUm}
+                {1\times 60 + 2 = 62}
+        \medskip
+            \centralExemplo{\babUm\qquad \babDez\ \babUm\ \babUm}
+                {1\times 60 + 12 = 72}
+        }
+    }
+    \only<19-20>{
+        \textbf{Exercício.}
+ 
+        \medskip
+        O numeral abaixo corresponde a qual número?
+        \medskip
+            
+        \centering
+        \babUm\qquad \babDez\ \babDez\ \babDez\ \babDez\ \babDez\ \babUm\ \babUm\qquad \babDez\ \babDez\ \babUm\par
+        \medskip
+    }
+    \only<20>{
+            $1\times 3600 + 52\times 60 + 21 = 6741$\par
+    }
+    \only<21-24>{
+        \relax
+        {\centering
+        \textbf{Sistema de numeração indo-arábico}
+        \par
+        \medskip
+        \tabelaIndoArabica
+        \par}
+        \vspace{5pt}
+    } 
+    \only<21>{
+        \textbullet\ Sistema \textbf{decimal}, com dez algarismos, de 0 a 9
+        \bigskip
+
+        \textbullet\ Sistema \textbf{posicional}, em que o zero marca uma casa vazia
+    }
+ 
+    \only<22-24>{
+        \textbf{Exemplos.}
+ 
+        \medskip
+        \only<22>{
+            \centralExemplo{3}
+                {3\times 1 = 3}
+        }
+        \only<23>{
+            \centralExemplo{105}
+                {1\times 100 + 0\times 10 + 5 = 105}
+        }
+        \only<24>{
+            \centralExemplo{123}
+                {1\times 100 + 2\times 10 + 3 = 123}
+        \medskip
+            \centralExemplo{321}
+                {3\times 100 + 2\times 10 + 1 = 321}
+        }
     }
 \end{frame}
 %---------------------------------------

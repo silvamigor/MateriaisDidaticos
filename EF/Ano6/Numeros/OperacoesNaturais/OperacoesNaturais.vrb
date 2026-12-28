@@ -1,0 +1,60 @@
+\frametitle{Expoente \(1\) e expoente \(0\)}
+\centering
+    \centering
+    \begin{tikzpicture}[
+        >=Stealth,
+        font=\sffamily,
+        celTab/.style={
+            draw=potBorda,
+            line width=0.8pt,
+            minimum width=1.65cm,
+            minimum height=0.82cm,
+            align=center,
+            inner sep=4pt,
+            outer sep=0pt
+        },
+        cabTab/.style={
+            celTab,
+            fill=potCabecalho,
+            font=\sffamily\bfseries
+        },
+        valTab/.style={
+            celTab,
+            fill=white
+        },
+        setaDiv/.style={
+            draw=potSeta,
+            line width=1.15pt,
+            ->
+        }
+    ]
+        \matrix (tab) [
+            matrix of nodes,
+            nodes in empty cells,
+            row sep=-\pgflinewidth,
+            column sep=0.65cm, % espaço reservado para as setas \div 2
+            column 1/.style={nodes={}},
+            row 1/.style={nodes={cabTab}},
+            row 2/.style={nodes={valTab}}
+        ] {
+            $2^4$ & $2^3$ & $2^2$ & $2^1$ & $2^0$ \\
+            \only<2-6>{$16$} & \only<3-6>{$8$} & \only<4-6>{$4$} & \only<5-6>{$2$} & \only<6>{$1$} \\
+        };
+
+        % Moldura externa contínua ligando as colunas (visual de tabela)
+        \foreach \r in {1,2} {
+            \foreach \c in {1,2,3,4} {
+                \draw[potBorda, line width=0.8pt]
+                    (tab-\r-\c.north east) -- (tab-\r-\the\numexpr\c+1\relax.north west)
+                    (tab-\r-\c.south east) -- (tab-\r-\the\numexpr\c+1\relax.south west);
+            }
+        }
+
+        % Setas de divisão por 2 entre as células da 2.ª linha
+        \foreach \c/\prox/\slide in {1/2/3-6, 2/3/4-6, 3/4/5-6, 4/5/6} {
+            \only<\slide>{
+                \draw[setaDiv] (tab-2-\c.east) -- (tab-2-\prox.west)
+                    node[midway, above=2pt, font=\sffamily\small, text=black] {$\div 2$};
+            }
+        }
+    \end{tikzpicture}
