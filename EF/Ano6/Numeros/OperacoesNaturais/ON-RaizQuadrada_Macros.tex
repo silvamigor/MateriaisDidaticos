@@ -1,0 +1,107 @@
+\newcommand{\RadicNomenclatura}{%
+    \begin{tikzpicture}[
+    >=Stealth,
+    font=\sffamily,
+    setaPot/.style={
+        line width=1.15pt,
+        rounded corners=5pt,
+        ->
+    }
+]
+    % Tudo é posicionado em relação ao radical, para qualquer fonte
+    \node[anchor=base west, inner sep=1pt] (raiz) at (0,0) {\Large $\sqrt{25}$};
+    \node[inner sep=1pt] (ind) at ([xshift=3pt,yshift=-5pt]raiz.north west)
+        {\scriptsize $2$};
+
+    % Caixa englobando o radical inteiro
+    \coordinate (cA) at ([xshift=-7pt,yshift=-6pt]raiz.south west);
+    \coordinate (cB) at ([xshift=7pt,yshift=7pt]raiz.north east);
+    \draw[black, line width=0.8pt] (cA) rectangle (cB);
+
+    % Igualdade afastada da caixa
+    \node[anchor=base west, inner sep=1pt] (eq) at ([xshift=9pt]cB |- raiz.base)
+        {\Large $=$};
+    \node[anchor=base west, inner sep=1pt] (res) at ([xshift=7pt]eq.base east)
+        {\Large $5$};
+
+    % Meio da borda esquerda da caixa
+    \coordinate (meio) at (cA |- raiz.center);
+
+    % Rótulos e setas
+    \node[left] (lblRad) at ([xshift=-32pt]meio) {radical};
+    \draw[setaPot] (lblRad.east) -- (meio);
+
+    \node[right] (lblInd) at ([xshift=-10pt,yshift=16pt]cB) {índice};
+    \draw[setaPot] (lblInd.west) -| (ind.north);
+
+    \node[left] (lblRdo) at ([xshift=6pt,yshift=-20pt]cA) {radicando};
+    \draw[setaPot] (lblRdo.east) -| ([xshift=-10pt,yshift=1pt]raiz.south east);
+
+    \node[right] (lblRaiz) at ([xshift=24pt,yshift=-20pt]res.south |- cA) {raiz};
+    \draw[setaPot] ([yshift=-3pt]res.south) |- (lblRaiz.west);
+\end{tikzpicture}%
+}
+
+\definecolor{malhaCinza}{RGB}{150, 150, 150}
+\definecolor{cianoArea}{RGB}{45, 195, 224}
+
+\newcommand{\gradeComAreaCiano}{%
+    \begin{tikzpicture}[scale=0.7, line join=round]
+        \def\lado{0.8}
+
+        % Malha externa 7x7
+        \draw[draw=malhaCinza, line width=0.6pt] (0,0) grid[step=\lado] (7*\lado, 7*\lado);
+
+        % Área interna 5x5 destacada em ciano
+        \begin{scope}
+            \clip (\lado, \lado) rectangle (6*\lado, 6*\lado);
+            \fill[cianoArea] (\lado, \lado) rectangle (6*\lado, 6*\lado);
+
+            % Pinceladas/hachuras diagonais suaves para aproximar o visual da imagem
+            \foreach \k in {-6,-5.7,...,11} {
+                \draw[white!75!cianoArea, line width=0.45pt, opacity=0.45]
+                    (\k*\lado, \lado) -- ++(5*\lado, 5*\lado);
+            }
+            \foreach \k in {-2, 1.5, 4.2, 7.8} {
+                \draw[white, line width=1.1pt, opacity=0.55]
+                    (\k*\lado, \lado) -- ++(5*\lado, 5*\lado);
+            }
+
+            % Reaplica as linhas da grade dentro da região ciano
+            \draw[draw=cianoArea!55!black, line width=0.6pt]
+                (\lado, \lado) grid[step=\lado] (6*\lado, 6*\lado);
+        \end{scope}
+
+        % Contorno externo do quadrado 5x5
+        \draw[draw=black, line width=1.1pt] (\lado, \lado) rectangle (6*\lado, 6*\lado);
+    \end{tikzpicture}%
+}
+
+% #1 = clique do frame em que aparece o primeiro quadrado
+\newcommand{\exemploRaizes}[1]{%
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+        % Rótulos das linhas (mais espaçados verticalmente)
+        \foreach \t/\y in {Lado/-0.45, Potência/-1.25, Raiz/-2.05} {
+            \node[anchor=west, font=\bfseries] at (-2.3,\y) {\footnotesize\t};
+        }
+
+        % Divisórias horizontais entre as linhas
+        \draw[laranjafraco, line width=0.8pt] (-2.3,-0.85) -- (9.95,-0.85);
+        \draw[laranjafraco, line width=0.8pt] (-2.3,-1.65) -- (9.95,-1.65);
+
+        % n / posição / área / clique
+        \foreach \n/\x/\a in {1/0/1, 2/1.75/4, 3/3.5/9, 4/5.3/16, 5/7.15/25, 6/9.15/36} {
+            \pgfmathtruncatemacro{\s}{\n+#1-1}
+            \onslide<\s->{
+                \begin{scope}[shift={(\x-0.14*\n,0.12)}]
+                    \fill[laranjafraco!30] (0,0) rectangle (0.28*\n,0.28*\n);
+                    \draw[laranjafraco!90!black, step=0.28cm] (0,0) grid (0.28*\n,0.28*\n);
+                \end{scope}
+                \node at (\x,-0.45) {\(\n\)};
+                \node at (\x,-1.25) {\(\n^2 = \a\)};
+                \node at (\x,-2.05) {\(\sqrt{\a} = \n\)};
+            }
+        }
+    \end{tikzpicture}}%
+}

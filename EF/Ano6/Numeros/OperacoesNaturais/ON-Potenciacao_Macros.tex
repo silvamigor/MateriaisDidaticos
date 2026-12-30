@@ -146,3 +146,61 @@
     }
   \end{tikzpicture}
 }
+
+\definecolor{cianoGrade}{RGB}{24, 178, 204}
+\definecolor{cianoTopo}{RGB}{38, 198, 224}
+\definecolor{cianoLateral}{RGB}{12, 138, 162}
+
+\newcommand{\gradeQuatroPorQuatro}{%
+    \begin{tikzpicture}[scale=.7, line join=round]
+        \def\n{4}
+        \def\lado{0.9}
+
+        \foreach \x in {0,...,3} {
+            \foreach \y in {0,...,3} {
+                \draw[fill=cianoGrade, draw=black, line width=0.8pt]
+                    (\x*\lado, \y*\lado) rectangle ++(\lado, \lado);
+            }
+        }
+    \end{tikzpicture}%
+}
+
+\newcommand{\cuboQuatroPorQuatro}{%
+    \begin{tikzpicture}[scale=.6, line join=round]
+        \def\n{4}
+        \def\lado{0.9}
+        % Vetor de profundidade (projeção oblíqua suave)
+        \def\vx{0.34}
+        \def\vy{0.28}
+
+        % Face frontal (4x4)
+        \foreach \x in {0,...,3} {
+            \foreach \y in {0,...,3} {
+                \draw[fill=cianoGrade, draw=black, line width=0.8pt]
+                    (\x*\lado, \y*\lado) rectangle ++(\lado, \lado);
+            }
+        }
+
+        % Face superior (4x4)
+        \foreach \x in {0,...,3} {
+            \foreach \z in {0,...,3} {
+                \path[fill=cianoTopo, draw=black, line width=0.8pt]
+                    (\x*\lado + \z*\vx, \n*\lado + \z*\vy)
+                    -- ++(\lado, 0)
+                    -- ++(\vx, \vy)
+                    -- ++(-\lado, 0) -- cycle;
+            }
+        }
+
+        % Face lateral direita (4x4)
+        \foreach \y in {0,...,3} {
+            \foreach \z in {0,...,3} {
+                \path[fill=cianoLateral, draw=black, line width=0.8pt]
+                    (\n*\lado + \z*\vx, \y*\lado + \z*\vy)
+                    -- ++(\vx, \vy)
+                    -- ++(0, \lado)
+                    -- ++(-\vx, -\vy) -- cycle;
+            }
+        }
+    \end{tikzpicture}%
+}

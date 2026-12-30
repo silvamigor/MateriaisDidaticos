@@ -8,9 +8,78 @@
 \label{exprNumericas}
 
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Resolução das operações}
     \only<1>{
-        
+        \textbullet\ \textbf{Parênteses \((\,)\):} resolver primeiro as operações em seu interior. Se houver parênteses dentro de parênteses, comece sempre pelos mais internos.
+        \bigskip
+
+        \textbullet\ \textbf{Potências e raízes:} resolver na ordem em que aparecem, antes das demais operações.
+        \bigskip
+
+        \textbullet\ \textbf{Multiplicação e divisão:} resolver na ordem em que aparecem.
+        \bigskip
+
+        \textbullet\ \textbf{Adição e subtração:} resolver por último, na ordem em que aparecem.
+}
+    \only<2>{
+        Em alguns livros e provas, parênteses dentro de parênteses aparecem como
+        \textbf{colchetes} e \textbf{chaves}:
+        \[\{3 + [5 + (3 \cdot 4)]\} \quad\text{é o mesmo que}\quad (3 + (5 + (3 \cdot 4)))\]
+        A ordem não muda: comece sempre pelos mais internos.
+    }
+\end{frame}
+%---------------------------------------
+
+% \negr{clique}{trecho}: engrossa o trecho nesse clique, sem mudar a largura
+% (contorna as letras; funciona com pdfLaTeX)
+\providecommand{\negr}[2]{%
+    \alt<#1->{{\pdfliteral direct{2 Tr 0.45 w}{#2}\pdfliteral direct{0 Tr 0 w}}}{{#2}}}
+
+%---------------------------------------
+\begin{frame}{Exemplo 1}
+    \renewcommand{\arraystretch}{1.6}
+    \[\begin{array}{r@{\ }l}
+        & \negr{2}{4^3} + \negr{2}{(15-6)} + 6 \cdot \negr{2}{(2+3)}^2 \\
+        \visible<3->{=} & \visible<3->{64 + 9 + 6 \cdot \negr{4}{5^2}} \\
+        \visible<5->{=} & \visible<5->{64 + 9 + \negr{6}{6 \cdot 25}} \\
+        \visible<7->{=} & \visible<7->{\negr{8}{64 + 9 + 150}} \\
+        \visible<9->{=} & \visible<9->{223}
+    \end{array}\]
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exemplo 2}
+    \renewcommand{\arraystretch}{1.6}
+    \[\begin{array}{r@{\ }l}
+        & (8 - \negr{2}{\sqrt{9}} + \negr{2}{(4+1)}^3) + 14 \\
+        \visible<3->{=} & \visible<3->{(8 - 3 + \negr{4}{5^3}) + 14} \\
+        \visible<5->{=} & \visible<5->{\negr{6}{(8 - 3 + 125)} + 14} \\
+        \visible<7->{=} & \visible<7->{\negr{8}{130 + 14}} \\
+        \visible<9->{=} & \visible<9->{144}
+    \end{array}\]
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exemplo 3}
+    \renewcommand{\arraystretch}{1.6}
+    \[\begin{array}{r@{\ }l}
+        & \negr{2}{2^4} + (3 + (\negr{2}{\sqrt{25}} + (3 \cdot \negr{2}{4^2})) - 2) - \negr{2}{\sqrt{49}} \\
+        \visible<3->{=} & \visible<3->{16 + (3 + (5 + \negr{4}{(3 \cdot 16)}) - 2) - 7} \\
+        \visible<5->{=} & \visible<5->{16 + (3 + \negr{6}{(5 + 48)} - 2) - 7} \\
+        \visible<7->{=} & \visible<7->{16 + \negr{8}{(3 + 53 - 2)} - 7} \\
+        \visible<9->{=} & \visible<9->{\negr{10}{16 + 54 - 7}} \\
+        \visible<11->{=} & \visible<11->{63}
+    \end{array}\]
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
+    \only<1>{
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------

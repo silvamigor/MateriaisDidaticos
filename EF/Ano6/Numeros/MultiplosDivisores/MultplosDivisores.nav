@@ -21,46 +21,46 @@
 \headcommand {\beamer@framepages {7}{16}}
 \headcommand {\slideentry {3}{0}{4}{17/29}{}{0}}
 \headcommand {\beamer@framepages {17}{29}}
-\headcommand {\slideentry {3}{0}{5}{30/36}{}{0}}
-\headcommand {\beamer@framepages {30}{36}}
-\headcommand {\beamer@sectionpages {4}{36}}
-\headcommand {\beamer@subsectionpages {4}{36}}
-\headcommand {\sectionentry {4}{Divisores}{37}{Divisores de um número natural}{0}}
-\headcommand {\slideentry {4}{0}{1}{37/37}{}{0}}
+\headcommand {\slideentry {3}{0}{5}{30/30}{}{0}}
+\headcommand {\beamer@framepages {30}{30}}
+\headcommand {\beamer@sectionpages {4}{30}}
+\headcommand {\beamer@subsectionpages {4}{30}}
+\headcommand {\sectionentry {4}{Divisores}{31}{Divisores de um número natural}{0}}
+\headcommand {\slideentry {4}{0}{1}{31/31}{}{0}}
+\headcommand {\beamer@framepages {31}{31}}
+\headcommand {\slideentry {4}{0}{2}{32/32}{}{0}}
+\headcommand {\beamer@framepages {32}{32}}
+\headcommand {\beamer@sectionpages {31}{32}}
+\headcommand {\beamer@subsectionpages {31}{32}}
+\headcommand {\sectionentry {5}{Critérios de divisibilidade}{33}{Critérios de divisibilidade}{0}}
+\headcommand {\slideentry {5}{0}{1}{33/33}{}{0}}
+\headcommand {\beamer@framepages {33}{33}}
+\headcommand {\slideentry {5}{0}{2}{34/34}{}{0}}
+\headcommand {\beamer@framepages {34}{34}}
+\headcommand {\beamer@sectionpages {33}{34}}
+\headcommand {\beamer@subsectionpages {33}{34}}
+\headcommand {\sectionentry {6}{Primos e compostos}{35}{Números primos e números compostos}{0}}
+\headcommand {\slideentry {6}{0}{1}{35/35}{}{0}}
+\headcommand {\beamer@framepages {35}{35}}
+\headcommand {\slideentry {6}{0}{2}{36/36}{}{0}}
+\headcommand {\beamer@framepages {36}{36}}
+\headcommand {\beamer@sectionpages {35}{36}}
+\headcommand {\beamer@subsectionpages {35}{36}}
+\headcommand {\sectionentry {7}{Bibliografia}{37}{Bibliografia}{0}}
+\headcommand {\slideentry {7}{0}{1}{37/37}{}{0}}
 \headcommand {\beamer@framepages {37}{37}}
-\headcommand {\slideentry {4}{0}{2}{38/38}{}{0}}
-\headcommand {\beamer@framepages {38}{38}}
-\headcommand {\beamer@sectionpages {37}{38}}
-\headcommand {\beamer@subsectionpages {37}{38}}
-\headcommand {\sectionentry {5}{Critérios de divisibilidade}{39}{Critérios de divisibilidade}{0}}
-\headcommand {\slideentry {5}{0}{1}{39/39}{}{0}}
-\headcommand {\beamer@framepages {39}{39}}
-\headcommand {\slideentry {5}{0}{2}{40/40}{}{0}}
-\headcommand {\beamer@framepages {40}{40}}
-\headcommand {\beamer@sectionpages {39}{40}}
-\headcommand {\beamer@subsectionpages {39}{40}}
-\headcommand {\sectionentry {6}{Primos e compostos}{41}{Números primos e números compostos}{0}}
-\headcommand {\slideentry {6}{0}{1}{41/41}{}{0}}
+\headcommand {\beamer@subsubsectionentry {0}{7}{0}{1}{38}{Bibliografia}}
+\headcommand {\beamer@subsubsectionentry {0}{7}{0}{2}{39}{Bibliografia}}
+\headcommand {\beamer@subsubsectionentry {0}{7}{0}{3}{40}{Bibliografia}}
+\headcommand {\slideentry {7}{0}{2}{38/40}{}{0}}
+\headcommand {\beamer@framepages {38}{40}}
+\headcommand {\beamer@sectionpages {37}{40}}
+\headcommand {\beamer@subsectionpages {37}{40}}
+\headcommand {\sectionentry {8}{Fim}{41}{Fim}{0}}
+\headcommand {\slideentry {8}{0}{1}{41/41}{}{0}}
 \headcommand {\beamer@framepages {41}{41}}
-\headcommand {\slideentry {6}{0}{2}{42/42}{}{0}}
-\headcommand {\beamer@framepages {42}{42}}
-\headcommand {\beamer@sectionpages {41}{42}}
-\headcommand {\beamer@subsectionpages {41}{42}}
-\headcommand {\sectionentry {7}{Bibliografia}{43}{Bibliografia}{0}}
-\headcommand {\slideentry {7}{0}{1}{43/43}{}{0}}
-\headcommand {\beamer@framepages {43}{43}}
-\headcommand {\beamer@subsubsectionentry {0}{7}{0}{1}{44}{Bibliografia}}
-\headcommand {\beamer@subsubsectionentry {0}{7}{0}{2}{45}{Bibliografia}}
-\headcommand {\beamer@subsubsectionentry {0}{7}{0}{3}{46}{Bibliografia}}
-\headcommand {\slideentry {7}{0}{2}{44/46}{}{0}}
-\headcommand {\beamer@framepages {44}{46}}
-\headcommand {\beamer@sectionpages {43}{46}}
-\headcommand {\beamer@subsectionpages {43}{46}}
-\headcommand {\sectionentry {8}{Fim}{47}{Fim}{0}}
-\headcommand {\slideentry {8}{0}{1}{47/47}{}{0}}
-\headcommand {\beamer@framepages {47}{47}}
-\headcommand {\beamer@partpages {1}{47}}
-\headcommand {\beamer@subsectionpages {47}{47}}
-\headcommand {\beamer@sectionpages {47}{47}}
-\headcommand {\beamer@documentpages {47}}
+\headcommand {\beamer@partpages {1}{41}}
+\headcommand {\beamer@subsectionpages {41}{41}}
+\headcommand {\beamer@sectionpages {41}{41}}
+\headcommand {\beamer@documentpages {41}}
 \headcommand {\gdef \inserttotalframenumber {17}}
