@@ -5,6 +5,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \input{ON-Divisao_Macros}
+\input{ON-Divisao_Extras}
 
 \section{Divisão}
 \label{divisao}
@@ -30,12 +31,12 @@
 
 %---------------------------------------
 \begin{frame}[t]{Algoritmos da divisão}
-    \only<1>{
+    \only<1-8>{
         \textbf{Algoritmo usual}\par\medskip
         \centering
-        {\algTrocastrue\algDivUsual{532}{14}}
+        {\algTrocastrue\algDivUsualPassos{532}{14}}
     }
-    \only<2>{
+    \only<9>{
         \textbf{Algoritmo das estimativas}\par\medskip
         \centering
         {
@@ -45,7 +46,7 @@
         }
         }
     }
-    \only<3>{
+    \only<10>{
         \vspace{1cm}
         
         \textbf{Observações}.
@@ -56,7 +57,7 @@
         
         \textbullet\ O resto da divisão é um número natural menor do que o divisor
     }
-    \only<4>{
+    \only<11>{
         \textbf{Exemplo}.
         \bigskip
         
@@ -79,17 +80,17 @@
             \end{column}
         \end{columns}
     }
-    \only<5-6>{%
+    \only<12-13>{%
         \textbf{Exercício.} Calcule mentalmente
         \bigskip
         \begin{columns}[T,onlytextwidth]
             \begin{column}{0.50\textwidth}
-                (a) \(216 \div 2 \only<6>{= 108}\) \\[12pt]
-                (b) \(848 \div 4 \only<6>{= 212}\)
+                (a) \(216 \div 2 \only<13>{= 108}\) \\[12pt]
+                (b) \(848 \div 4 \only<13>{= 212}\)
             \end{column}
             \begin{column}{0.50\textwidth}
-                (c) \(4200 \div 7 \only<6>{= 600}\) \\[12pt]
-                (d) \(329 \div 3 \only<6>{= 123}\)
+                (c) \(4200 \div 7 \only<13>{= 600}\) \\[12pt]
+                (d) \(369 \div 3 \only<13>{= 123}\)
             \end{column}
         \end{columns}%
     }

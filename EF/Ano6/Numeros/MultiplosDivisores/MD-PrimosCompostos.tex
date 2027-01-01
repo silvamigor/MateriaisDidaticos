@@ -7,10 +7,151 @@
 \section[Primos e compostos]{Números primos e números compostos}
 \label{primosCompostos}
 
+% Requer tikz e as cores background-color e laranjafraco
+\providecommand{\criterio}[1]{%
+  \par\begin{center}%
+    \setlength{\fboxsep}{8pt}\setlength{\fboxrule}{1.2pt}%
+    \fcolorbox{background-color}{laranjafraco}{%
+      \parbox{0.85\linewidth}{\centering #1}}%
+  \end{center}}
+  
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Quantos divisores?}
+    \textbullet\ Observe os divisores dos números de \(1\) a \(12\).
+    \bigskip
+ 
+    \centering
+    \begin{tikzpicture}[caixa/.style={draw=background-color, rounded corners, fill=laranjafraco,
+        minimum width=2.4cm, minimum height=1.2cm, align=center, font=\footnotesize}]
+        \foreach \n/\d/\x/\y in {1/{1}/0/0, 2/{1, 2}/1/0, 3/{1, 3}/2/0,
+            4/{1, 2, 4}/3/0, 5/{1, 5}/0/1, 6/{1, 2, 3, 6}/1/1,
+            7/{1, 7}/2/1, 8/{1, 2, 4, 8}/3/1, 9/{1, 3, 9}/0/2,
+            10/{1, 2, 5, 10}/1/2, 11/{1, 11}/2/2, 12/{1, 2, 3, 4, 6, 12}/3/2} {
+            \node[caixa] at (2.6*\x, -1.4*\y) {\(d(\n)\)\\[2pt] \d};
+        }
+        % Destaque para os números com exatamente dois divisores
+        \foreach \x/\y in {1/0, 2/0, 0/1, 2/1, 2/2} {
+            \only<2->{\draw[red, very thick, rounded corners]
+                (2.6*\x-1.2, -1.4*\y-0.6) rectangle (2.6*\x+1.2, -1.4*\y+0.6);}
+        }
+    \end{tikzpicture}
+ 
+    \medskip
+    \uncover<2->{Esses têm \textbf{exatamente dois} divisores!}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Números primos e compostos}
+    \criterio{Um número natural é \textbf{primo} quando tem exatamente dois divisores: \(1\) e ele mesmo.}
+    \uncover<2->{\criterio{Um número natural maior que \(1\) que não é primo é \textbf{composto}: tem mais de dois divisores.}}
+    \bigskip
+
+    \uncover<3->{\textbullet\ Primos: \(2, 3, 5, 7, 11, \ldots\) \quad Compostos: \(4, 6, 8, 9, 10, \ldots\)}
+    \medskip
+
+    \uncover<4->{\textbullet\ Os números \(0\) e \(1\) \textbf{não são} primos nem compostos.}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Crivo de Eratóstenes}
+    \centering
+    \begin{tikzpicture}[x=0.72cm, y=0.55cm, font=\footnotesize]
+        \foreach \n in {1,...,100} {
+            \pgfmathtruncatemacro{\c}{mod(\n-1,10)}
+            \pgfmathtruncatemacro{\l}{(\n-1)/10}
+            % passo em que o número é riscado (9 = primo)
+            \pgfmathtruncatemacro{\p}{\n==1 ? 2 : (mod(\n,2)==0 && \n>2 ? 3 :
+                (mod(\n,3)==0 && \n>3 ? 4 : (mod(\n,5)==0 && \n>5 ? 5 :
+                (mod(\n,7)==0 && \n>7 ? 6 : 9))))}
+            \ifnum\p=9
+                \only<7->{\fill[laranjafraco] (\c-0.5,-\l-0.5) rectangle (\c+0.5,-\l+0.5);}
+            \fi
+            \draw[gray!60] (\c-0.5,-\l-0.5) rectangle (\c+0.5,-\l+0.5);
+            \node at (\c,-\l) {\n};
+            \ifnum\p<9
+                \only<\p->{\draw[red, thick] (\c-0.35,-\l-0.35) -- (\c+0.35,-\l+0.35);}
+            \fi
+        }
+    \end{tikzpicture}
+
+    \medskip
+    \only<1>{Quais números de \(1\) a \(100\) são primos?}%
+    \only<2>{Riscamos o \(1\): não é primo.}%
+    \only<3>{Mantemos o \(2\) e riscamos os outros múltiplos de \(2\).}%
+    \only<4>{Mantemos o \(3\) e riscamos os outros múltiplos de \(3\).}%
+    \only<5>{Mantemos o \(5\) e riscamos os outros múltiplos de \(5\).}%
+    \only<6>{Mantemos o \(7\) e riscamos os outros múltiplos de \(7\).}%
+    \only<7>{Os números que sobraram são os \textbf{primos} menores que \(100\).}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Decomposição em fatores primos}
+    \textbullet\ Dividimos sucessivamente por números primos até chegar ao quociente \(1\).
+    \bigskip
+
+    \begin{columns}[c]
+        \column{.25\textwidth}\centering
+        \renewcommand{\arraystretch}{1.4}
+        \(\begin{array}{r|l}
+            63 & \uncover<2->{3} \\
+            \uncover<3->{21} & \uncover<4->{3} \\
+            \uncover<5->{7}  & \uncover<6->{7} \\
+            \uncover<7->{1}  &
+        \end{array}\)
+
+        \column{.75\textwidth}
+        \only<2-3>{\(3\) é um primo que divide \(63\), e \(63 \div 3 = 21\).}%
+        \only<4-5>{\(3\) também divide \(21\), e \(21 \div 3 = 7\).}%
+        \only<6-7>{\(7\) é primo: \(7 \div 7 = 1\).}%
+        \only<8>{\criterio{\(63 = 3 \cdot 3 \cdot 7 = 3^2 \cdot 7\)}}
+    \end{columns}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Outros exemplos}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{columns}[t]
+        \column{.5\textwidth}\centering
+        \(\begin{array}{r|l}
+            140 & 2 \\ 70 & 2 \\ 35 & 5 \\ 7 & 7 \\ 1 &
+        \end{array}\)
+
+        \uncover<2->{\criterio{\(140 = 2^2 \cdot 5 \cdot 7\)}}
+
+        \column{.5\textwidth}\centering
+        \uncover<3->{\(\begin{array}{r|l}
+            825 & 3 \\ 275 & 5 \\ 55 & 5 \\ 11 & 11 \\ 1 &
+        \end{array}\)}
+
+        \uncover<4->{\criterio{\(825 = 3 \cdot 5^2 \cdot 11\)}}
+    \end{columns}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Sua vez}
+    \textbullet\ Decomponha em fatores primos:
+    \bigskip
+
+    \hspace{20pt} a) \(60\) \uncover<2->{\(\;= 2^2 \cdot 3 \cdot 5\)}
+    \bigskip
+
+    \hspace{20pt} b) \(98\) \uncover<3->{\(\;= 2 \cdot 7^2\)}
+    \bigskip
+
+    \hspace{20pt} c) \(150\) \uncover<4->{\(\;= 2 \cdot 3 \cdot 5^2\)}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
     \only<1>{
-        
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------

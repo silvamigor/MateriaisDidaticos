@@ -1,0 +1,260 @@
+% Importar depois de ON-Divisao_Macros
+% \algDivSemZeros{108}{6}  (ou com * : só a conta)
+% \algDivPassos{108}{6}    revela a conta passo a passo (Beamer)
+\newcommand{\algDProx}{\xdef\passo{\the\numexpr\passo+1\relax}}
+% Invisível até o passo atual, mas já ocupa o seu espaço
+\newenvironment{algDEtapa}{%
+  \ifnum\passo>\insertoverlaynumber\relax
+    \def\algDOp{0}\else\def\algDOp{1}\fi
+  \begin{scope}[opacity=\algDOp]}{\end{scope}}
+
+\NewDocumentCommand{\algDivSemZeros}{s m m}{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\N{\algDNum{#2}}%
+  \edef\Nd{\algDNum{#3}}%
+  % Coluna em que começa a divisão
+  \xdef\s{\fpeval{\N-1}}%
+  \gdef\achou{0}%
+  \foreach \i in {1,...,\N} {
+    \ifnum\achou=0
+      \ifnum\fpeval{trunc(#2/10^(\N-\i)) >= #3 ? 1 : 0}=1
+        \xdef\s{\fpeval{\i-1}}\gdef\achou{1}
+      \fi
+    \fi
+  }
+  \edef\Nq{\fpeval{\N-\s}}% algarismos do quociente
+  % Quociente começa junto à chave, sem zeros à esquerda
+  \edef\Ncol{\Nq}\def\desl{0}%
+  % Dividendo e divisor
+  \foreach \i in {1,...,\N} {
+    \node at (\i-1,0) {\algDig{#2}{\N-\i}};
+  }
+  \foreach \i in {1,...,\Nd} {
+    \node at (\fpeval{\N+\i-1},0) {\algDig{#3}{\Nd-\i}};
+  }
+  % Passos da divisão
+  \xdef\atual{\fpeval{trunc(#2/10^(\N-1-\s))}}%
+  \gdef\linha{0}%
+  \foreach \i in {\s,...,\fpeval{\N-1}} {
+    \ifnum\i>\s
+      \edef\b{\algDig{#2}{\N-1-\i}}
+      \node at (\i,\linha) {\b}; % "abaixa" o próximo algarismo
+      \xdef\atual{\fpeval{10*\atual+\b}}
+    \fi
+    \edef\q{\fpeval{trunc(\atual/#3)}}
+    \node at (\fpeval{\N+\i-\s+\desl},-1.1) {\q};
+    \ifnum\fpeval{(\q>0 || \i==\s) ? 1 : 0}=1
+      \edef\prod{\fpeval{\q*#3}}
+      \edef\w{\algDNum{\prod}}
+      \edef\ys{\fpeval{\linha-1.1}}
+      \ifalgTrocas \algEmprestimo{\atual}{\prod}{\i}{\linha} \fi
+      \algDEscreve{\prod}{\w}{\i}{\ys}
+      \node at (\fpeval{\i-\w},\ys) {$-$};
+      \draw[thick] (\fpeval{\i-\w-0.35},\fpeval{\ys-0.5}) -- (\fpeval{\i+0.35},\fpeval{\ys-0.5});
+      \xdef\atual{\fpeval{\atual-\prod}}
+      \xdef\linha{\fpeval{\linha-(\ifalgTrocas 2.5\else 2.1\fi)}}
+      \algDEscreve{\atual}{\w}{\i}{\linha}
+      \xdef\larg{\w}
+    \fi
+  }
+  % Traços da chave
+  \edef\xv{\fpeval{\N-0.5}}%
+  \draw[thick] (\xv,0.45) -- (\xv,\fpeval{\linha-0.45});
+  \draw[thick] (\xv,-0.55) -- (\fpeval{\N+max(\Nd,\Ncol)-0.5},-0.55);
+  \IfBooleanF{#1}{
+    % Ordens do dividendo e do quociente
+    \foreach \i in {1,...,\N} {
+      \edef\k{\fpeval{\N-\i}}
+      \node[text=\algDCor{\k}] at (\i-1,\ifalgTrocas 1.3\else 1\fi) {\bfseries \algDLetra{\k}};
+    }
+    \foreach \i in {1,...,\Nq} {
+      \edef\k{\fpeval{\Nq-\i}}
+      \node[text=\algDCor{\k}] at (\fpeval{\N+\i-1},-2.1) {\bfseries \algDLetra{\k}};
+    }
+    % Setas e nomes
+    \draw[latex-, thick] (-0.45,0) -- (-1.9,0);
+    \node[anchor=base east] at (-2,-0.15) {dividendo};
+    \edef\xr{\fpeval{\N+\Nd-0.5}}
+    \draw[latex-, thick] (\xr,0) -- (\fpeval{\xr+1.4},0);
+    \node[anchor=base west] at (\fpeval{\xr+1.5},-0.15) {divisor};
+    \edef\xq{\fpeval{\N+\Nq-0.5}}
+    \draw[latex-, thick] (\xq,-1.1) -- (\fpeval{\xq+1.4},-1.1);
+    \node[anchor=base west] at (\fpeval{\xq+1.5},-1.25) {quociente};
+    \edef\xe{\fpeval{\N-1-\larg+0.5}}
+    \draw[latex-, thick] (\xe,\linha) -- (-1.9,\linha);
+    \node[anchor=base east] at (-2,\fpeval{\linha-0.15}) {resto};
+  }
+\end{tikzpicture}}
+
+\NewDocumentCommand{\algDivPassos}{O{1} m m}{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\N{\algDNum{#2}}%
+  \edef\Nd{\algDNum{#3}}%
+  % Coluna em que começa a divisão
+  \xdef\s{\fpeval{\N-1}}%
+  \gdef\achou{0}%
+  \foreach \i in {1,...,\N} {
+    \ifnum\achou=0
+      \ifnum\fpeval{trunc(#2/10^(\N-\i)) >= #3 ? 1 : 0}=1
+        \xdef\s{\fpeval{\i-1}}\gdef\achou{1}
+      \fi
+    \fi
+  }
+  \edef\Nq{\fpeval{\N-\s}}% algarismos do quociente
+  % Quociente começa junto à chave, sem zeros à esquerda
+  \edef\Ncol{\Nq}\def\desl{0}%
+  % Dividendo e divisor
+  \foreach \i in {1,...,\N} {
+    \node at (\i-1,0) {\algDig{#2}{\N-\i}};
+  }
+  \foreach \i in {1,...,\Nd} {
+    \node at (\fpeval{\N+\i-1},0) {\algDig{#3}{\Nd-\i}};
+  }
+  % Passos da divisão
+  \xdef\passo{\the\numexpr#1\relax}%
+  \xdef\atual{\fpeval{trunc(#2/10^(\N-1-\s))}}%
+  \gdef\linha{0}%
+  \foreach \i in {\s,...,\fpeval{\N-1}} {
+    \ifnum\i>\s
+      \edef\b{\algDig{#2}{\N-1-\i}}
+      \algDProx
+      \begin{algDEtapa}\node at (\i,\linha) {\b};\end{algDEtapa}% "abaixa"
+      \xdef\atual{\fpeval{10*\atual+\b}}
+    \fi
+    \edef\q{\fpeval{trunc(\atual/#3)}}
+    \algDProx
+    \begin{algDEtapa}\node at (\fpeval{\N+\i-\s+\desl},-1.1) {\q};\end{algDEtapa}
+    \ifnum\fpeval{(\q>0 || \i==\s) ? 1 : 0}=1
+      \edef\prod{\fpeval{\q*#3}}
+      \edef\w{\algDNum{\prod}}
+      \edef\ys{\fpeval{\linha-1.1}}
+      \algDProx
+      \begin{algDEtapa}
+      \ifalgTrocas \algEmprestimo{\atual}{\prod}{\i}{\linha} \fi
+      \algDEscreve{\prod}{\w}{\i}{\ys}
+      \node at (\fpeval{\i-\w},\ys) {$-$};
+      \draw[thick] (\fpeval{\i-\w-0.35},\fpeval{\ys-0.5}) -- (\fpeval{\i+0.35},\fpeval{\ys-0.5});
+      \end{algDEtapa}
+      \xdef\atual{\fpeval{\atual-\prod}}
+      \xdef\linha{\fpeval{\linha-(\ifalgTrocas 2.5\else 2.1\fi)}}
+      \algDProx
+      \begin{algDEtapa}\algDEscreve{\atual}{\w}{\i}{\linha}\end{algDEtapa}
+      \xdef\larg{\w}
+    \fi
+  }
+  % Traços da chave
+  \edef\xv{\fpeval{\N-0.5}}%
+  \draw[thick] (\xv,0.45) -- (\xv,\fpeval{\linha-0.45});
+  \draw[thick] (\xv,-0.55) -- (\fpeval{\N+max(\Nd,\Ncol)-0.5},-0.55);
+  % cria os slides necessários
+  \xdef\algDivFim{\passo}%
+  \edef\x{\noexpand\only<\the\numexpr\passo+1\relax>{}}\x
+\end{tikzpicture}}
+
+% Mostra o conteúdo só depois que a última divisão passo a passo terminar
+\newcommand{\algDepois}[1]{%
+  \ifnum\insertoverlaynumber>\algDivFim\relax #1\else\invisible{#1}\fi}
+
+% Divisão usual completa (ordens, nomes e zeros) passo a passo
+\NewDocumentCommand{\algDivUsualPassos}{s O{1} m m}{%
+\begin{tikzpicture}[x=0.6cm, y=0.65cm]
+  \edef\N{\algDNum{#3}}%
+  \edef\Nd{\algDNum{#4}}%
+  % Coluna em que começa a divisão
+  \xdef\s{\fpeval{\N-1}}%
+  \gdef\achou{0}%
+  \foreach \i in {1,...,\N} {
+    \ifnum\achou=0
+      \ifnum\fpeval{trunc(#3/10^(\N-\i)) >= #4 ? 1 : 0}=1
+        \xdef\s{\fpeval{\i-1}}\gdef\achou{1}
+      \fi
+    \fi
+  }
+  \edef\Nq{\fpeval{\N-\s}}% algarismos do quociente
+  % O quociente tem as mesmas ordens do dividendo (com zeros à esquerda)
+  \def\Ncol{\N}\edef\desl{\s}%
+  \xdef\passo{\the\numexpr#2\relax}%
+  \ifnum\s>0
+    % zeros: junto com o primeiro algarismo do quociente
+    \xdef\passo{\the\numexpr\passo+1\relax}\begin{algDEtapa}
+    \foreach \z in {1,...,\s} {
+      \node at (\fpeval{\N+\z-1},-1.1) {0};
+    }
+    \end{algDEtapa}\xdef\passo{\the\numexpr#2\relax}
+  \fi
+  % Dividendo e divisor
+  \foreach \i in {1,...,\N} {
+    \node at (\i-1,0) {\algDig{#3}{\N-\i}};
+  }
+  \foreach \i in {1,...,\Nd} {
+    \node at (\fpeval{\N+\i-1},0) {\algDig{#4}{\Nd-\i}};
+  }
+  % Passos da divisão
+  \xdef\atual{\fpeval{trunc(#3/10^(\N-1-\s))}}%
+  \gdef\linha{0}%
+  \foreach \i in {\s,...,\fpeval{\N-1}} {
+    \ifnum\i>\s
+      \edef\b{\algDig{#3}{\N-1-\i}}
+\algDProx
+\begin{algDEtapa}\node at (\i,\linha) {\b};\end{algDEtapa}
+      \xdef\atual{\fpeval{10*\atual+\b}}
+    \fi
+    \edef\q{\fpeval{trunc(\atual/#4)}}
+\algDProx
+\begin{algDEtapa}\node at (\fpeval{\N+\i-\s+\desl},-1.1) {\q};\end{algDEtapa}
+    \ifnum\fpeval{(\q>0 || \i==\s) ? 1 : 0}=1
+      \edef\prod{\fpeval{\q*#4}}
+      \edef\w{\algDNum{\prod}}
+      \edef\ys{\fpeval{\linha-1.1}}
+\algDProx
+\begin{algDEtapa}
+      \ifalgTrocas \algEmprestimo{\atual}{\prod}{\i}{\linha} \fi
+      \algDEscreve{\prod}{\w}{\i}{\ys}
+      \node at (\fpeval{\i-\w},\ys) {$-$};
+      \draw[thick] (\fpeval{\i-\w-0.35},\fpeval{\ys-0.5}) -- (\fpeval{\i+0.35},\fpeval{\ys-0.5});
+      \end{algDEtapa}
+      \xdef\atual{\fpeval{\atual-\prod}}
+      \xdef\linha{\fpeval{\linha-(\ifalgTrocas 2.5\else 2.1\fi)}}
+\algDProx
+\begin{algDEtapa}\algDEscreve{\atual}{\w}{\i}{\linha}\end{algDEtapa}
+      \xdef\larg{\w}
+    \fi
+  }
+  % Traços da chave
+  \edef\xv{\fpeval{\N-0.5}}%
+  \draw[thick] (\xv,0.45) -- (\xv,\fpeval{\linha-0.45});
+  \draw[thick] (\xv,-0.55) -- (\fpeval{\N+max(\Nd,\Ncol)-0.5},-0.55);
+  \xdef\algDivFim{\passo}%
+  \IfBooleanF{#1}{
+    % Ordens do dividendo e do quociente
+    \foreach \i in {1,...,\N} {
+      \edef\k{\fpeval{\N-\i}}
+      \node[text=\algDCor{\k}] at (\i-1,\ifalgTrocas 1.3\else 1\fi) {\bfseries \algDLetra{\k}};
+    }
+    \xdef\passo{\the\numexpr#2+1\relax}
+    \begin{algDEtapa}
+    \foreach \i in {1,...,\N} {
+      \edef\k{\fpeval{\N-\i}}
+      \node[text=\algDCor{\k}] at (\fpeval{\N+\i-1},-2.1) {\bfseries \algDLetra{\k}};
+    }
+    \end{algDEtapa}
+    % Setas e nomes
+    \draw[latex-, thick] (-0.45,0) -- (-1.9,0);
+    \node[anchor=base east] at (-2,-0.15) {dividendo};
+    \edef\xr{\fpeval{\N+\Nd-0.5}}
+    \draw[latex-, thick] (\xr,0) -- (\fpeval{\xr+1.4},0);
+    \node[anchor=base west] at (\fpeval{\xr+1.5},-0.15) {divisor};
+    \begin{algDEtapa}
+    \edef\xq{\fpeval{\N+\N-0.5}}
+    \draw[latex-, thick] (\xq,-1.1) -- (\fpeval{\xq+1.4},-1.1);
+    \node[anchor=base west] at (\fpeval{\xq+1.5},-1.25) {quociente};
+    \end{algDEtapa}
+    \xdef\passo{\algDivFim}
+    \begin{algDEtapa}
+    \edef\xe{\fpeval{\N-1-\larg+0.5}}
+    \draw[latex-, thick] (\xe,\linha) -- (-1.9,\linha);
+    \node[anchor=base east] at (-2,\fpeval{\linha-0.15}) {resto};
+    \end{algDEtapa}
+  }
+  \edef\x{\noexpand\only<\the\numexpr\algDivFim+1\relax>{}}\x
+\end{tikzpicture}}

@@ -7,10 +7,124 @@
 \section{Critérios de divisibilidade}
 \label{critDivis}
 
+\definecolor{fundoCelula}{RGB}{250,247,236}
+% "Cerca" centralizada para destacar os critérios
+\providecommand{\criterio}[1]{%
+  \par\begin{center}%
+    \setlength{\fboxsep}{8pt}\setlength{\fboxrule}{1.2pt}%
+    \fcolorbox{frametitle-color}{fundoCelula}{%
+      \parbox{0.85\linewidth}{\centering #1}}%
+  \end{center}}
+  
 %---------------------------------------
-\begin{frame}{TÍTULO}
+\begin{frame}{Antes de começar}
+    \textbullet\ Podemos testar um número olhando para as suas \emph{parcelas}.
+    \bigskip
+
+    \uncover<2->{\(42 = 30 + 12\): as duas parcelas são divisíveis por \(3\), e \(42\) também é.}
+    \bigskip
+
+    \uncover<3->{\(44 = 30 + 14\): uma parcela é divisível por \(3\), a outra não, e \(44\) não é.}
+    \bigskip
+
+    \uncover<4->{\textbullet\ Se uma parcela é \emph{divisível}, basta testar a outra.}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Divisibilidade por 10}
+    \textbullet\ Quais são divisíveis por \(10\)? \quad \(340,\ 275,\ 800,\ 1\,006\)
+    \bigskip
+
+    \uncover<2->{\textbullet\ \(340\) e \(800\). O que eles têm em comum?}
+    \bigskip
+
+    \uncover<3->{\[ 275 = \underbrace{27 \times 10}_{\text{divisível por } 10} + \underbrace{5}_{\text{testar}} \]}
+
+    \uncover<4->{\criterio{Um número é divisível por \(10\) quando o algarismo das unidades é \(0\).}}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Divisibilidade por 2 e por 5}
+    \textbullet\ Como \(10 = 2 \times 5\), toda dezena é divisível por \(2\) e por \(5\).
+    \uncover<2->{\[ 348 = \underbrace{34 \times 10}_{\text{divisível por 2 e 5}} + \underbrace{8}_{\text{testar}} \]}
+
+    \uncover<3->{\(8\) é divisível por \(2\), mas não por \(5\). E o \(348\)?}
+    \bigskip
+
+    \uncover<4->{\criterio{Por \(2\): unidades \(0, 2, 4, 6\) ou \(8\).}}
+    \medskip
+
+    \uncover<5->{\criterio{Por \(5\): unidades \(0\) ou \(5\).}}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Divisibilidade por 4}
+    \textbullet\ \(10\) é divisível por \(4\)? \uncover<2->{Não. E \(100\)?} \uncover<3->{Sim: \(100 = 25 \times 4\).}
+    \uncover<4->{\[ 1\,316 = \underbrace{13 \times 100}_{\text{divisível por } 4} + \underbrace{16}_{\text{testar}} \]}
+    \uncover<5->{\[ 2\,541 = \underbrace{25 \times 100}_{\text{divisível por } 4} + \underbrace{41}_{\text{testar}} \]}
+
+    \uncover<6->{\criterio{Um número é divisível por \(4\) quando o número formado pelos dois últimos algarismos é divisível por \(4\).}}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Divisibilidade por 3}
+    \textbullet\ \(10\) e \(100\) não são divisíveis por \(3\). Mas \(9\) e \(99\) são!
+    \begin{align*}
+        \uncover<2->{132 &= 1 \times 100 + 3 \times 10 + 2} \\
+        \uncover<3->{    &= 1 \times (99 + 1) + 3 \times (9 + 1) + 2} \\
+        \uncover<4->{    &= \underbrace{1 \times 99 + 3 \times 9}_{\text{divisível por } 3}
+                          + \underbrace{1 + 3 + 2}_{\text{testar}}}
+    \end{align*}
+
+    \uncover<5->{\textbullet\ \(1 + 3 + 2 = 6\) é divisível por \(3\). Logo, \(132\) também é.}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Divisibilidade por 3}
+    \textbullet\ E o número \(2\,541\)?
+    \begin{align*}
+        \uncover<2->{2\,541 &= 2 \times 1000 + 5 \times 100 + 4 \times 10 + 1} \\
+        \uncover<3->{       &= 2 \times (999 + 1) + 5 \times (99 + 1) + 4 \times (9 + 1) + 1} \\
+        \uncover<4->{       &= \underbrace{2 \times 999 + 5 \times 99 + 4 \times 9}_{\text{divisível por } 3}
+                             + \underbrace{2 + 5 + 4 + 1}_{\text{soma dos algarismos}}}
+    \end{align*}
+
+    \uncover<5->{\textbullet\ A soma é \(12\), divisível por \(3\). Logo, \(2\,541\) também é.}
+    \medskip
+
+    \uncover<6->{\criterio{Um número é divisível por \(3\) quando a soma dos seus algarismos é divisível por \(3\).}}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Sua vez}
+    \textbullet\ Cada número é divisível por \(2, 3, 4, 5\) ou \(10\)?
+    \bigskip
+
+    \begin{center}
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabular}{r|l}
+            Número & Divisível por \\ \hline
+            \(120\)    & \uncover<2->{\(2, 3, 4, 5, 10\)} \\
+            \(435\)    & \uncover<3->{\(3, 5\)} \\
+            \(1\,316\) & \uncover<4->{\(2, 4\)} \\
+            \(2\,541\) & \uncover<5->{\(3\)} \\
+            \(7\,000\) & \uncover<6->{\(2, 4, 5, 10\)} \\
+        \end{tabular}
+    \end{center}
+\end{frame}
+%---------------------------------------
+
+%---------------------------------------
+\begin{frame}{Exercícios}
     \only<1>{
-        
+        \centering
+        EXERCÍCIOS
     }
 \end{frame}
 %---------------------------------------
